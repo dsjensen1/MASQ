@@ -188,16 +188,45 @@ p { color: #c9cbcd; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   white-space: nowrap; user-select: none;
 }
-.hero__crack {
-  position: absolute; z-index: 0; left: 56%; top: 0; height: 100%; width: 180px;
-  fill: none; stroke: var(--red); stroke-linejoin: miter; stroke-linecap: butt; opacity: .7;
-  filter: drop-shadow(0 0 5px rgba(225,10,10,.55));
+/* crack: layered 3D fracture, lit and tilted by the pointer (vars set in main.js) */
+@property --mx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --my { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --heat { syntax: "<number>"; inherits: true; initial-value: 0; }
+.hero { --mx: 0; --my: 0; --heat: 0; animation: heroIdle 10s ease-in-out infinite alternate; }
+.hero.is-live { animation: none; }
+@keyframes heroIdle {
+  0%   { --mx: -.35; --my: -.2; --heat: .15; }
+  50%  { --mx: .1;   --my: .3;  --heat: .45; }
+  100% { --mx: .4;   --my: -.1; --heat: .2; }
 }
-.hero__crack path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: crack 2.2s .5s var(--ease) forwards; vector-effect: non-scaling-stroke; }
-.hero__crack .c-m { stroke-width: 2.2; }
-.hero__crack .c-b { stroke-width: 1.4; animation-delay: 1.3s; }
-.hero__crack .c-t { stroke-width: .8; opacity: .8; stroke-dasharray: 200; stroke-dashoffset: 200; animation-delay: 1.7s; animation-duration: 1s; }
+.hero__crack {
+  position: absolute; z-index: 0; left: 54%; top: 0; height: 100%; width: 240px;
+  overflow: visible; pointer-events: none;
+  transform: perspective(900px) rotateY(calc(var(--mx) * 14deg)) rotateX(calc(var(--my) * -8deg)) translateX(calc(var(--mx) * 10px));
+  transform-origin: 50% 40%;
+}
+.crk { fill: none; stroke-linejoin: miter; stroke-miterlimit: 3; stroke-linecap: round; }
+#crk path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--w) * 1px * (1 + var(--heat) * .45));
+  stroke-dasharray: 2400; stroke-dashoffset: 2400;
+  animation: crack 2.2s .5s var(--ease) forwards;
+}
+#crk .c-b { stroke-width: calc(var(--w) * .62px * (1 + var(--heat) * .45)); animation-delay: 1.3s; }
+#crk .c-t { stroke-width: calc(var(--w) * .34px * (1 + var(--heat) * .45)); stroke-dasharray: 400; stroke-dashoffset: 400; animation-delay: 1.7s; animation-duration: 1s; }
 @keyframes crack { to { stroke-dashoffset: 0; } }
+/* depth layers, back to front */
+.crk-shadow { --w: 14; stroke: #000; opacity: .85; filter: url(#crk-blur);
+  transform: translate(calc(var(--mx) * -9px + 4px), calc(var(--my) * -9px + 5px)); }
+.crk-glow   { --w: 12; stroke: var(--red); opacity: calc(.35 + var(--heat) * .65); filter: url(#crk-glow); }
+.crk-gap    { --w: 8;  stroke: #1a0202; }
+.crk-core   { --w: 4;  stroke: #d80a0a; transform: translate(calc(var(--mx) * 1.2px), calc(var(--my) * 1.2px)); }
+.crk-hot    { --w: 1.4; stroke: #ffb4a8; opacity: calc(.35 + var(--heat) * .65); transform: translate(calc(var(--mx) * 1.8px), calc(var(--my) * 1.8px)); }
+.crk-edge   { --w: 1.2; stroke: rgba(255,255,255,.5);
+  transform: translate(calc(var(--mx) * 3px - 3px), calc(var(--my) * 3px - 2px)); }
+/* parallax for the rest of the hero */
+.hero__word { translate: calc(var(--mx) * -18px) calc(var(--my) * -12px); }
+.hero__lineup { translate: calc(var(--mx) * 14px) calc(var(--my) * 6px); }
 
 .hero__lineup {
   position: absolute; z-index: 1; bottom: 0; right: -2vw;
@@ -521,7 +550,7 @@ p { color: #c9cbcd; }
   .nav__links, .nav__cta { display: none; }
   .nav__toggle { display: block; }
   .hero__lineup { width: 100vw; right: -4vw; height: 70%; opacity: .55; }
-  .hero__crack { left: 70%; }
+  .hero__crack { left: 66%; width: 180px; }
   .about__grid, .cta__grid { grid-template-columns: 1fr; }
   .about__mask { order: -1; }
   .about__mask img { width: 220px; }
@@ -560,6 +589,7 @@ p { color: #c9cbcd; }
   .perks li { grid-template-columns: 1fr; gap: 2px; }
   .cta__panel { padding: 24px; }
   .hero__tag, .hero__scroll { display: none; }
+  .hero__crack { left: 58%; width: 150px; }
   .ticker__set { gap: 56px; padding-right: 56px; }
   .ticker__set img { transform: scale(.8); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
