@@ -188,45 +188,32 @@ p { color: #c9cbcd; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   white-space: nowrap; user-select: none;
 }
-/* crack: layered 3D fracture, lit and tilted by the pointer (vars set in main.js) */
-@property --mx { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --my { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* crack: layered fracture that stays still and glows (heat set in main.js near the pointer) */
 @property --heat { syntax: "<number>"; inherits: true; initial-value: 0; }
-.hero { --mx: 0; --my: 0; --heat: 0; animation: heroIdle 10s ease-in-out infinite alternate; }
+.hero { --heat: 0; animation: heroGlow 4.5s ease-in-out infinite alternate; }
 .hero.is-live { animation: none; }
-@keyframes heroIdle {
-  0%   { --mx: -.35; --my: -.2; --heat: .15; }
-  50%  { --mx: .1;   --my: .3;  --heat: .45; }
-  100% { --mx: .4;   --my: -.1; --heat: .2; }
-}
+@keyframes heroGlow { 0% { --heat: .1; } 100% { --heat: .55; } }
 .hero__crack {
   position: absolute; z-index: 0; left: 54%; top: 0; height: 100%; width: 240px;
   overflow: visible; pointer-events: none;
-  transform: perspective(900px) rotateY(calc(var(--mx) * 14deg)) rotateX(calc(var(--my) * -8deg)) translateX(calc(var(--mx) * 10px));
-  transform-origin: 50% 40%;
 }
 .crk { fill: none; stroke-linejoin: miter; stroke-miterlimit: 3; stroke-linecap: round; }
 #crk path {
   vector-effect: non-scaling-stroke;
-  stroke-width: calc(var(--w) * 1px * (1 + var(--heat) * .45));
+  stroke-width: calc(var(--w) * 1px);
   stroke-dasharray: 2400; stroke-dashoffset: 2400;
   animation: crack 2.2s .5s var(--ease) forwards;
 }
-#crk .c-b { stroke-width: calc(var(--w) * .62px * (1 + var(--heat) * .45)); animation-delay: 1.3s; }
-#crk .c-t { stroke-width: calc(var(--w) * .34px * (1 + var(--heat) * .45)); stroke-dasharray: 400; stroke-dashoffset: 400; animation-delay: 1.7s; animation-duration: 1s; }
+#crk .c-b { stroke-width: calc(var(--w) * .62px); animation-delay: 1.3s; }
+#crk .c-t { stroke-width: calc(var(--w) * .34px); stroke-dasharray: 400; stroke-dashoffset: 400; animation-delay: 1.7s; animation-duration: 1s; }
 @keyframes crack { to { stroke-dashoffset: 0; } }
-/* depth layers, back to front */
-.crk-shadow { --w: 14; stroke: #000; opacity: .85; filter: url(#crk-blur);
-  transform: translate(calc(var(--mx) * -9px + 4px), calc(var(--my) * -9px + 5px)); }
-.crk-glow   { --w: 12; stroke: var(--red); opacity: calc(.35 + var(--heat) * .65); filter: url(#crk-glow); }
+/* depth layers, back to front — fixed in place */
+.crk-shadow { --w: 14; stroke: #000; opacity: .85; filter: url(#crk-blur); transform: translate(4px, 5px); }
+.crk-glow   { --w: calc(10 + var(--heat) * 18); stroke: #ff1a0d; opacity: calc(.25 + var(--heat) * .5); filter: url(#crk-glow); }
 .crk-gap    { --w: 8;  stroke: #1a0202; }
-.crk-core   { --w: 4;  stroke: #d80a0a; transform: translate(calc(var(--mx) * 1.2px), calc(var(--my) * 1.2px)); }
-.crk-hot    { --w: 1.4; stroke: #ffb4a8; opacity: calc(.35 + var(--heat) * .65); transform: translate(calc(var(--mx) * 1.8px), calc(var(--my) * 1.8px)); }
-.crk-edge   { --w: 1.2; stroke: rgba(255,255,255,.5);
-  transform: translate(calc(var(--mx) * 3px - 3px), calc(var(--my) * 3px - 2px)); }
-/* parallax for the rest of the hero */
-.hero__word { translate: calc(var(--mx) * -18px) calc(var(--my) * -12px); }
-.hero__lineup { translate: calc(var(--mx) * 14px) calc(var(--my) * 6px); }
+.crk-core   { --w: 4;  stroke: color-mix(in srgb, #d80a0a, #ff3a22 calc(var(--heat) * 100%)); }
+.crk-hot    { --w: 1.4; stroke: #ffc4ba; opacity: calc(.3 + var(--heat) * .7); }
+.crk-edge   { --w: 1.2; stroke: rgba(255,255,255,.45); transform: translate(-3px, -2px); }
 
 .hero__lineup {
   position: absolute; z-index: 1; bottom: 0; right: -2vw;

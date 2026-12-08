@@ -165,42 +165,31 @@
     if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
   });
 
-  /* ---------- hero: 3D crack follows the pointer ---------- */
+  /* ---------- hero: crack glows brighter as the pointer gets close ---------- */
   const hero = $(".hero");
   const crackEl = $(".hero__crack");
   if (hero && crackEl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let tx = 0, ty = 0, th = 0, cx = 0, cy = 0, ch = 0, raf = 0, idleT = 0;
+    let target = 0, cur = 0, raf = 0;
     const tick = () => {
-      cx += (tx - cx) * .09; cy += (ty - cy) * .09; ch += (th - ch) * .08;
-      hero.style.setProperty("--mx", cx.toFixed(3));
-      hero.style.setProperty("--my", cy.toFixed(3));
-      hero.style.setProperty("--heat", ch.toFixed(3));
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(th - ch) > .002 ? requestAnimationFrame(tick) : 0;
+      cur += (target - cur) * .08;
+      hero.style.setProperty("--heat", cur.toFixed(3));
+      raf = Math.abs(target - cur) > .002 ? requestAnimationFrame(tick) : 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const goLive = () => {
-      hero.classList.add("is-live");
-      clearTimeout(idleT);
-      idleT = setTimeout(() => { hero.classList.remove("is-live"); ["--mx", "--my", "--heat"].forEach((v) => hero.style.removeProperty(v)); tx = ty = th = cx = cy = ch = 0; }, 6000);
-    };
     hero.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
-      const r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!hero.classList.contains("is-live")) {
+        cur = parseFloat(getComputedStyle(hero).getPropertyValue("--heat")) || 0;
+        hero.classList.add("is-live");
+      }
       const c = crackEl.getBoundingClientRect();
       const d = Math.abs(e.clientX - (c.left + c.width / 2));
-      th = Math.max(0, 1 - d / 260); // hotter and wider near the crack
-      goLive(); kick();
+      target = Math.max(0, 1 - d / 320);
+      kick();
     });
-    hero.addEventListener("pointerleave", () => { tx = ty = 0; th = 0; kick(); });
-    // phones/tablets: tilt with the device where the browser allows it without a prompt
-    window.addEventListener("deviceorientation", (e) => {
-      if (e.gamma == null) return;
-      tx = Math.max(-1, Math.min(1, e.gamma / 25));
-      ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
-      th = .3 + Math.abs(tx) * .4;
-      goLive(); kick();
+    hero.addEventListener("pointerleave", () => {
+      hero.classList.remove("is-live"); // hand back to the gentle idle pulse
+      hero.style.removeProperty("--heat"); cancelAnimationFrame(raf); raf = 0;
     });
   }
 
