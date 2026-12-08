@@ -255,24 +255,12 @@
     }
   }
 
-  function renderCards(data) {
-    const ps = data.players || {};
-    $$(".card[data-player]").forEach((c) => {
-      const p = ps[c.dataset.player];
-      let el = $(".card__stats", c);
-      if (!p || p.rating == null) { if (el) el.remove(); return; }
-      if (!el) { el = document.createElement("span"); el.className = "card__stats"; $(".card__info", c).appendChild(el); }
-      el.innerHTML = `<b>${esc(Number(p.rating).toFixed(2))}</b><i>Rating</i><b>${esc(Math.round(p.adr))}</b><i>ADR</i><b>${esc(Number(p.kd).toFixed(2))}</b><i>K/D</i>`;
-    });
-  }
-
   render(FALLBACK);
-  renderCards(FALLBACK);
   fetch("data/stats.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
-      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); renderCards(d); }
-      else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); renderCards(STATS); }
+      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); }
+      else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); }
     })
     .catch(() => {});
 
