@@ -166,6 +166,7 @@
                  clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
                  bio: "The AWPer of the MASQ starting five in POWER Ligaen." },
     joker:     { num: "02", name: "Joker",     role: "In-game leader", flag: "fr", country: "France",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
+                 clip: "InventiveDependableJuiceRedCoat-mwt9md1M5fKgBFBk",
                  bio: "The in-game leader who calls the shots for the MASQ starting five in POWER Ligaen." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark",     links: [X("craxcs2")],
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
