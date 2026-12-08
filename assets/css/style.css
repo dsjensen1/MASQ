@@ -356,6 +356,7 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 .ticker__set img[alt*="Blomster"], .ticker__set img[src*="lenes"] { height: 46px; }
 .ticker__set img[src*="nocco"] { height: 32px; }
 .ticker__set img:hover { opacity: 1; }
+.ticker__set a { display: block; flex: none; }
 @keyframes marquee { to { transform: translateX(calc(-1 * var(--set-w, 50%))); } }
 
 /* ---------- section scaffolding ---------- */
@@ -536,7 +537,8 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 
 /* ---------- partners ---------- */
 .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.logos li { background: var(--bg); display: grid; place-items: center; aspect-ratio: 16 / 8; padding: 12% 16%; transition: background .3s; }
+.logos li { background: var(--bg); aspect-ratio: 16 / 8; transition: background .3s; }
+.logos a { width: 100%; height: 100%; display: grid; place-items: center; padding: 12% 16%; }
 .logos li:hover { background: var(--bg-2); }
 .logos img { max-height: 92px; width: auto; max-width: 100%; opacity: .78; transition: opacity .3s, transform .4s var(--ease); }
 .logos li:hover img { opacity: 1; transform: scale(1.04); }

@@ -613,6 +613,7 @@
         const c = base.cloneNode(true);
         c.setAttribute("aria-hidden", "true");
         $$("img", c).forEach((im) => (im.alt = ""));
+        $$("a", c).forEach((a) => { a.tabIndex = -1; });
         track.appendChild(c);
       }
       track.style.setProperty("--set-w", w + "px");
