@@ -1,0 +1,39 @@
+name: Update PowerStats
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch stats
+        env:
+          POWERSTATS_API_KEY: ${{ secrets.POWERSTATS_API_KEY }}
+          POWERSTATS_API_BASE: ${{ vars.POWERSTATS_API_BASE }}
+          POWERSTATS_AUTH: ${{ vars.POWERSTATS_AUTH }}
+        run: node scripts/update-stats.mjs
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "masq-stats-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data
+            git commit -m "chore(stats): update PowerStats data"
+            git push
+          else
+            echo "No changes."
+          fi

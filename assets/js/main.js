@@ -1,0 +1,178 @@
+/* MASQ Gaming — site script
+   - nav state + mobile menu
+   - results/stats rendering (from data/stats.json, kept fresh by a GitHub Action)
+   - player modal
+   - scroll reveal */
+(() => {
+  "use strict";
+
+  /* ---------- fallback data (POWER Ligaen season 33, from Dust2.dk) ---------- */
+  const FALLBACK = {
+    updated: null,
+    source: "Dust2.dk",
+    season: "S33",
+    division: "POWER Ligaen",
+    matches: [
+      { opponent: "EAC EXTRA", us: 13, them: 11 },
+      { opponent: "Linx Legacy", us: 4, them: 13 },
+      { opponent: "STATE", us: 6, them: 13 },
+      { opponent: "ECSTATIC", us: 1, them: 13 },
+      { opponent: "XI Esport", us: 13, them: 7 },
+      { opponent: "MASONIC", us: 3, them: 13 },
+      { opponent: "struggletony", us: 13, them: 11 },
+      { opponent: "XI Esport", us: 6, them: 13 },
+      { opponent: "struggletony", us: 7, them: 13 },
+      { opponent: "ECSTATIC", us: 13, them: 11 },
+      { opponent: "Linx Legacy", us: 7, them: 13 },
+      { opponent: "MASONIC", us: 2, them: 13 },
+      { opponent: "STATE", us: 5, them: 13 },
+      { opponent: "EAC EXTRA", us: 7, them: 13 }
+    ],
+    next: null,
+    players: {}
+  };
+
+  /* ---------- player profiles ---------- */
+  const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
+  const PLAYERS = {
+    bl4ze:     { num: "01", name: "Bl4ze",     role: "Player",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
+                 bio: "Part of the MASQ starting five in POWER Ligaen." },
+    joker:     { num: "02", name: "Joker",     role: "Player",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
+                 bio: "Part of the MASQ starting five in POWER Ligaen." },
+    crax:      { num: "03", name: "Crax",      role: "Player",     links: [X("craxcs2")],
+                 bio: "Part of the MASQ starting five in POWER Ligaen." },
+    deeque:    { num: "04", name: "DeeQue",    role: "Player",     links: [X("deequecs")],
+                 bio: "Part of the MASQ starting five in POWER Ligaen." },
+    superflik: { num: "05", name: "Superflik", role: "Player",     links: [X("superflikCS2")],
+                 bio: "Part of the MASQ starting five in POWER Ligaen." },
+    nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", links: [X("nikiodoz_")],
+                 bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- nav ---------- */
+  const nav = $(".nav");
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 30);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const toggle = $(".nav__toggle");
+  const menu = $("#mobile-menu");
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+    nav.classList.toggle("is-scrolled", open || window.scrollY > 30);
+  };
+  toggle.addEventListener("click", () => setMenu(menu.hidden));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  // active section highlight
+  const links = $$(".nav__links a");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach((s) => io.observe(s));
+  }
+
+  /* ---------- results ---------- */
+  let STATS = FALLBACK;
+
+  function render(data) {
+    const matches = Array.isArray(data.matches) ? data.matches : [];
+    const wins = matches.filter((m) => +m.us > +m.them).length;
+    const rounds = matches.reduce((n, m) => n + (+m.us || 0), 0);
+    const set = (k, v) => { const el = $(`[data-stat="${k}"]`); if (el) el.textContent = v; };
+    set("season", data.season || "—");
+    set("played", data.played ?? matches.length);
+    set("wins", data.wins ?? wins);
+    set("rounds", data.roundsWon ?? rounds);
+
+    // form: last 5, most recent last
+    const last = matches.slice(-5);
+    $("#form").innerHTML = last.map((m) => {
+      const w = +m.us > +m.them;
+      return `<b class="${w ? "w" : "l"}" title="${esc(m.opponent)} ${m.us}–${m.them}">${w ? "W" : "L"}</b>`;
+    }).join("") || "<span class='next__meta'>No matches yet</span>";
+
+    // match list, most recent first
+    $("#matches").innerHTML = matches.map((m, i) => ({ m, i })).reverse().map(({ m, i }) => {
+      const w = +m.us > +m.them;
+      const label = m.label || `Match ${i + 1}`;
+      const date = m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : (data.division || "");
+      const inner = `
+        <span class="match__round">${esc(label)}<small>${esc(date)}</small></span>
+        <span class="match__opp"><span class="match__vs">vs</span>${esc(m.opponent)}</span>
+        <span class="match__score"><span class="us">${esc(m.us)}</span><span class="them">${esc(m.them)}</span><span class="res ${w ? "res--w" : "res--l"}">${w ? "W" : "L"}</span></span>`;
+      return `<li class="match ${w ? "is-win" : "is-loss"}">${inner}</li>`;
+    }).join("");
+
+    if (data.next && data.next.opponent) {
+      $("#next-opp").textContent = "vs " + data.next.opponent;
+      const d = data.next.date ? new Date(data.next.date) : null;
+      $("#next-meta").textContent = d && !isNaN(d)
+        ? d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (data.division ? " · " + data.division : "")
+        : (data.division || "");
+    }
+
+    if (data.updated) {
+      const d = new Date(data.updated);
+      if (!isNaN(d)) $("#stats-updated").textContent = `Stats updated ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}.`;
+    }
+  }
+
+  render(FALLBACK);
+  fetch("data/stats.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d) => {
+      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); }
+      else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); }
+    })
+    .catch(() => {});
+
+  /* ---------- player modal ---------- */
+  const modal = $("#player-modal");
+  const STAT_LABELS = [["rating", "Rating"], ["kd", "K/D"], ["adr", "ADR"], ["hs", "HS %"], ["kast", "KAST %"], ["maps", "Maps"]];
+  const xIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+
+  function openPlayer(id) {
+    const p = PLAYERS[id];
+    if (!p) return;
+    $("#pm-num").textContent = p.num;
+    const img = $("#pm-img");
+    img.src = `assets/img/players/${id}.webp`;
+    img.alt = p.name;
+    $("#pm-role").textContent = p.role;
+    $("#pm-name").textContent = p.name;
+    $("#pm-bio").textContent = p.bio;
+    const ps = (STATS.players || {})[id] || {};
+    $("#pm-stats").innerHTML = STAT_LABELS.filter(([k]) => ps[k] != null && ps[k] !== "")
+      .map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(ps[k])}</dd></div>`).join("");
+    $("#pm-links").innerHTML = p.links.map((l, i) =>
+      `<a class="btn ${i === 0 ? "btn--light" : "btn--ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${l.x ? xIcon : ""}${esc(l.label)}</a>`).join("");
+    if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
+  }
+  $$(".card[data-player]").forEach((c) => c.addEventListener("click", () => openPlayer(c.dataset.player)));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
+  });
+
+  /* ---------- reveal ---------- */
+  const revealTargets = $$(".sec-head, .card, .statboard, .matches, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealTargets.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i % 6) * 60 + "ms"; });
+    const rio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    revealTargets.forEach((el) => rio.observe(el));
+  }
+
+  const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+})();
