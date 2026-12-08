@@ -6,30 +6,157 @@
 (() => {
   "use strict";
 
-  /* ---------- fallback data (POWER Ligaen season 33, from Dust2.dk) ---------- */
+  /* ---------- fallback data (POWER Ligaen season 33, from PowerStats.dk) ---------- */
+  // mirror of data/stats.json at build time; the live file (refreshed every 3 h) replaces it on load
   const FALLBACK = {
-    updated: null,
-    source: "Dust2.dk",
-    season: "S33",
-    division: "POWER Ligaen",
-    matches: [
-      { opponent: "EAC EXTRA", us: 13, them: 11 },
-      { opponent: "Linx Legacy", us: 4, them: 13 },
-      { opponent: "STATE", us: 6, them: 13 },
-      { opponent: "ECSTATIC", us: 1, them: 13 },
-      { opponent: "XI Esport", us: 13, them: 7 },
-      { opponent: "MASONIC", us: 3, them: 13 },
-      { opponent: "struggletony", us: 13, them: 11 },
-      { opponent: "XI Esport", us: 6, them: 13 },
-      { opponent: "struggletony", us: 7, them: 13 },
-      { opponent: "ECSTATIC", us: 13, them: 11 },
-      { opponent: "Linx Legacy", us: 7, them: 13 },
-      { opponent: "MASONIC", us: 2, them: 13 },
-      { opponent: "STATE", us: 5, them: 13 },
-      { opponent: "EAC EXTRA", us: 7, them: 13 }
+    "updated": "2026-12-08T23:10:00Z",
+    "source": "PowerStats.dk",
+    "season": "S33",
+    "division": "POWER Ligaen",
+    "statsScope": "Season 33, all Power Ligaen matches incl. qualifiers",
+    "matches": [
+      {
+        "opponent": "EAC EXTRA",
+        "us": 13,
+        "them": 11,
+        "date": "2026-09-14T16:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "Linx Legacy",
+        "us": 4,
+        "them": 13,
+        "date": "2026-09-21T18:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "STATE",
+        "us": 6,
+        "them": 13,
+        "date": "2026-09-28T18:00:00Z",
+        "map": "Cache"
+      },
+      {
+        "opponent": "ECSTATIC",
+        "us": 1,
+        "them": 13,
+        "date": "2026-09-28T19:00:00Z",
+        "map": "Ancient"
+      },
+      {
+        "opponent": "XI Esport",
+        "us": 13,
+        "them": 7,
+        "date": "2026-10-05T18:00:00Z",
+        "map": "Cache"
+      },
+      {
+        "opponent": "MASONIC",
+        "us": 3,
+        "them": 13,
+        "date": "2026-10-06T17:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "struggletony",
+        "us": 13,
+        "them": 11,
+        "date": "2026-10-07T20:00:00Z",
+        "map": "Cache"
+      },
+      {
+        "opponent": "XI Esport",
+        "us": 6,
+        "them": 13,
+        "date": "2026-10-19T16:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "struggletony",
+        "us": 7,
+        "them": 13,
+        "date": "2026-10-19T20:00:00Z",
+        "map": "Anubis"
+      },
+      {
+        "opponent": "ECSTATIC",
+        "us": 13,
+        "them": 11,
+        "date": "2026-10-26T17:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "Linx Legacy",
+        "us": 7,
+        "them": 13,
+        "date": "2026-11-02T18:00:00Z",
+        "map": "Dust 2"
+      },
+      {
+        "opponent": "MASONIC",
+        "us": 2,
+        "them": 13,
+        "date": "2026-11-03T17:00:00Z",
+        "map": "Nuke"
+      },
+      {
+        "opponent": "STATE",
+        "us": 5,
+        "them": 13,
+        "date": "2026-11-09T17:00:00Z",
+        "map": "Cache"
+      },
+      {
+        "opponent": "EAC EXTRA",
+        "us": 7,
+        "them": 13,
+        "date": "2026-11-09T18:00:00Z",
+        "map": "Inferno"
+      }
     ],
-    next: null,
-    players: {}
+    "next": null,
+    "players": {
+      "crax": {
+        "rating": 1.27,
+        "maps": 33,
+        "adr": 83.0,
+        "kd": 1.17,
+        "hs": 64.1,
+        "kast": 75.3,
+        "opening": 62.8,
+        "kills": 557
+      },
+      "deeque": {
+        "rating": 1.1,
+        "maps": 33,
+        "adr": 74.3,
+        "kd": 0.9,
+        "hs": 55.6,
+        "kast": 70.6,
+        "opening": 45.4,
+        "kills": 473
+      },
+      "superflik": {
+        "rating": 0.97,
+        "maps": 32,
+        "adr": 75.2,
+        "kd": 0.87,
+        "hs": 51.0,
+        "kast": 68.8,
+        "opening": 45.7,
+        "kills": 486
+      },
+      "joker": {
+        "rating": 0.71,
+        "maps": 7,
+        "adr": 55.7,
+        "kd": 0.52,
+        "hs": 71.6,
+        "kast": 63.9,
+        "opening": 11.9,
+        "kills": 56
+      }
+    }
   };
 
   /* ---------- player profiles ---------- */
@@ -105,8 +232,8 @@
     // match list, most recent first
     $("#matches").innerHTML = matches.map((m, i) => ({ m, i })).reverse().map(({ m, i }) => {
       const w = +m.us > +m.them;
-      const label = m.label || `Match ${i + 1}`;
-      const date = m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : (data.division || "");
+      const label = m.label || `Round ${i + 1}`;
+      const date = [m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Copenhagen" }) : "", m.map || ""].filter(Boolean).join(" · ") || (data.division || "");
       const inner = `
         <span class="match__round">${esc(label)}<small>${esc(date)}</small></span>
         <span class="match__opp"><span class="match__vs">vs</span>${esc(m.opponent)}</span>
@@ -124,22 +251,34 @@
 
     if (data.updated) {
       const d = new Date(data.updated);
-      if (!isNaN(d)) $("#stats-updated").textContent = `Stats updated ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}.`;
+      if (!isNaN(d)) $("#stats-updated").textContent = `Stats from ${data.source || "PowerStats.dk"}, updated ${d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Copenhagen" })}.`;
     }
   }
 
+  function renderCards(data) {
+    const ps = data.players || {};
+    $$(".card[data-player]").forEach((c) => {
+      const p = ps[c.dataset.player];
+      let el = $(".card__stats", c);
+      if (!p || p.rating == null) { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement("span"); el.className = "card__stats"; $(".card__info", c).appendChild(el); }
+      el.innerHTML = `<b>${esc(Number(p.rating).toFixed(2))}</b><i>Rating</i><b>${esc(Math.round(p.adr))}</b><i>ADR</i><b>${esc(Number(p.kd).toFixed(2))}</b><i>K/D</i>`;
+    });
+  }
+
   render(FALLBACK);
+  renderCards(FALLBACK);
   fetch("data/stats.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
-      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); }
-      else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); }
+      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); renderCards(d); }
+      else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); renderCards(STATS); }
     })
     .catch(() => {});
 
   /* ---------- player modal ---------- */
   const modal = $("#player-modal");
-  const STAT_LABELS = [["rating", "Rating"], ["kd", "K/D"], ["adr", "ADR"], ["hs", "HS %"], ["kast", "KAST %"], ["maps", "Maps"]];
+  const STAT_LABELS = [["rating", "Rating 3.0"], ["maps", "Maps"], ["adr", "ADR"], ["kd", "K/D"], ["hs", "HS %"], ["kast", "KAST %"], ["opening", "Opening duels won %"]];
   const xIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 
   function openPlayer(id) {
@@ -154,8 +293,13 @@
     $("#pm-flag").innerHTML = `<i class="flag flag--${esc(p.flag)}"></i>${esc(p.country)}`;
     $("#pm-bio").textContent = p.bio;
     const ps = (STATS.players || {})[id] || {};
-    $("#pm-stats").innerHTML = STAT_LABELS.filter(([k]) => ps[k] != null && ps[k] !== "")
-      .map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(ps[k])}</dd></div>`).join("");
+    const fmt = (k, v) => (k === "rating" || k === "kd" ? Number(v).toFixed(2) : k === "maps" || k === "kills" ? v : Number(v).toFixed(1));
+    const rows = STAT_LABELS.filter(([k]) => ps[k] != null && ps[k] !== "")
+      .map(([k, l]) => `<div class="${k === "rating" ? "is-key" : ""}"><dt>${l}</dt><dd>${esc(fmt(k, ps[k]))}</dd></div>`).join("");
+    $("#pm-stats").innerHTML = rows;
+    $("#pm-statnote").textContent = rows
+      ? `${STATS.statsScope || "Power Ligaen " + (STATS.season || "")} · Source: PowerStats.dk`
+      : (id === "nikiodoz" ? "" : "No Power Ligaen stats for MASQ yet this season · PowerStats.dk");
     $("#pm-links").innerHTML = p.links.map((l, i) =>
       `<a class="btn ${i === 0 ? "btn--light" : "btn--ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${l.x ? xIcon : ""}${esc(l.label)}</a>`).join("");
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");

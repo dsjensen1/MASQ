@@ -1,179 +1,135 @@
 #!/usr/bin/env node
 /**
- * Pulls MASQ's POWER Ligaen stats from the PowerStats API and writes data/stats.json,
- * which the site reads. Runs in GitHub Actions (see .github/workflows/update-stats.yml).
+ * Pulls MASQ's POWER Ligaen data from PowerStats (api.powerstats.dk) and writes
+ * data/stats.json, which the site reads. Runs in GitHub Actions on a schedule
+ * (.github/workflows/update-stats.yml) and can be run locally: node scripts/update-stats.mjs
  *
- * Config (env):
- *   POWERSTATS_API_KEY   required — stored as a GitHub repository secret, never committed
- *   POWERSTATS_API_BASE  optional — API base URL (repo variable). Default: https://powerstats.dk/api
- *   POWERSTATS_TEAM_ID   optional — default: 69d51535cf6bdd5a18a101d5 (MASQ)
- *   POWERSTATS_AUTH      optional — "bearer" | "x-api-key" | "query". Default: try all.
+ * Endpoints (the same ones powerstats.dk itself calls):
+ *   Match/latestSeason
+ *   PlayerStat/getPlayersByTeamId?teamid=TEAM&season=N   per-player season stats
+ *   Match/team?teamId=TEAM&season=N                      every match this season
+ *   Match/getUpcomingMatchesForTeam?teamId=TEAM          scheduled matches
  *
- * If no endpoint responds with usable data, the script prints what it discovered in the
- * PowerStats front-end bundle (API paths, header names) and exits WITHOUT touching
- * data/stats.json, so the site keeps showing the last good data.
+ * POWERSTATS_API_KEY (GitHub secret) is optional: requests go out without it first and
+ * are retried with it only if PowerStats answers 401/403. The key is never written out.
+ * On any failure data/stats.json is left untouched, so the site keeps the last good data.
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { writeFile, readFile } from "node:fs/promises";
 
-const KEY = process.env.POWERSTATS_API_KEY;
+const API = (process.env.POWERSTATS_API_BASE || "https://api.powerstats.dk/PowerStats/api").replace(/\/$/, "");
 const TEAM = process.env.POWERSTATS_TEAM_ID || "69d51535cf6bdd5a18a101d5";
-const SITE = "https://powerstats.dk";
-const BASES = [process.env.POWERSTATS_API_BASE, `${SITE}/api`, `${SITE}/api/v1`, "https://api.powerstats.dk", "https://api.powerstats.dk/v1"].filter(Boolean);
-const AUTH = process.env.POWERSTATS_AUTH;
+const KEY = process.env.POWERSTATS_API_KEY || "";
 const OUT = "data/stats.json";
-const ALIASES = { bl4ze: ["bl4ze", "blaze"], joker: ["joker"], crax: ["crax"], deeque: ["deeque"], superflik: ["superflik"] };
 
-if (!KEY) { console.log("POWERSTATS_API_KEY not set — skipping."); process.exit(0); }
-
-const redact = (s) => String(s).split(KEY).join("***");
-const authVariants = () => {
-  const all = {
-    bearer: (u) => [u, { Authorization: `Bearer ${KEY}` }],
-    "x-api-key": (u) => [u, { "x-api-key": KEY }],
-    query: (u) => [`${u}${u.includes("?") ? "&" : "?"}api_key=${encodeURIComponent(KEY)}`, {}],
-  };
-  return AUTH && all[AUTH] ? [[AUTH, all[AUTH]]] : Object.entries(all);
+// site player id -> how to recognise them in PowerStats (Steam ID first, then nickname)
+const ROSTER = {
+  bl4ze:     { steam: [],                     names: ["bl4ze", "blaze"] },
+  joker:     { steam: ["76561198348870506"],  names: ["joker"] },
+  crax:      { steam: ["76561198838416894"],  names: ["crax"] },
+  deeque:    { steam: ["76561198094184035"],  names: ["deeque"] },
+  superflik: { steam: ["76561198259435197"],  names: ["superflik"] },
 };
 
-async function getJSON(url, headers = {}) {
-  const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "masq-site-stats/1.0", ...headers } });
-  const text = await res.text();
-  let json = null;
-  try { json = JSON.parse(text); } catch {}
-  return { status: res.status, json, text };
+const MAPS = { de_dust2: "Dust 2", de_inferno: "Inferno", de_nuke: "Nuke", de_ancient: "Ancient", de_anubis: "Anubis", de_mirage: "Mirage", de_overpass: "Overpass", de_vertigo: "Vertigo", de_train: "Train", de_cache: "Cache" };
+const mapName = (m) => (m ? MAPS[m] || m.replace(/^de_/, "").replace(/^\w/, (c) => c.toUpperCase()) : undefined);
+const round = (v, d) => (v == null || isNaN(+v) ? null : Math.round(+v * 10 ** d) / 10 ** d);
+const redact = (s) => (KEY ? String(s).split(KEY).join("***") : String(s));
+
+async function get(path) {
+  const url = `${API}/${path}`;
+  const tries = [{}];
+  if (KEY) tries.push({ "x-api-key": KEY }, { Authorization: `Bearer ${KEY}` }, { ApiKey: KEY });
+  let last;
+  for (const h of tries) {
+    const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "masq-site-stats/1.1", ...h } });
+    last = res.status;
+    if (res.ok) return res.json();
+    if (res.status !== 401 && res.status !== 403) break;
+  }
+  throw new Error(`${redact(url)} -> HTTP ${last}`);
 }
 
-/* ---- 1. discovery: read the SPA bundle for API paths ---- */
-async function discover() {
-  const found = new Set();
-  try {
-    const html = await (await fetch(SITE)).text();
-    const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => new URL(m[1], SITE).href);
-    for (const src of srcs) {
-      const js = await (await fetch(src)).text();
-      for (const m of js.matchAll(/["'`](\/?(?:api|v\d)[\w\-/.:${}]*?)["'`]/g)) found.add(m[1]);
-      for (const m of js.matchAll(/["'`](https?:\/\/[^"'`\s]*api[^"'`\s]*)["'`]/gi)) found.add(m[1]);
-      for (const m of js.matchAll(/["'`]((?:x-)?api[-_]?key|Authorization|Bearer)["'`]/gi)) found.add("header:" + m[1]);
-    }
-  } catch (e) { console.log("discovery failed:", e.message); }
-  return [...found];
-}
-
-/* ---- 2. normalise whatever shape the API returns ---- */
-const num = (v) => (v == null || v === "" || isNaN(+v) ? null : +v);
-const pick = (o, ...keys) => { for (const k of keys) { const v = k.split(".").reduce((a, p) => (a == null ? a : a[p]), o); if (v != null && v !== "") return v; } return null; };
-const isMasq = (t) => {
-  if (!t) return false;
-  const id = typeof t === "object" ? (t.id || t._id || t.teamId) : t;
-  const name = typeof t === "object" ? (t.name || t.teamName || t.tag) : t;
-  return String(id) === TEAM || /^masq$/i.test(String(name || "").trim());
-};
-
-function findArray(obj, test, depth = 0) {
-  if (!obj || depth > 5) return null;
-  if (Array.isArray(obj) && obj.length && obj.some(test)) return obj;
-  if (typeof obj === "object") for (const v of Object.values(obj)) { const r = findArray(v, test, depth + 1); if (r) return r; }
+function seasonFrom(v) {
+  if (typeof v === "number") return v;
+  if (typeof v === "string" && /^\d+$/.test(v)) return +v;
+  if (v && typeof v === "object") for (const k of ["season", "latestSeason", "id", "number"]) if (/^\d+$/.test(String(v[k] ?? ""))) return +v[k];
   return null;
 }
 
-function normaliseMatch(m) {
-  const a = pick(m, "team1", "teamA", "home", "homeTeam", "teams.0");
-  const b = pick(m, "team2", "teamB", "away", "awayTeam", "teams.1");
-  let sa = num(pick(m, "score1", "scoreA", "homeScore", "team1Score", "team1.score", "teamA.score", "home.score", "teams.0.score", "result.0"));
-  let sb = num(pick(m, "score2", "scoreB", "awayScore", "team2Score", "team2.score", "teamB.score", "away.score", "teams.1.score", "result.1"));
-  const date = pick(m, "date", "startTime", "scheduledAt", "playedAt", "start", "time");
-  if (a && b) {
-    const masqFirst = isMasq(a) || !isMasq(b);
-    const opp = masqFirst ? b : a;
-    return {
-      opponent: typeof opp === "object" ? (opp.name || opp.teamName || opp.tag) : opp,
-      us: masqFirst ? sa : sb, them: masqFirst ? sb : sa, date: date || undefined,
-    };
-  }
-  // flattened shape: { opponent, scoreFor, scoreAgainst }
-  const opponent = pick(m, "opponent.name", "opponentName", "opponent", "vs");
-  return { opponent: typeof opponent === "object" ? opponent?.name : opponent, us: num(pick(m, "scoreFor", "ourScore", "us", "score.us", "roundsWon")), them: num(pick(m, "scoreAgainst", "theirScore", "them", "score.them", "roundsLost")), date: date || undefined };
-}
+try {
+  let season = +process.env.POWERSTATS_SEASON || null;
+  if (!season) season = seasonFrom(await get("Match/latestSeason").catch(() => null)) || 33;
 
-function normalise(raw) {
-  const matchArr = findArray(raw, (x) => x && typeof x === "object" && (("team1" in x || "teamA" in x || "home" in x || "teams" in x || "opponent" in x || "opponentName" in x)));
-  const all = (matchArr || []).map(normaliseMatch).filter((m) => m.opponent);
-  const now = Date.now();
-  const played = all.filter((m) => m.us != null && m.them != null && (m.us > 0 || m.them > 0));
-  const upcoming = all.filter((m) => !played.includes(m) && (!m.date || new Date(m.date).getTime() > now))
-    .sort((x, y) => new Date(x.date || 0) - new Date(y.date || 0));
-  played.sort((x, y) => (x.date && y.date ? new Date(x.date) - new Date(y.date) : 0));
+  const [players, matches, upcoming] = await Promise.all([
+    get(`PlayerStat/getPlayersByTeamId?teamid=${TEAM}&season=${season}`),
+    get(`Match/team?teamId=${TEAM}&season=${season}`),
+    get(`Match/getUpcomingMatchesForTeam?teamId=${TEAM}`).catch(() => []),
+  ]);
 
-  const players = {};
-  const plArr = findArray(raw, (x) => x && typeof x === "object" && ("nickname" in x || "nick" in x || "playerName" in x || "steamName" in x || "name" in x) && ("rating" in x || "kd" in x || "adr" in x || "kills" in x || "stats" in x));
-  for (const p of plArr || []) {
-    const nick = String(pick(p, "nickname", "nick", "playerName", "steamName", "name") || "").toLowerCase();
-    const id = Object.keys(ALIASES).find((k) => ALIASES[k].some((a) => nick.includes(a)));
+  /* players */
+  const out = {};
+  for (const p of Array.isArray(players) ? players : []) {
+    const steam = String(p.steamID || p.account?.steamID || "");
+    const nick = String(p.account?.playerName || p.playerName || "").toLowerCase();
+    const id = Object.keys(ROSTER).find((k) => ROSTER[k].steam.includes(steam) || ROSTER[k].names.includes(nick));
     if (!id) continue;
-    const s = p.stats || p;
-    const kills = num(pick(s, "kills")), deaths = num(pick(s, "deaths"));
-    const kd = num(pick(s, "kd", "kdRatio", "kdr")) ?? (kills && deaths ? kills / deaths : null);
-    const fmt = (v, d = 2) => (v == null ? null : (+v).toFixed(d));
-    players[id] = {
-      rating: fmt(num(pick(s, "rating", "hltvRating", "rating2", "powerRating"))),
-      kd: fmt(kd),
-      adr: fmt(num(pick(s, "adr", "averageDamage")), 1),
-      hs: fmt(num(pick(s, "hs", "hsPercent", "headshotPercentage", "hsp")), 1),
-      kast: fmt(num(pick(s, "kast")), 1),
-      maps: num(pick(s, "maps", "mapsPlayed", "matches")),
+    out[id] = {
+      rating: round(p.rating30 ?? p.rating21 ?? p.rating2, 2),
+      maps: p.gamesPlayed ?? null,
+      adr: round(p.adr, 1),
+      kd: round(p.kd, 2),
+      hs: round(p.hs, 1),
+      kast: round(p.kast, 1),
+      opening: round(p.openingDuelWinPercentage, 1),
+      kills: p.kills ?? null,
     };
   }
 
-  return {
+  /* matches: POWER Ligaen proper, oldest first */
+  const all = (Array.isArray(matches) ? matches : []).filter((m) => m.team1 && m.team2);
+  const league = all.filter((m) => m.division === "ligaen");
+  const list = (league.length ? league : all)
+    .filter((m) => m.team1score != null && m.team2score != null && (m.team1score || m.team2score))
+    .sort((a, b) => new Date(a.match_time) - new Date(b.match_time))
+    .map((m) => {
+      const first = m.team1.teamId === TEAM;
+      return {
+        opponent: (first ? m.team2 : m.team1).teamName,
+        us: first ? m.team1score : m.team2score,
+        them: first ? m.team2score : m.team1score,
+        date: m.match_time ? (m.match_time.endsWith("Z") ? m.match_time : m.match_time + "Z") : undefined,
+        map: mapName(m.mapName),
+      };
+    });
+
+  const up = (Array.isArray(upcoming) ? upcoming : [])
+    .filter((m) => m.team1 && m.team2)
+    .sort((a, b) => new Date(a.match_time || a.date) - new Date(b.match_time || b.date))[0];
+  const next = up ? {
+    opponent: (up.team1.teamId === TEAM ? up.team2 : up.team1).teamName,
+    date: up.match_time ? (String(up.match_time).endsWith("Z") ? up.match_time : up.match_time + "Z") : null,
+  } : null;
+
+  if (!list.length && !Object.keys(out).length) throw new Error("PowerStats returned no matches or player stats");
+
+  let prev = {};
+  try { prev = JSON.parse(await readFile(OUT, "utf8")); } catch {}
+  const data = {
     updated: new Date().toISOString(),
     source: "PowerStats.dk",
-    season: pick(raw, "season.name", "seasonName", "season") ? String(pick(raw, "season.name", "seasonName", "season")).replace(/^season\s*/i, "S") : "S33",
-    division: pick(raw, "division.name", "divisionName", "league.name") || "POWER Ligaen",
-    matches: played.map((m) => ({ opponent: m.opponent, us: m.us, them: m.them, ...(m.date ? { date: m.date } : {}) })),
-    next: upcoming[0] ? { opponent: upcoming[0].opponent, date: upcoming[0].date || null } : null,
-    players,
+    season: `S${season}`,
+    division: "POWER Ligaen",
+    statsScope: `Season ${season}, all Power Ligaen matches incl. qualifiers`,
+    matches: list.length ? list : prev.matches || [],
+    next,
+    players: out,
   };
+  // only write when something other than the timestamp changed
+  const strip = (o) => JSON.stringify({ ...o, updated: null });
+  if (strip(prev) === strip(data)) { console.log("No changes."); process.exit(0); }
+  await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
+  console.log(`Wrote ${OUT}: season ${season}, ${data.matches.length} league matches, players: ${Object.keys(out).join(", ") || "none"}`);
+} catch (e) {
+  console.log("Stats update skipped:", redact(e.message));
+  process.exit(0); // keep the last good data, don't fail the workflow
 }
-
-/* ---- 3. try endpoints ---- */
-const paths = [`/teams/${TEAM}`, `/team/${TEAM}`, `/teams/${TEAM}/matches`, `/team/${TEAM}/matches`, `/teams/${TEAM}/stats`, `/team/${TEAM}/stats`, `/teams/${TEAM}/players`, `/team/${TEAM}/players`];
-
-const merged = {};
-let hits = 0;
-for (const base of BASES) {
-  for (const path of paths) {
-    for (const [name, make] of authVariants()) {
-      const [url, headers] = make(base + path);
-      try {
-        const r = await getJSON(url, headers);
-        console.log(`${r.status}  ${name.padEnd(9)} ${redact(base + path)}  ${r.json ? "json" : "non-json"}`);
-        if (r.status === 200 && r.json) { merged[path] = r.json; hits++; break; }
-      } catch (e) { console.log(`ERR  ${name} ${redact(base + path)}  ${e.message}`); }
-    }
-  }
-  if (hits) { console.log(`Using base: ${base}`); break; }
-}
-
-if (!hits) {
-  console.log("\nNo endpoint returned data. Paths found in the PowerStats front-end:");
-  for (const p of await discover()) console.log("  ", redact(p));
-  console.log("\nSet the POWERSTATS_API_BASE / POWERSTATS_AUTH repository variables to match, then re-run.");
-  process.exit(0); // don't fail the workflow; keep last good stats.json
-}
-
-await mkdir("data", { recursive: true });
-await writeFile("data/powerstats-raw.json", JSON.stringify(merged, null, 2));
-const stats = normalise(merged);
-
-if (!stats.matches.length && !Object.keys(stats.players).length) {
-  console.log("Got responses but could not recognise matches/players — raw data saved to data/powerstats-raw.json for mapping.");
-  process.exit(0);
-}
-
-// keep the previous file's matches if the API only returned player stats
-let prev = {};
-try { prev = JSON.parse(await readFile(OUT, "utf8")); } catch {}
-if (!stats.matches.length && prev.matches) { stats.matches = prev.matches; stats.next = prev.next ?? null; }
-
-await writeFile(OUT, JSON.stringify(stats, null, 2) + "\n");
-console.log(`Wrote ${OUT}: ${stats.matches.length} matches, ${Object.keys(stats.players).length} players.`);

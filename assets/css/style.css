@@ -311,7 +311,7 @@ p { color: #c9cbcd; }
 }
 .card::before {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, transparent 48%, rgba(6,6,6,.82) 66%, #060606 80%);
+  background: linear-gradient(180deg, transparent 32%, rgba(6,6,6,.88) 52%, #060606 66%);
 }
 .card::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; z-index: 3;
@@ -514,8 +514,18 @@ p { color: #c9cbcd; }
 .modal__body { padding: 52px 40px 40px; display: flex; flex-direction: column; }
 .modal__name { font-family: var(--f-title); font-weight: 400; font-size: clamp(56px, 7vw, 92px); line-height: .9; text-transform: uppercase; margin: 0; }
 .modal__bio { margin: 22px 0 22px; color: var(--grey-1); }
-.modal__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 26px; }
+.modal__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 26px; }
 .modal__stats:empty { display: none; }
+.modal__stats .is-key { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(225,10,10,.18), transparent 70%), var(--bg-2); }
+.modal__stats .is-key dd { font-size: 54px; }
+.modal__statnote { margin: -14px 0 24px; font-size: 12px; color: var(--grey-3); }
+.modal__statnote:empty { display: none; }
+.card__stats {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 14px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+}
+.card__stats b { grid-row: 1; font-family: var(--f-num); font-weight: 500; font-size: 24px; line-height: 1; color: var(--white); }
+.card__stats i { grid-row: 2; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey-3); }
 .modal__stats div { background: var(--bg-2); padding: 14px 16px; }
 .modal__stats dt { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
 .modal__stats dd { margin: 2px 0 0; font-family: var(--f-num); font-size: 36px; line-height: 1; }
@@ -557,6 +567,9 @@ p { color: #c9cbcd; }
   .statboard { grid-template-columns: 1fr 1fr; }
   .stat--wide, .next { grid-column: 1 / -1; }
   .stat__val { font-size: 52px; }
+  .modal__stats { grid-template-columns: repeat(2, 1fr); }
+  .card__stats { column-gap: 10px; }
+  .card__stats b { font-size: 20px; }
   .matches__head, .match { grid-template-columns: 66px 1fr auto; padding: 0 14px; gap: 10px; }
   .match__round { font-size: 12px; white-space: nowrap; }
   .hero { align-items: flex-end; }

@@ -18,18 +18,18 @@ scripts/update-stats.mjs   pulls fresh data from the PowerStats API into data/st
 
 ## Live stats (PowerStats)
 
-The API key is **never** stored in the code. It lives in a GitHub repository secret:
+`scripts/update-stats.mjs` reads the same public endpoints powerstats.dk uses
+(`api.powerstats.dk/PowerStats/api/...`): player season stats, every match this season and
+upcoming matches. The GitHub Action **Update PowerStats** runs it **every 3 hours** and commits
+`data/stats.json` when something changed. The site shows rating 3.0, ADR and K/D on each card,
+and the full line (maps, HS %, KAST %, opening duels) in the player pop-up.
 
-1. Repo → **Settings → Secrets and variables → Actions → New repository secret**
-2. Name: `POWERSTATS_API_KEY`, value: your PowerStats key
-3. **Actions → Update PowerStats → Run workflow** to test it.
+The endpoints currently answer without a key. If PowerStats starts requiring one, add it as a
+repository secret named `POWERSTATS_API_KEY` (Settings → Secrets and variables → Actions); the
+script retries with it automatically. The key is never written to the repo.
 
-The workflow commits an updated `data/stats.json` whenever results change. If the API URL or
-auth style differs from the defaults, set repository *variables* `POWERSTATS_API_BASE`
-(e.g. `https://powerstats.dk/api`) and `POWERSTATS_AUTH` (`bearer`, `x-api-key` or `query`).
-The run log lists every endpoint tried and any API paths found in the PowerStats front-end.
-
-If the API is unreachable the site keeps showing the last good `data/stats.json`.
+Players are matched by Steam ID (see `ROSTER` in the script). When a new player joins, add their
+Steam ID there. If the API is unreachable the site keeps the last good `data/stats.json`.
 
 ## Editing content
 

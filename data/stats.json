@@ -1,80 +1,150 @@
 {
-  "updated": null,
-  "source": "Dust2.dk",
+  "updated": "2026-12-08T23:10:00Z",
+  "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
+  "statsScope": "Season 33, all Power Ligaen matches incl. qualifiers",
   "matches": [
     {
       "opponent": "EAC EXTRA",
       "us": 13,
-      "them": 11
+      "them": 11,
+      "date": "2026-09-14T16:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "Linx Legacy",
       "us": 4,
-      "them": 13
+      "them": 13,
+      "date": "2026-09-21T18:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "STATE",
       "us": 6,
-      "them": 13
+      "them": 13,
+      "date": "2026-09-28T18:00:00Z",
+      "map": "Cache"
     },
     {
       "opponent": "ECSTATIC",
       "us": 1,
-      "them": 13
+      "them": 13,
+      "date": "2026-09-28T19:00:00Z",
+      "map": "Ancient"
     },
     {
       "opponent": "XI Esport",
       "us": 13,
-      "them": 7
+      "them": 7,
+      "date": "2026-10-05T18:00:00Z",
+      "map": "Cache"
     },
     {
       "opponent": "MASONIC",
       "us": 3,
-      "them": 13
+      "them": 13,
+      "date": "2026-10-06T17:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "struggletony",
       "us": 13,
-      "them": 11
+      "them": 11,
+      "date": "2026-10-07T20:00:00Z",
+      "map": "Cache"
     },
     {
       "opponent": "XI Esport",
       "us": 6,
-      "them": 13
+      "them": 13,
+      "date": "2026-10-19T16:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "struggletony",
       "us": 7,
-      "them": 13
+      "them": 13,
+      "date": "2026-10-19T20:00:00Z",
+      "map": "Anubis"
     },
     {
       "opponent": "ECSTATIC",
       "us": 13,
-      "them": 11
+      "them": 11,
+      "date": "2026-10-26T17:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "Linx Legacy",
       "us": 7,
-      "them": 13
+      "them": 13,
+      "date": "2026-11-02T18:00:00Z",
+      "map": "Dust 2"
     },
     {
       "opponent": "MASONIC",
       "us": 2,
-      "them": 13
+      "them": 13,
+      "date": "2026-11-03T17:00:00Z",
+      "map": "Nuke"
     },
     {
       "opponent": "STATE",
       "us": 5,
-      "them": 13
+      "them": 13,
+      "date": "2026-11-09T17:00:00Z",
+      "map": "Cache"
     },
     {
       "opponent": "EAC EXTRA",
       "us": 7,
-      "them": 13
+      "them": 13,
+      "date": "2026-11-09T18:00:00Z",
+      "map": "Inferno"
     }
   ],
   "next": null,
-  "players": {}
+  "players": {
+    "crax": {
+      "rating": 1.27,
+      "maps": 33,
+      "adr": 83.0,
+      "kd": 1.17,
+      "hs": 64.1,
+      "kast": 75.3,
+      "opening": 62.8,
+      "kills": 557
+    },
+    "deeque": {
+      "rating": 1.1,
+      "maps": 33,
+      "adr": 74.3,
+      "kd": 0.9,
+      "hs": 55.6,
+      "kast": 70.6,
+      "opening": 45.4,
+      "kills": 473
+    },
+    "superflik": {
+      "rating": 0.97,
+      "maps": 32,
+      "adr": 75.2,
+      "kd": 0.87,
+      "hs": 51.0,
+      "kast": 68.8,
+      "opening": 45.7,
+      "kills": 486
+    },
+    "joker": {
+      "rating": 0.71,
+      "maps": 7,
+      "adr": 55.7,
+      "kd": 0.52,
+      "hs": 71.6,
+      "kast": 63.9,
+      "opening": 11.9,
+      "kills": 56
+    }
+  }
 }
