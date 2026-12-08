@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T23:10:00Z",
+  "updated": "2026-12-08T23:12:16.103Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -106,16 +106,6 @@
   ],
   "next": null,
   "players": {
-    "crax": {
-      "rating": 1.27,
-      "maps": 33,
-      "adr": 83.0,
-      "kd": 1.17,
-      "hs": 64.1,
-      "kast": 75.3,
-      "opening": 62.8,
-      "kills": 557
-    },
     "deeque": {
       "rating": 1.1,
       "maps": 33,
@@ -131,7 +121,7 @@
       "maps": 32,
       "adr": 75.2,
       "kd": 0.87,
-      "hs": 51.0,
+      "hs": 51,
       "kast": 68.8,
       "opening": 45.7,
       "kills": 486
@@ -145,6 +135,16 @@
       "kast": 63.9,
       "opening": 11.9,
       "kills": 56
+    },
+    "crax": {
+      "rating": 1.27,
+      "maps": 33,
+      "adr": 83,
+      "kd": 1.17,
+      "hs": 64.1,
+      "kast": 75.3,
+      "opening": 62.8,
+      "kills": 557
     }
   }
 }
