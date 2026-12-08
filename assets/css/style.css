@@ -420,6 +420,21 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 
 /* ---------- results ---------- */
 .results { background: var(--bg-2); border-block: 1px solid var(--line); }
+.results__bar { display: flex; justify-content: flex-start; margin: -20px 0 22px; }
+.season-pick { display: inline-flex; align-items: center; gap: 14px; position: relative; }
+.season-pick[hidden] { display: none; }
+.season-pick > span { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
+.season-pick select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  height: 46px; padding: 0 48px 0 18px; min-width: 220px;
+  font: 600 15px/1 var(--f-sub); color: var(--white);
+  background: var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23e10a0a' stroke-width='2'/></svg>") no-repeat right 18px center;
+  border: 1px solid var(--line-2); border-radius: 0;
+  transition: border-color .2s;
+}
+.season-pick select:hover, .season-pick select:focus-visible { border-color: var(--white); }
+.season-pick option { background: var(--bg-2); color: var(--white); }
+.match.is-playoff .match__round { color: var(--red-2); }
 .results__grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
 .statboard { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); position: sticky; top: 100px; }
 .stat, .next { background: var(--bg-2); padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -454,7 +469,7 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 .match::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; }
 .match.is-win::before { background: var(--white); }
 .match__round { font-size: 13px; color: var(--grey-2); font-weight: 500; }
-.match__round small { display: block; font-size: 11px; color: var(--grey-3); letter-spacing: .08em; }
+.match__round small { display: block; font-size: 11px; color: var(--grey-3); letter-spacing: .08em; white-space: nowrap; }
 .match__opp { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 16px; }
 .match__vs { font-family: var(--f-title); font-size: 13px; color: var(--grey-3); }
 .match__score { display: flex; align-items: center; gap: 12px; font-family: var(--f-num); font-size: 30px; line-height: 1; }

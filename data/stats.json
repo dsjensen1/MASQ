@@ -10,98 +10,112 @@
       "us": 13,
       "them": 11,
       "date": "2026-09-14T16:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "Linx Legacy",
       "us": 4,
       "them": 13,
       "date": "2026-09-21T18:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "STATE",
       "us": 6,
       "them": 13,
       "date": "2026-09-28T18:00:00Z",
-      "map": "Cache"
+      "map": "Cache",
+      "stage": "Ligaen"
     },
     {
       "opponent": "ECSTATIC",
       "us": 1,
       "them": 13,
       "date": "2026-09-28T19:00:00Z",
-      "map": "Ancient"
+      "map": "Ancient",
+      "stage": "Ligaen"
     },
     {
       "opponent": "XI Esport",
       "us": 13,
       "them": 7,
       "date": "2026-10-05T18:00:00Z",
-      "map": "Cache"
+      "map": "Cache",
+      "stage": "Ligaen"
     },
     {
       "opponent": "MASONIC",
       "us": 3,
       "them": 13,
       "date": "2026-10-06T17:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "struggletony",
       "us": 13,
       "them": 11,
       "date": "2026-10-07T20:00:00Z",
-      "map": "Cache"
+      "map": "Cache",
+      "stage": "Ligaen"
     },
     {
       "opponent": "XI Esport",
       "us": 6,
       "them": 13,
       "date": "2026-10-19T16:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "struggletony",
       "us": 7,
       "them": 13,
       "date": "2026-10-19T20:00:00Z",
-      "map": "Anubis"
+      "map": "Anubis",
+      "stage": "Ligaen"
     },
     {
       "opponent": "ECSTATIC",
       "us": 13,
       "them": 11,
       "date": "2026-10-26T17:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "Linx Legacy",
       "us": 7,
       "them": 13,
       "date": "2026-11-02T18:00:00Z",
-      "map": "Dust 2"
+      "map": "Dust 2",
+      "stage": "Ligaen"
     },
     {
       "opponent": "MASONIC",
       "us": 2,
       "them": 13,
       "date": "2026-11-03T17:00:00Z",
-      "map": "Nuke"
+      "map": "Nuke",
+      "stage": "Ligaen"
     },
     {
       "opponent": "STATE",
       "us": 5,
       "them": 13,
       "date": "2026-11-09T17:00:00Z",
-      "map": "Cache"
+      "map": "Cache",
+      "stage": "Ligaen"
     },
     {
       "opponent": "EAC EXTRA",
       "us": 7,
       "them": 13,
       "date": "2026-11-09T18:00:00Z",
-      "map": "Inferno"
+      "map": "Inferno",
+      "stage": "Ligaen"
     }
   ],
   "next": null,
@@ -146,5 +160,205 @@
       "opening": 62.8,
       "kills": 557
     }
-  }
+  },
+  "seasons": [
+    {
+      "season": "S33",
+      "division": "POWER Ligaen",
+      "matches": [
+        {
+          "opponent": "EAC EXTRA",
+          "us": 13,
+          "them": 11,
+          "date": "2026-09-14T16:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "Linx Legacy",
+          "us": 4,
+          "them": 13,
+          "date": "2026-09-21T18:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "STATE",
+          "us": 6,
+          "them": 13,
+          "date": "2026-09-28T18:00:00Z",
+          "map": "Cache",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "ECSTATIC",
+          "us": 1,
+          "them": 13,
+          "date": "2026-09-28T19:00:00Z",
+          "map": "Ancient",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "XI Esport",
+          "us": 13,
+          "them": 7,
+          "date": "2026-10-05T18:00:00Z",
+          "map": "Cache",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "MASONIC",
+          "us": 3,
+          "them": 13,
+          "date": "2026-10-06T17:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "struggletony",
+          "us": 13,
+          "them": 11,
+          "date": "2026-10-07T20:00:00Z",
+          "map": "Cache",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "XI Esport",
+          "us": 6,
+          "them": 13,
+          "date": "2026-10-19T16:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "struggletony",
+          "us": 7,
+          "them": 13,
+          "date": "2026-10-19T20:00:00Z",
+          "map": "Anubis",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "ECSTATIC",
+          "us": 13,
+          "them": 11,
+          "date": "2026-10-26T17:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "Linx Legacy",
+          "us": 7,
+          "them": 13,
+          "date": "2026-11-02T18:00:00Z",
+          "map": "Dust 2",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "MASONIC",
+          "us": 2,
+          "them": 13,
+          "date": "2026-11-03T17:00:00Z",
+          "map": "Nuke",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "STATE",
+          "us": 5,
+          "them": 13,
+          "date": "2026-11-09T17:00:00Z",
+          "map": "Cache",
+          "stage": "Ligaen"
+        },
+        {
+          "opponent": "EAC EXTRA",
+          "us": 7,
+          "them": 13,
+          "date": "2026-11-09T18:00:00Z",
+          "map": "Inferno",
+          "stage": "Ligaen"
+        }
+      ],
+      "next": null
+    },
+    {
+      "season": "S32",
+      "division": "POWER Ligaen",
+      "matches": [
+        {
+          "opponent": "L.820",
+          "us": 2,
+          "them": 1,
+          "date": "2026-04-27T20:00:00Z",
+          "stage": "Ligaen",
+          "bo3": true
+        },
+        {
+          "opponent": "Washed",
+          "us": 0,
+          "them": 2,
+          "date": "2026-05-04T17:00:00Z",
+          "stage": "Ligaen",
+          "bo3": true
+        },
+        {
+          "opponent": "Invicta",
+          "us": 0,
+          "them": 2,
+          "date": "2026-05-18T20:00:00Z",
+          "stage": "Ligaen",
+          "bo3": true
+        },
+        {
+          "opponent": "Linx Legacy",
+          "us": 2,
+          "them": 0,
+          "date": "2026-05-28T19:25:00Z",
+          "stage": "Ligaen",
+          "bo3": true
+        },
+        {
+          "opponent": "Team Eclipse",
+          "us": 2,
+          "them": 0,
+          "date": "2026-06-04T20:00:00Z",
+          "stage": "Ligaen",
+          "bo3": true
+        },
+        {
+          "opponent": "XI Esport",
+          "us": 13,
+          "them": 8,
+          "date": "2026-06-12T18:00:00Z",
+          "stage": "Playoff",
+          "map": "Nuke"
+        },
+        {
+          "opponent": "MASONIC",
+          "us": 2,
+          "them": 1,
+          "date": "2026-06-12T19:45:00Z",
+          "stage": "Playoff",
+          "bo3": true
+        },
+        {
+          "opponent": "Washed",
+          "us": 0,
+          "them": 2,
+          "date": "2026-06-13T14:15:00Z",
+          "stage": "Playoff",
+          "bo3": true
+        },
+        {
+          "opponent": "STATE",
+          "us": 1,
+          "them": 2,
+          "date": "2026-06-13T18:30:00Z",
+          "stage": "Playoff",
+          "bo3": true
+        }
+      ],
+      "next": null
+    }
+  ]
 }

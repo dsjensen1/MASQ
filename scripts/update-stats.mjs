@@ -60,11 +60,15 @@ try {
   let season = +process.env.POWERSTATS_SEASON || null;
   if (!season) season = seasonFrom(await get("Match/latestSeason").catch(() => null)) || 33;
 
-  const [players, matches, upcoming] = await Promise.all([
+  const [players, upcoming, played] = await Promise.all([
     get(`PlayerStat/getPlayersByTeamId?teamid=${TEAM}&season=${season}`),
-    get(`Match/team?teamId=${TEAM}&season=${season}`),
     get(`Match/getUpcomingMatchesForTeam?teamId=${TEAM}`).catch(() => []),
+    get(`Team/getSeasonsPlayed/${TEAM}`).catch(() => [season]),
   ]);
+  const seasonNums = [...new Set([season, ...(Array.isArray(played) ? played : []).map(Number).filter(Boolean)])].sort((a, b) => b - a);
+  const bySeason = {};
+  for (const n of seasonNums) bySeason[n] = await get(`Match/team?teamId=${TEAM}&season=${n}`).catch(() => []);
+  const matches = bySeason[season];
 
   /* players */
   const out = {};
@@ -85,23 +89,25 @@ try {
     };
   }
 
-  /* matches: POWER Ligaen proper, oldest first */
-  const all = (Array.isArray(matches) ? matches : []).filter((m) => m.team1 && m.team2);
-  const league = all.filter((m) => m.division === "ligaen");
-  const list = (league.length ? league : all)
+  /* matches per season: POWER Ligaen + playoffs (qualifiers left out), oldest first */
+  const fixTime = (t) => (t ? (/[zZ]|[+-]\d\d:?\d\d$/.test(t) ? t : t.replace(/\.\d+$/, "") + "Z") : undefined);
+  const seasonMatches = (arr) => (Array.isArray(arr) ? arr : [])
+    .filter((m) => m.team1 && m.team2 && (m.division === "ligaen" || /playoff/i.test(m.division || "") || m.playoff && m.division === "ligaen"))
     .filter((m) => m.team1score != null && m.team2score != null && (m.team1score || m.team2score))
-    .sort((a, b) => new Date(a.match_time) - new Date(b.match_time))
+    .sort((a, b) => new Date(fixTime(a.match_time)) - new Date(fixTime(b.match_time)))
     .map((m) => {
       const first = m.team1.teamId === TEAM;
-      return {
+      const o = {
         opponent: (first ? m.team2 : m.team1).teamName,
         us: first ? m.team1score : m.team2score,
         them: first ? m.team2score : m.team1score,
-        date: m.match_time ? (m.match_time.endsWith("Z") ? m.match_time : m.match_time + "Z") : undefined,
-        map: mapName(m.mapName),
+        date: fixTime(m.match_time),
+        stage: /playoff/i.test(m.division || "") ? "Playoff" : "Ligaen",
       };
+      if (m.bo3) o.bo3 = true; else if (m.mapName) o.map = mapName(m.mapName);
+      return o;
     });
-
+  const list = seasonMatches(matches);
   const up = (Array.isArray(upcoming) ? upcoming : [])
     .filter((m) => m.team1 && m.team2)
     .sort((a, b) => new Date(a.match_time || a.date) - new Date(b.match_time || b.date))[0];
@@ -123,6 +129,12 @@ try {
     matches: list.length ? list : prev.matches || [],
     next,
     players: out,
+    seasons: seasonNums.map((n) => ({
+      season: `S${n}`,
+      division: "POWER Ligaen",
+      matches: n === season ? (list.length ? list : prev.matches || []) : seasonMatches(bySeason[n]),
+      next: n === season ? next : null,
+    })).filter((x) => x.matches.length || x.season === `S${season}`),
   };
   // only write when something other than the timestamp changed
   const strip = (o) => JSON.stringify({ ...o, updated: null });

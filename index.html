@@ -209,18 +209,25 @@
           <p class="sec-head__aside">Competing in POWER Ligaen, the top division of the Danish league system. <span id="stats-updated"></span></p>
         </header>
 
+        <div class="results__bar">
+          <label class="season-pick">
+            <span>Season</span>
+            <select id="season-select" aria-label="Choose season"><option>Season 33 (current)</option></select>
+          </label>
+        </div>
+
         <div class="results__grid">
           <div class="statboard" id="statboard">
             <div class="stat"><span class="stat__val" data-stat="season">S33</span><span class="stat__lbl">Season</span></div>
             <div class="stat"><span class="stat__val" data-stat="played">14</span><span class="stat__lbl">Matches</span></div>
             <div class="stat"><span class="stat__val" data-stat="wins">4</span><span class="stat__lbl">Wins</span></div>
-            <div class="stat"><span class="stat__val" data-stat="rounds">100</span><span class="stat__lbl">Rounds won</span></div>
+            <div class="stat"><span class="stat__val" data-stat="winrate">29%</span><span class="stat__lbl">Win rate</span></div>
             <div class="stat stat--wide">
               <span class="stat__lbl">Form</span>
               <span class="form" id="form"></span>
             </div>
             <div class="next">
-              <span class="stat__lbl">Next match</span>
+              <span class="stat__lbl" id="next-label">Next match</span>
               <span class="next__opp" id="next-opp">TBA</span>
               <span class="next__meta" id="next-meta">Follow the schedule on HLTV and Dust2.dk</span>
             </div>

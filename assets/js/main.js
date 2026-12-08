@@ -9,7 +9,7 @@
   /* ---------- fallback data (POWER Ligaen season 33, from PowerStats.dk) ---------- */
   // mirror of data/stats.json at build time; the live file (refreshed every 3 h) replaces it on load
   const FALLBACK = {
-    "updated": "2026-12-08T23:10:00Z",
+    "updated": "2026-12-08T23:12:16.103Z",
     "source": "PowerStats.dk",
     "season": "S33",
     "division": "POWER Ligaen",
@@ -20,112 +20,116 @@
         "us": 13,
         "them": 11,
         "date": "2026-09-14T16:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "Linx Legacy",
         "us": 4,
         "them": 13,
         "date": "2026-09-21T18:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "STATE",
         "us": 6,
         "them": 13,
         "date": "2026-09-28T18:00:00Z",
-        "map": "Cache"
+        "map": "Cache",
+        "stage": "Ligaen"
       },
       {
         "opponent": "ECSTATIC",
         "us": 1,
         "them": 13,
         "date": "2026-09-28T19:00:00Z",
-        "map": "Ancient"
+        "map": "Ancient",
+        "stage": "Ligaen"
       },
       {
         "opponent": "XI Esport",
         "us": 13,
         "them": 7,
         "date": "2026-10-05T18:00:00Z",
-        "map": "Cache"
+        "map": "Cache",
+        "stage": "Ligaen"
       },
       {
         "opponent": "MASONIC",
         "us": 3,
         "them": 13,
         "date": "2026-10-06T17:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "struggletony",
         "us": 13,
         "them": 11,
         "date": "2026-10-07T20:00:00Z",
-        "map": "Cache"
+        "map": "Cache",
+        "stage": "Ligaen"
       },
       {
         "opponent": "XI Esport",
         "us": 6,
         "them": 13,
         "date": "2026-10-19T16:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "struggletony",
         "us": 7,
         "them": 13,
         "date": "2026-10-19T20:00:00Z",
-        "map": "Anubis"
+        "map": "Anubis",
+        "stage": "Ligaen"
       },
       {
         "opponent": "ECSTATIC",
         "us": 13,
         "them": 11,
         "date": "2026-10-26T17:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "Linx Legacy",
         "us": 7,
         "them": 13,
         "date": "2026-11-02T18:00:00Z",
-        "map": "Dust 2"
+        "map": "Dust 2",
+        "stage": "Ligaen"
       },
       {
         "opponent": "MASONIC",
         "us": 2,
         "them": 13,
         "date": "2026-11-03T17:00:00Z",
-        "map": "Nuke"
+        "map": "Nuke",
+        "stage": "Ligaen"
       },
       {
         "opponent": "STATE",
         "us": 5,
         "them": 13,
         "date": "2026-11-09T17:00:00Z",
-        "map": "Cache"
+        "map": "Cache",
+        "stage": "Ligaen"
       },
       {
         "opponent": "EAC EXTRA",
         "us": 7,
         "them": 13,
         "date": "2026-11-09T18:00:00Z",
-        "map": "Inferno"
+        "map": "Inferno",
+        "stage": "Ligaen"
       }
     ],
     "next": null,
     "players": {
-      "crax": {
-        "rating": 1.27,
-        "maps": 33,
-        "adr": 83.0,
-        "kd": 1.17,
-        "hs": 64.1,
-        "kast": 75.3,
-        "opening": 62.8,
-        "kills": 557
-      },
       "deeque": {
         "rating": 1.1,
         "maps": 33,
@@ -141,7 +145,7 @@
         "maps": 32,
         "adr": 75.2,
         "kd": 0.87,
-        "hs": 51.0,
+        "hs": 51,
         "kast": 68.8,
         "opening": 45.7,
         "kills": 486
@@ -155,9 +159,219 @@
         "kast": 63.9,
         "opening": 11.9,
         "kills": 56
+      },
+      "crax": {
+        "rating": 1.27,
+        "maps": 33,
+        "adr": 83,
+        "kd": 1.17,
+        "hs": 64.1,
+        "kast": 75.3,
+        "opening": 62.8,
+        "kills": 557
       }
-    }
-  };
+    },
+    "seasons": [
+      {
+        "season": "S33",
+        "division": "POWER Ligaen",
+        "matches": [
+          {
+            "opponent": "EAC EXTRA",
+            "us": 13,
+            "them": 11,
+            "date": "2026-09-14T16:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "Linx Legacy",
+            "us": 4,
+            "them": 13,
+            "date": "2026-09-21T18:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "STATE",
+            "us": 6,
+            "them": 13,
+            "date": "2026-09-28T18:00:00Z",
+            "map": "Cache",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "ECSTATIC",
+            "us": 1,
+            "them": 13,
+            "date": "2026-09-28T19:00:00Z",
+            "map": "Ancient",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "XI Esport",
+            "us": 13,
+            "them": 7,
+            "date": "2026-10-05T18:00:00Z",
+            "map": "Cache",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "MASONIC",
+            "us": 3,
+            "them": 13,
+            "date": "2026-10-06T17:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "struggletony",
+            "us": 13,
+            "them": 11,
+            "date": "2026-10-07T20:00:00Z",
+            "map": "Cache",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "XI Esport",
+            "us": 6,
+            "them": 13,
+            "date": "2026-10-19T16:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "struggletony",
+            "us": 7,
+            "them": 13,
+            "date": "2026-10-19T20:00:00Z",
+            "map": "Anubis",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "ECSTATIC",
+            "us": 13,
+            "them": 11,
+            "date": "2026-10-26T17:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "Linx Legacy",
+            "us": 7,
+            "them": 13,
+            "date": "2026-11-02T18:00:00Z",
+            "map": "Dust 2",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "MASONIC",
+            "us": 2,
+            "them": 13,
+            "date": "2026-11-03T17:00:00Z",
+            "map": "Nuke",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "STATE",
+            "us": 5,
+            "them": 13,
+            "date": "2026-11-09T17:00:00Z",
+            "map": "Cache",
+            "stage": "Ligaen"
+          },
+          {
+            "opponent": "EAC EXTRA",
+            "us": 7,
+            "them": 13,
+            "date": "2026-11-09T18:00:00Z",
+            "map": "Inferno",
+            "stage": "Ligaen"
+          }
+        ],
+        "next": null
+      },
+      {
+        "season": "S32",
+        "division": "POWER Ligaen",
+        "matches": [
+          {
+            "opponent": "L.820",
+            "us": 2,
+            "them": 1,
+            "date": "2026-04-27T20:00:00Z",
+            "stage": "Ligaen",
+            "bo3": true
+          },
+          {
+            "opponent": "Washed",
+            "us": 0,
+            "them": 2,
+            "date": "2026-05-04T17:00:00Z",
+            "stage": "Ligaen",
+            "bo3": true
+          },
+          {
+            "opponent": "Invicta",
+            "us": 0,
+            "them": 2,
+            "date": "2026-05-18T20:00:00Z",
+            "stage": "Ligaen",
+            "bo3": true
+          },
+          {
+            "opponent": "Linx Legacy",
+            "us": 2,
+            "them": 0,
+            "date": "2026-05-28T19:25:00Z",
+            "stage": "Ligaen",
+            "bo3": true
+          },
+          {
+            "opponent": "Team Eclipse",
+            "us": 2,
+            "them": 0,
+            "date": "2026-06-04T20:00:00Z",
+            "stage": "Ligaen",
+            "bo3": true
+          },
+          {
+            "opponent": "XI Esport",
+            "us": 13,
+            "them": 8,
+            "date": "2026-06-12T18:00:00Z",
+            "stage": "Playoff",
+            "map": "Nuke"
+          },
+          {
+            "opponent": "MASONIC",
+            "us": 2,
+            "them": 1,
+            "date": "2026-06-12T19:45:00Z",
+            "stage": "Playoff",
+            "bo3": true
+          },
+          {
+            "opponent": "Washed",
+            "us": 0,
+            "them": 2,
+            "date": "2026-06-13T14:15:00Z",
+            "stage": "Playoff",
+            "bo3": true
+          },
+          {
+            "opponent": "STATE",
+            "us": 1,
+            "them": 2,
+            "date": "2026-06-13T18:30:00Z",
+            "stage": "Playoff",
+            "bo3": true
+          }
+        ],
+        "next": null
+      }
+    ]
+  };;
 
   /* ---------- player profiles ---------- */
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
@@ -215,41 +429,74 @@
   /* ---------- results ---------- */
   let STATS = FALLBACK;
 
+  // one entry per season, newest first (older stats.json files had a single season at top level)
+  const seasonsOf = (d) => (Array.isArray(d.seasons) && d.seasons.length
+    ? d.seasons
+    : [{ season: d.season, division: d.division, matches: d.matches || [], next: d.next }]);
+  const seasonSelect = $("#season-select");
+  let selected = null;
+
+  function fillSeasons(data) {
+    const list = seasonsOf(data);
+    if (!selected || !list.some((x) => x.season === selected)) selected = list[0] && list[0].season;
+    seasonSelect.innerHTML = list.map((x, i) =>
+      `<option value="${esc(x.season)}"${x.season === selected ? " selected" : ""}>Season ${esc(String(x.season).replace(/^S/, ""))}${i === 0 ? " (current)" : ""}</option>`).join("");
+    seasonSelect.closest(".season-pick").hidden = list.length < 2;
+  }
+
   function render(data) {
-    const matches = Array.isArray(data.matches) ? data.matches : [];
+    const list = seasonsOf(data);
+    const sea = list.find((x) => x.season === selected) || list[0] || { matches: [] };
+    const isCurrent = sea === list[0];
+    const matches = Array.isArray(sea.matches) ? sea.matches : [];
     const wins = matches.filter((m) => +m.us > +m.them).length;
-    const rounds = matches.reduce((n, m) => n + (+m.us || 0), 0);
     const set = (k, v) => { const el = $(`[data-stat="${k}"]`); if (el) el.textContent = v; };
-    set("season", data.season || "—");
-    set("played", data.played ?? matches.length);
-    set("wins", data.wins ?? wins);
-    set("rounds", data.roundsWon ?? rounds);
+    set("season", sea.season || "—");
+    set("played", matches.length);
+    set("wins", wins);
+    set("winrate", matches.length ? Math.round((wins / matches.length) * 100) + "%" : "—");
 
     // form: last 5, most recent last
-    const last = matches.slice(-5);
-    $("#form").innerHTML = last.map((m) => {
+    $("#form").innerHTML = matches.slice(-5).map((m) => {
       const w = +m.us > +m.them;
       return `<b class="${w ? "w" : "l"}" title="${esc(m.opponent)} ${m.us}–${m.them}">${w ? "W" : "L"}</b>`;
     }).join("") || "<span class='next__meta'>No matches yet</span>";
 
-    // match list, most recent first
-    $("#matches").innerHTML = matches.map((m, i) => ({ m, i })).reverse().map(({ m, i }) => {
+    // match list, most recent first; league rounds numbered, playoffs labelled
+    let round = 0;
+    const rows = matches.map((m) => {
+      const stage = m.stage || "Ligaen";
+      const label = m.label || (/playoff/i.test(stage) ? "Playoffs" : `Round ${++round}`);
+      return { m, label };
+    });
+    $("#matches").innerHTML = rows.reverse().map(({ m, label }) => {
       const w = +m.us > +m.them;
-      const label = m.label || `Round ${i + 1}`;
-      const date = [m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Copenhagen" }) : "", m.map || ""].filter(Boolean).join(" · ") || (data.division || "");
-      const inner = `
-        <span class="match__round">${esc(label)}<small>${esc(date)}</small></span>
+      const when = m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Copenhagen" }) : "";
+      const small = [when, m.bo3 ? "Bo3" : m.map || ""].filter(Boolean).join(" · ") || (sea.division || "");
+      return `<li class="match ${w ? "is-win" : "is-loss"}${/playoff/i.test(m.stage || "") ? " is-playoff" : ""}">
+        <span class="match__round">${esc(label)}<small>${esc(small)}</small></span>
         <span class="match__opp"><span class="match__vs">vs</span>${esc(m.opponent)}</span>
-        <span class="match__score"><span class="us">${esc(m.us)}</span><span class="them">${esc(m.them)}</span><span class="res ${w ? "res--w" : "res--l"}">${w ? "W" : "L"}</span></span>`;
-      return `<li class="match ${w ? "is-win" : "is-loss"}">${inner}</li>`;
-    }).join("");
+        <span class="match__score"><span class="us">${esc(m.us)}</span><span class="them">${esc(m.them)}</span><span class="res ${w ? "res--w" : "res--l"}">${w ? "W" : "L"}</span></span></li>`;
+    }).join("") || `<li class="match"><span class="match__round">—</span><span class="match__opp">No matches recorded</span><span></span></li>`;
 
-    if (data.next && data.next.opponent) {
-      $("#next-opp").textContent = "vs " + data.next.opponent;
-      const d = data.next.date ? new Date(data.next.date) : null;
-      $("#next-meta").textContent = d && !isNaN(d)
-        ? d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (data.division ? " · " + data.division : "")
-        : (data.division || "");
+    // right-hand box: next match for the current season, season summary for past ones
+    const lbl = $("#next-label"), opp = $("#next-opp"), meta = $("#next-meta");
+    if (isCurrent) {
+      lbl.textContent = "Next match";
+      if (sea.next && sea.next.opponent) {
+        opp.textContent = "vs " + sea.next.opponent;
+        const d = sea.next.date ? new Date(sea.next.date) : null;
+        meta.textContent = d && !isNaN(d)
+          ? d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Copenhagen" }) + (sea.division ? " · " + sea.division : "")
+          : (sea.division || "");
+      } else { opp.textContent = "TBA"; meta.textContent = "Follow the schedule on HLTV and Dust2.dk"; }
+    } else {
+      const po = matches.filter((m) => /playoff/i.test(m.stage || ""));
+      lbl.textContent = "Season summary";
+      opp.textContent = po.length ? "Reached playoffs" : "Season complete";
+      const lg = matches.filter((m) => !/playoff/i.test(m.stage || ""));
+      const rec = (a) => `${a.filter((m) => +m.us > +m.them).length}–${a.filter((m) => +m.us <= +m.them).length}`;
+      meta.textContent = [`League ${rec(lg)}`, po.length ? `Playoffs ${rec(po)}` : ""].filter(Boolean).join(" · ");
     }
 
     if (data.updated) {
@@ -258,11 +505,13 @@
     }
   }
 
+  seasonSelect.addEventListener("change", () => { selected = seasonSelect.value; render(STATS); });
+  fillSeasons(FALLBACK);
   render(FALLBACK);
   fetch("data/stats.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
-      if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); }
+      if (d && (seasonsOf(d)[0].matches || []).length) { STATS = d; fillSeasons(d); render(d); }
       else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); }
     })
     .catch(() => {});
