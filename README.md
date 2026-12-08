@@ -31,6 +31,14 @@ script retries with it automatically. The key is never written to the repo.
 Players are matched by Steam ID (see `ROSTER` in the script). When a new player joins, add their
 Steam ID there. If the API is unreachable the site keeps the last good `data/stats.json`.
 
+## Twitch live pop-up
+
+While twitch.tv/MASQ_Official is live, a pop-up with the muted stream appears in the corner and the
+Twitch icons get a red live dot. Status is checked through the free DecAPI service (decapi.me) on
+load and every 2 minutes; no key needed. Visitors who close it won't see it again that session.
+Add `#live-demo` to the page URL to preview it. The embedded player only works on the real
+domain (Twitch requires it), so file previews show the pop-up without video.
+
 ## Editing content
 
 - **Roster / player links:** cards in `index.html` (`#roster`) and the `PLAYERS` object in `assets/js/main.js`.

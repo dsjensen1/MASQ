@@ -348,6 +348,57 @@
     let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fill, 150); });
   }
 
+  /* ---------- Twitch: pop-up while MASQ_Official is live ----------
+     Live status comes from DecAPI (public, no key, CORS-enabled), checked on load and every 2 min.
+     Add #live-demo to the URL to preview the pop-up. */
+  const TWITCH = "masq_official";
+  const live = $("#live");
+  if (live) {
+    let shown = false, dismissed = false;
+    try { dismissed = sessionStorage.getItem("masq-live-dismissed") === "1"; } catch {}
+    const txt = (path) => fetch(`https://decapi.me/twitch/${path}/${TWITCH}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => t.trim());
+    const isErr = (t) => !t || /offline|not found|error|invalid|no user|could not/i.test(t);
+
+    const showLive = (title, game, uptime) => {
+      document.body.classList.add("is-live");
+      if (title && !isErr(title)) $("#live-title").textContent = title;
+      $("#live-meta").textContent = [game && !isErr(game) ? game : "", uptime ? "Live for " + uptime : "twitch.tv/MASQ_Official"].filter(Boolean).join(" · ");
+      if (dismissed || shown) return;
+      const host = location.hostname;
+      if (host && matchMedia("(min-width: 641px)").matches && !$("iframe", $("#live-player"))) {
+        const f = document.createElement("iframe");
+        f.src = `https://player.twitch.tv/?channel=${TWITCH}&parent=${encodeURIComponent(host)}&muted=true&autoplay=true`;
+        f.title = "MASQ live on Twitch"; f.allow = "autoplay; fullscreen"; f.loading = "lazy";
+        $("#live-player").appendChild(f);
+      }
+      live.hidden = false; shown = true;
+    };
+    const hideLive = () => {
+      document.body.classList.remove("is-live");
+      live.hidden = true; shown = false; $("#live-player").innerHTML = "";
+    };
+    $("[data-live-close]", live).addEventListener("click", () => {
+      live.hidden = true; $("#live-player").innerHTML = ""; dismissed = true;
+      try { sessionStorage.setItem("masq-live-dismissed", "1"); } catch {}
+    });
+
+    const check = async () => {
+      try {
+        const up = await txt("uptime");
+        if (isErr(up)) return hideLive();
+        const [title, game] = await Promise.all([txt("title").catch(() => ""), txt("game").catch(() => "")]);
+        showLive(title, game, up);
+      } catch { /* service unreachable: leave the page as it is */ }
+    };
+    if (location.hash === "#live-demo") {
+      showLive("MASQ vs EAC EXTRA — POWER Ligaen", "Counter-Strike", "1 hour, 12 minutes");
+    } else {
+      check();
+      setInterval(() => { if (!document.hidden) check(); }, 120000);
+    }
+  }
+
   /* ---------- reveal ---------- */
   const revealTargets = $$(".sec-head, .card, .statboard, .matches, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
