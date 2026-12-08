@@ -35,17 +35,17 @@
   /* ---------- player profiles ---------- */
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
   const PLAYERS = {
-    bl4ze:     { num: "01", name: "Bl4ze",     role: "Player",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
-                 bio: "Part of the MASQ starting five in POWER Ligaen." },
-    joker:     { num: "02", name: "Joker",     role: "Player",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
-                 bio: "Part of the MASQ starting five in POWER Ligaen." },
-    crax:      { num: "03", name: "Crax",      role: "Player",     links: [X("craxcs2")],
-                 bio: "Part of the MASQ starting five in POWER Ligaen." },
-    deeque:    { num: "04", name: "DeeQue",    role: "Player",     links: [X("deequecs")],
-                 bio: "Part of the MASQ starting five in POWER Ligaen." },
-    superflik: { num: "05", name: "Superflik", role: "Player",     links: [X("superflikCS2")],
-                 bio: "Part of the MASQ starting five in POWER Ligaen." },
-    nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", links: [X("nikiodoz_")],
+    bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP", flag: "dk", country: "Denmark",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
+                 bio: "The AWPer of the MASQ starting five in POWER Ligaen." },
+    joker:     { num: "02", name: "Joker",     role: "In-game leader", flag: "fr", country: "France",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
+                 bio: "The in-game leader who calls the shots for the MASQ starting five in POWER Ligaen." },
+    crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark",     links: [X("craxcs2")],
+                 bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
+    deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark",     links: [X("deequecs")],
+                 bio: "Rifler in the MASQ starting five in POWER Ligaen." },
+    superflik: { num: "05", name: "Superflik", role: "Rifler", flag: "rs", country: "Serbia",     links: [X("superflikCS2")],
+                 bio: "Rifler in the MASQ starting five in POWER Ligaen." },
+    nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", flag: "dk", country: "Denmark", links: [X("nikiodoz_")],
                  bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }
   };
 
@@ -151,6 +151,7 @@
     img.alt = p.name;
     $("#pm-role").textContent = p.role;
     $("#pm-name").textContent = p.name;
+    $("#pm-flag").innerHTML = `<i class="flag flag--${esc(p.flag)}"></i>${esc(p.country)}`;
     $("#pm-bio").textContent = p.bio;
     const ps = (STATS.players || {})[id] || {};
     $("#pm-stats").innerHTML = STAT_LABELS.filter(([k]) => ps[k] != null && ps[k] !== "")
@@ -163,6 +164,29 @@
   modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
   });
+
+  /* ---------- sponsor ticker: always full, at any screen width ---------- */
+  const track = $(".ticker__track");
+  if (track) {
+    const base = $(".ticker__set", track);
+    const fill = () => {
+      $$(".ticker__set", track).slice(1).forEach((n) => n.remove());
+      const w = base.getBoundingClientRect().width;
+      if (!w) return;
+      const copies = Math.ceil(window.innerWidth / w) + 1;
+      for (let i = 0; i < copies; i++) {
+        const c = base.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        $$("img", c).forEach((im) => (im.alt = ""));
+        track.appendChild(c);
+      }
+      track.style.setProperty("--set-w", w + "px");
+      track.style.setProperty("--tick-dur", Math.round(w / 40) + "s"); // ~40px per second
+    };
+    const imgs = $$("img", base);
+    Promise.all(imgs.map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })))).then(fill);
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fill, 150); });
+  }
 
   /* ---------- reveal ---------- */
   const revealTargets = $$(".sec-head, .card, .statboard, .matches, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
