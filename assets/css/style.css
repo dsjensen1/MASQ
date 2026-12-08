@@ -595,6 +595,24 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 .modal__stats dd { margin: 2px 0 0; font-family: var(--f-num); font-size: 36px; line-height: 1; }
 .modal__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
+.modal__clip { border-top: 1px solid var(--line); padding: 26px 40px 34px; }
+.modal__clip .eyebrow { margin-bottom: 14px; color: var(--red-2); }
+.modal__clipframe { aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
+.modal__clipframe iframe { width: 100%; height: 100%; border: 0; display: block; }
+.modal__clipfallback {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  font-weight: 600; color: var(--grey-1);
+  background: radial-gradient(60% 60% at 50% 50%, rgba(225,10,10,.16), transparent 70%), #000;
+}
+.modal__clipfallback span {
+  width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--red); color: #fff; font-size: 22px; padding-left: 4px;
+}
+.modal__clipfallback:hover { color: var(--white); }
+.modal__cliplink { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--grey-2); }
+.modal__cliplink:hover { color: var(--white); }
+@media (max-width: 980px) { .modal__clip { padding: 22px 24px 28px; } }
+
 /* ---------- reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }

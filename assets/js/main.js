@@ -163,6 +163,7 @@
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
   const PLAYERS = {
     bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP", flag: "dk", country: "Denmark",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
+                 clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
                  bio: "The AWPer of the MASQ starting five in POWER Ligaen." },
     joker:     { num: "02", name: "Joker",     role: "In-game leader", flag: "fr", country: "France",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
                  bio: "The in-game leader who calls the shots for the MASQ starting five in POWER Ligaen." },
@@ -290,9 +291,32 @@
       : (id === "nikiodoz" ? "" : "No Power Ligaen stats for MASQ yet this season · PowerStats.dk");
     $("#pm-links").innerHTML = p.links.map((l, i) =>
       `<a class="btn ${i === 0 ? "btn--light" : "btn--ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${l.x ? xIcon : ""}${esc(l.label)}</a>`).join("");
+    // Twitch clip highlight (the embed only plays on the site's own domain, so "parent" is filled in here)
+    const clipBox = $("#pm-clip"), clipFrame = $("#pm-clipframe");
+    clipFrame.innerHTML = "";
+    clipBox.hidden = !p.clip;
+    if (p.clip) {
+      const clipUrl = "https://clips.twitch.tv/" + encodeURIComponent(p.clip);
+      $("#pm-cliplink").href = clipUrl;
+      // poster first; the Twitch player loads only when the visitor presses play
+      clipFrame.innerHTML = `<a class="modal__clipfallback" href="${clipUrl}" target="_blank" rel="noopener"><span>▶</span>Play ${esc(p.name)}'s highlight</a>`;
+      const host = location.hostname;
+      if (host) {
+        $("a", clipFrame).addEventListener("click", (e) => {
+          e.preventDefault();
+          const parents = [host, host.startsWith("www.") ? host.slice(4) : "www." + host].map((h) => "&parent=" + encodeURIComponent(h)).join("");
+          const f = document.createElement("iframe");
+          f.src = `https://clips.twitch.tv/embed?clip=${encodeURIComponent(p.clip)}${parents}&autoplay=true`;
+          f.title = `${p.name} highlight`;
+          f.allow = "autoplay; fullscreen"; f.setAttribute("allowfullscreen", ""); f.setAttribute("scrolling", "no");
+          clipFrame.innerHTML = ""; clipFrame.appendChild(f);
+        });
+      }
+    }
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
   }
   $$(".card[data-player]").forEach((c) => c.addEventListener("click", () => openPlayer(c.dataset.player)));
+  modal.addEventListener("close", () => { $("#pm-clipframe").innerHTML = ""; });
   modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
   });
