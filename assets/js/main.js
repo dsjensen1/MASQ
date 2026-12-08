@@ -259,7 +259,7 @@
   }
 
   render(FALLBACK);
-  fetch("data/stats.json", { cache: "no-cache" })
+  fetch("data/stats.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
       if (d && Array.isArray(d.matches) && d.matches.length) { STATS = d; render(d); }

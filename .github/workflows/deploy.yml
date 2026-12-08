@@ -1,0 +1,69 @@
+name: Deploy site
+
+# Publishes the newest version of the site to GitHub Pages:
+# - on every push to main
+# - after every PowerStats update (its commits are made by the Actions bot, which
+#   does not trigger "push" workflows, so we also listen for that workflow finishing)
+# - manually from the Actions tab
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Update PowerStats"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check that GitHub Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not enabled yet. Settings -> Pages -> Source: GitHub Actions. Skipping deploy."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          ref: main   # always the newest commit, including fresh stats
+
+      - name: Build site folder
+        if: steps.pages.outputs.enabled == 'true'
+        run: |
+          mkdir -p _site
+          cp -r index.html assets data .nojekyll _site/
+          # cache-busting: browsers fetch new CSS/JS as soon as a new version is live
+          SHA="$(git rev-parse --short HEAD)"
+          sed -i "s/?v=dev/?v=${SHA}/g" _site/index.html
+          echo "Built version ${SHA}"
+
+      - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.enabled == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          path: _site
+
+      - id: deployment
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/deploy-pages@v4

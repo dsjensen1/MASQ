@@ -2,7 +2,18 @@
 
 Static website for MASQ Gaming, a Danish Counter-Strike 2 organisation anchored in Copenhagen. `#MASQon`
 
-No build step: plain HTML, CSS and JS. Open `index.html` or serve the folder with any static host (GitHub Pages, Netlify, Cloudflare Pages).
+No build step: plain HTML, CSS and JS. Open `index.html` or serve the folder with any static host.
+
+## Hosting and auto-updates
+
+`.github/workflows/deploy.yml` publishes the site to **GitHub Pages** automatically:
+on every push to `main`, after every PowerStats update (every 3 hours) and on demand.
+The live site therefore always shows the newest version in GitHub. CSS/JS links get the
+commit id appended at deploy time, so visitors' browsers load changes immediately.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+(Pages on a private repo needs a paid GitHub plan; otherwise make the repo public.)
+Until Pages is enabled the deploy job skips itself instead of failing.
 
 ## Structure
 
