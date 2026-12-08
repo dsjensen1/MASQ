@@ -168,6 +168,7 @@
     joker:     { num: "02", name: "Joker",     role: "In-game leader", flag: "fr", country: "France",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
                  bio: "The in-game leader who calls the shots for the MASQ starting five in POWER Ligaen." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark",     links: [X("craxcs2")],
+                 clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
                  bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
     deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark",     links: [X("deequecs")],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
