@@ -3,7 +3,7 @@
   "source": "liga.dust2.dk",
   "seasons": {
     "S33": {
-      "title": "POWER Ligaen \u00b7 Regular season",
+      "title": "POWER Ligaen · Regular season",
       "zone": {
         "to": 4,
         "label": "LAN finals"
@@ -93,8 +93,11 @@
       ]
     },
     "S32": {
-      "title": "POWER Ligaen \u00b7 Regular season",
-      "zone": null,
+      "title": "POWER Ligaen · Regular season",
+      "zone": {
+        "to": 8,
+        "label": "LAN finals"
+      },
       "url": "https://liga.dust2.dk/hold/32/power-ligaen",
       "rows": [
         {
@@ -257,7 +260,139 @@
           "pts": null,
           "logo": "695a44e000864d9b265d3a4c"
         }
-      ]
+      ],
+      "bracket": {
+        "title": "LAN finals · Playoffs",
+        "dates": "12–13 June 2026",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "bo": 1,
+            "matches": [
+              {
+                "a": "Washed",
+                "as": 13,
+                "b": "Invicta",
+                "bs": 4
+              },
+              {
+                "a": "STATE",
+                "as": 13,
+                "b": "Sashi Academy",
+                "bs": 7
+              },
+              {
+                "a": "MASQ",
+                "as": 13,
+                "b": "XI Esport",
+                "bs": 8
+              },
+              {
+                "a": "MASONIC",
+                "as": 13,
+                "b": "struggletony",
+                "bs": 6
+              }
+            ]
+          },
+          {
+            "name": "Upper round",
+            "bo": 3,
+            "matches": [
+              {
+                "a": "STATE",
+                "as": 2,
+                "b": "Washed",
+                "bs": 1
+              },
+              {
+                "a": "MASQ",
+                "as": 2,
+                "b": "MASONIC",
+                "bs": 1
+              }
+            ]
+          },
+          {
+            "name": "Lower round 1",
+            "bo": 3,
+            "matches": [
+              {
+                "a": "Sashi Academy",
+                "as": 2,
+                "b": "Invicta",
+                "bs": 0
+              },
+              {
+                "a": "struggletony",
+                "as": 2,
+                "b": "XI Esport",
+                "bs": 0
+              }
+            ]
+          },
+          {
+            "name": "Lower round 2",
+            "bo": 3,
+            "matches": [
+              {
+                "a": "Washed",
+                "as": 2,
+                "b": "Sashi Academy",
+                "bs": 0
+              },
+              {
+                "a": "MASONIC",
+                "as": 2,
+                "b": "struggletony",
+                "bs": 0
+              }
+            ]
+          },
+          {
+            "name": "Semifinals",
+            "bo": 3,
+            "matches": [
+              {
+                "a": "MASONIC",
+                "as": 2,
+                "b": "STATE",
+                "bs": 1
+              },
+              {
+                "a": "Washed",
+                "as": 2,
+                "b": "MASQ",
+                "bs": 0
+              }
+            ]
+          },
+          {
+            "name": "Final",
+            "bo": 3,
+            "matches": [
+              {
+                "a": "Washed",
+                "as": 2,
+                "b": "MASONIC",
+                "bs": 1
+              }
+            ],
+            "extra": {
+              "name": "3rd place",
+              "matches": [
+                {
+                  "a": "STATE",
+                  "as": 2,
+                  "b": "MASQ",
+                  "bs": 1
+                }
+              ]
+            }
+          }
+        ],
+        "result": "Finished 4th"
+      }
     }
   }
 }
