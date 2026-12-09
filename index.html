@@ -222,6 +222,10 @@
             <span>Season</span>
             <select id="season-select" aria-label="Choose season"><option>Season 33 (current)</option></select>
           </label>
+          <div class="rc-view" role="tablist" aria-label="Results view">
+            <button type="button" role="tab" id="tab-matches" aria-controls="rc-matches" aria-selected="true">Matches</button>
+            <button type="button" role="tab" id="tab-standings" aria-controls="rc-standings" aria-selected="false" tabindex="-1">Standings</button>
+          </div>
           <div class="rc-record" id="rc-record" aria-live="polite"></div>
           <div class="rc-filters" id="rc-filters" role="group" aria-label="Filter matches">
             <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -230,8 +234,12 @@
           </div>
         </div>
 
-        <div class="rc-grid" id="rc-grid"></div>
-        <button type="button" class="btn btn--ghost rc-more" id="rc-more" hidden></button>
+        <div id="rc-matches" role="tabpanel" aria-labelledby="tab-matches">
+          <div class="rc-grid" id="rc-grid"></div>
+          <button type="button" class="btn btn--ghost rc-more" id="rc-more" hidden></button>
+        </div>
+
+        <div id="rc-standings" class="st" role="tabpanel" aria-labelledby="tab-standings" hidden></div>
 
         <div class="results__links">
           <a href="https://www.hltv.org/team/13763/masq" target="_blank" rel="noopener" class="chip-link">HLTV team profile ↗</a>

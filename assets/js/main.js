@@ -448,7 +448,57 @@
   // Final placings PowerStats does not expose: add one line per finished season here.
   const SEASON_FINISH = { S32: "4th" };
   const SHOW_FIRST = 6; // phones show this many cards until "Show all" is pressed
-  let filter = "all", expanded = false;
+  let filter = "all", expanded = false, view = "matches";
+  let STANDINGS = {"updated":"2026-12-09","source":"liga.dust2.dk","seasons":{"S33":{"title":"POWER Ligaen \u00b7 Regular season","zone":{"to":4,"label":"LAN finals"},"url":"https://liga.dust2.dk/hold/33/power-ligaen","rows":[{"pos":1,"team":"STATE","p":14,"w":11,"l":3,"rd":52,"pts":33},{"pos":2,"team":"XI Esport","p":14,"w":9,"l":5,"rd":19,"pts":27},{"pos":3,"team":"EAC EXTRA","p":14,"w":9,"l":5,"rd":22,"pts":27},{"pos":4,"team":"MASONIC","p":14,"w":7,"l":7,"rd":11,"pts":21},{"pos":5,"team":"Linx Legacy","p":14,"w":6,"l":8,"rd":0,"pts":18},{"pos":6,"team":"ECSTATIC","p":14,"w":5,"l":9,"rd":-15,"pts":15},{"pos":7,"team":"struggletony","p":14,"w":5,"l":9,"rd":-19,"pts":15},{"pos":8,"team":"MASQ","p":14,"w":4,"l":10,"rd":-70,"pts":12}]},"S32":{"title":"POWER Ligaen \u00b7 Regular season","zone":null,"url":"https://liga.dust2.dk/hold/32/power-ligaen","rows":[{"pos":1,"team":"Washed","p":3,"w":3,"l":0,"rd":23,"pts":null},{"pos":2,"team":"XI Esport","p":3,"w":3,"l":0,"rd":35,"pts":null},{"pos":3,"team":"Sashi Academy","p":4,"w":3,"l":1,"rd":17,"pts":null},{"pos":4,"team":"struggletony","p":4,"w":3,"l":1,"rd":18,"pts":null},{"pos":5,"team":"STATE","p":4,"w":3,"l":1,"rd":36,"pts":null},{"pos":6,"team":"MASONIC","p":5,"w":3,"l":2,"rd":14,"pts":null},{"pos":7,"team":"Invicta","p":5,"w":3,"l":2,"rd":19,"pts":null},{"pos":8,"team":"MASQ","p":5,"w":3,"l":2,"rd":8,"pts":null},{"pos":9,"team":"Team Eclipse","p":5,"w":2,"l":3,"rd":-26,"pts":null},{"pos":10,"team":"AaB Bulls","p":5,"w":2,"l":3,"rd":2,"pts":null},{"pos":11,"team":"L.820","p":5,"w":2,"l":3,"rd":-30,"pts":null},{"pos":12,"team":"Linx Legacy","p":4,"w":1,"l":3,"rd":-13,"pts":null},{"pos":13,"team":"Evo Novo","p":4,"w":1,"l":3,"rd":-37,"pts":null},{"pos":14,"team":"Fortress","p":4,"w":1,"l":3,"rd":-28,"pts":null},{"pos":15,"team":"FLOD","p":3,"w":0,"l":3,"rd":-25,"pts":null},{"pos":16,"team":"WAZABI","p":3,"w":0,"l":3,"rd":-13,"pts":null}]}}}; // fallback copy of data/standings.json (from liga.dust2.dk); the live file replaces it
+  fetch("data/standings.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { STANDINGS = d; render(STATS); }).catch(() => {});
+
+  // Matches / Standings switch
+  const viewTabs = $$(".rc-view [role=tab]");
+  const setView = (v, focus) => {
+    view = v;
+    viewTabs.forEach((t) => {
+      const on = (t.id === "tab-" + v);
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    render(STATS);
+  };
+  viewTabs.forEach((t, i) => {
+    t.addEventListener("click", () => setView(t.id.replace("tab-", "")));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      setView(viewTabs[(i + 1) % viewTabs.length].id.replace("tab-", ""), true);
+    });
+  });
+
+  function renderStandings(season) {
+    const box = $("#rc-standings");
+    const st = STANDINGS && STANDINGS.seasons && STANDINGS.seasons[season];
+    if (!st || !Array.isArray(st.rows) || !st.rows.length) {
+      box.innerHTML = `<p class="rc-empty">No standings available for this season yet.</p>`;
+      return;
+    }
+    const hasPts = st.rows.some((r) => r.pts != null);
+    const zone = st.zone && st.zone.to;
+    const sign = (n) => (n > 0 ? "+" + n : String(n));
+    box.innerHTML = `
+      <div class="st__head"><span>${esc(st.title || "Standings")}</span>${zone ? `<span class="st__key"><i></i>${esc(st.zone.label)}</span>` : ""}</div>
+      <div class="st__wrap"><table class="st__table">
+        <thead><tr><th scope="col" class="c">#</th><th scope="col">Team</th><th scope="col" class="n">P</th><th scope="col" class="n">W</th><th scope="col" class="n">L</th><th scope="col" class="n">RD</th>${hasPts ? '<th scope="col" class="n">Pts</th>' : ""}</tr></thead>
+        <tbody>${st.rows.map((r) => {
+          const us = /^masq$/i.test(String(r.team).trim());
+          return `<tr class="${us ? "us" : ""}${zone && r.pos <= zone ? " zone" : ""}${zone && r.pos === zone ? " zone-end" : ""}">
+            <td class="c">${esc(r.pos)}</td>
+            <td class="t">${us ? '<img src="assets/img/brand/mask.webp" alt="" width="18" height="24">' : ""}${esc(r.team)}</td>
+            <td class="n">${esc(r.p)}</td><td class="n">${esc(r.w)}</td><td class="n">${esc(r.l)}</td>
+            <td class="n ${r.rd > 0 ? "pos" : r.rd < 0 ? "neg" : ""}">${esc(sign(r.rd))}</td>
+            ${hasPts ? `<td class="n b">${esc(r.pts ?? "")}</td>` : ""}
+          </tr>`;
+        }).join("")}</tbody>
+      </table></div>
+      <p class="st__src">Regular season table from <a href="${esc(st.url || "https://liga.dust2.dk")}" target="_blank" rel="noopener">liga.dust2.dk ↗</a>${STANDINGS.updated ? ", checked " + esc(new Date(STANDINGS.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : ""}.</p>`;
+  }
   const isPo = (m) => /playoff/i.test(m.stage || "");
   const fullDate = (d) => (d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Copenhagen" }) : "");
   $$("#rc-filters button").forEach((btn) => btn.addEventListener("click", () => { filter = btn.dataset.f; expanded = false; render(STATS); }));
@@ -467,7 +517,10 @@
       : "") + (finish ? ` <em class="rc-finish">Finished ${esc(finish)}</em>` : "");
 
     const hasPo = matches.some(isPo);
-    $("#rc-filters").hidden = !hasPo;
+    $("#rc-matches").hidden = view !== "matches";
+    $("#rc-standings").hidden = view !== "standings";
+    if (view === "standings") renderStandings(sea.season);
+    $("#rc-filters").hidden = !hasPo || view !== "matches";
     if (!hasPo) filter = "all";
     $$("#rc-filters button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.f === filter)));
 
@@ -693,7 +746,9 @@
          block: (u) => `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="${esc(u)}"></a></blockquote>`,
          run: () => window.twttr && window.twttr.widgets && window.twttr.widgets.load() },
     instagram: { name: "Instagram", profile: "https://www.instagram.com/masq_cs2/", script: "https://www.instagram.com/embed.js",
-         block: (u) => `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14" data-instgrm-captioned></blockquote>`,
+         // no caption: the white Instagram header/footer is cropped away by .ig__frame, leaving only the media
+         block: (u) => `<div class="ig__frame"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"></blockquote></div>
+           <a class="ig__bar" href="${esc(u)}" target="_blank" rel="noopener"><span>${/\/reel\//.test(u) ? "Reel" : "Post"} · @masq_cs2</span>View on Instagram ↗</a>`,
          run: () => window.instgrm && window.instgrm.Embeds && window.instgrm.Embeds.process() },
   };
   const feeds = { x: $("#social-x"), instagram: $("#social-instagram") };

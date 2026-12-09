@@ -1,0 +1,239 @@
+{
+  "updated": "2026-12-09",
+  "source": "liga.dust2.dk",
+  "seasons": {
+    "S33": {
+      "title": "POWER Ligaen \u00b7 Regular season",
+      "zone": {
+        "to": 4,
+        "label": "LAN finals"
+      },
+      "url": "https://liga.dust2.dk/hold/33/power-ligaen",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "STATE",
+          "p": 14,
+          "w": 11,
+          "l": 3,
+          "rd": 52,
+          "pts": 33
+        },
+        {
+          "pos": 2,
+          "team": "XI Esport",
+          "p": 14,
+          "w": 9,
+          "l": 5,
+          "rd": 19,
+          "pts": 27
+        },
+        {
+          "pos": 3,
+          "team": "EAC EXTRA",
+          "p": 14,
+          "w": 9,
+          "l": 5,
+          "rd": 22,
+          "pts": 27
+        },
+        {
+          "pos": 4,
+          "team": "MASONIC",
+          "p": 14,
+          "w": 7,
+          "l": 7,
+          "rd": 11,
+          "pts": 21
+        },
+        {
+          "pos": 5,
+          "team": "Linx Legacy",
+          "p": 14,
+          "w": 6,
+          "l": 8,
+          "rd": 0,
+          "pts": 18
+        },
+        {
+          "pos": 6,
+          "team": "ECSTATIC",
+          "p": 14,
+          "w": 5,
+          "l": 9,
+          "rd": -15,
+          "pts": 15
+        },
+        {
+          "pos": 7,
+          "team": "struggletony",
+          "p": 14,
+          "w": 5,
+          "l": 9,
+          "rd": -19,
+          "pts": 15
+        },
+        {
+          "pos": 8,
+          "team": "MASQ",
+          "p": 14,
+          "w": 4,
+          "l": 10,
+          "rd": -70,
+          "pts": 12
+        }
+      ]
+    },
+    "S32": {
+      "title": "POWER Ligaen \u00b7 Regular season",
+      "zone": null,
+      "url": "https://liga.dust2.dk/hold/32/power-ligaen",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "Washed",
+          "p": 3,
+          "w": 3,
+          "l": 0,
+          "rd": 23,
+          "pts": null
+        },
+        {
+          "pos": 2,
+          "team": "XI Esport",
+          "p": 3,
+          "w": 3,
+          "l": 0,
+          "rd": 35,
+          "pts": null
+        },
+        {
+          "pos": 3,
+          "team": "Sashi Academy",
+          "p": 4,
+          "w": 3,
+          "l": 1,
+          "rd": 17,
+          "pts": null
+        },
+        {
+          "pos": 4,
+          "team": "struggletony",
+          "p": 4,
+          "w": 3,
+          "l": 1,
+          "rd": 18,
+          "pts": null
+        },
+        {
+          "pos": 5,
+          "team": "STATE",
+          "p": 4,
+          "w": 3,
+          "l": 1,
+          "rd": 36,
+          "pts": null
+        },
+        {
+          "pos": 6,
+          "team": "MASONIC",
+          "p": 5,
+          "w": 3,
+          "l": 2,
+          "rd": 14,
+          "pts": null
+        },
+        {
+          "pos": 7,
+          "team": "Invicta",
+          "p": 5,
+          "w": 3,
+          "l": 2,
+          "rd": 19,
+          "pts": null
+        },
+        {
+          "pos": 8,
+          "team": "MASQ",
+          "p": 5,
+          "w": 3,
+          "l": 2,
+          "rd": 8,
+          "pts": null
+        },
+        {
+          "pos": 9,
+          "team": "Team Eclipse",
+          "p": 5,
+          "w": 2,
+          "l": 3,
+          "rd": -26,
+          "pts": null
+        },
+        {
+          "pos": 10,
+          "team": "AaB Bulls",
+          "p": 5,
+          "w": 2,
+          "l": 3,
+          "rd": 2,
+          "pts": null
+        },
+        {
+          "pos": 11,
+          "team": "L.820",
+          "p": 5,
+          "w": 2,
+          "l": 3,
+          "rd": -30,
+          "pts": null
+        },
+        {
+          "pos": 12,
+          "team": "Linx Legacy",
+          "p": 4,
+          "w": 1,
+          "l": 3,
+          "rd": -13,
+          "pts": null
+        },
+        {
+          "pos": 13,
+          "team": "Evo Novo",
+          "p": 4,
+          "w": 1,
+          "l": 3,
+          "rd": -37,
+          "pts": null
+        },
+        {
+          "pos": 14,
+          "team": "Fortress",
+          "p": 4,
+          "w": 1,
+          "l": 3,
+          "rd": -28,
+          "pts": null
+        },
+        {
+          "pos": 15,
+          "team": "FLOD",
+          "p": 3,
+          "w": 0,
+          "l": 3,
+          "rd": -25,
+          "pts": null
+        },
+        {
+          "pos": 16,
+          "team": "WAZABI",
+          "p": 3,
+          "w": 0,
+          "l": 3,
+          "rd": -13,
+          "pts": null
+        }
+      ]
+    }
+  }
+}
