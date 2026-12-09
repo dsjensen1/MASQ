@@ -371,9 +371,9 @@ body.is-live .tw-link { color: var(--white); }
   transition: filter .5s, transform .7s var(--ease);
 }
 .card__num {
-  position: absolute; z-index: 1; top: 6px; left: 14px;
-  font-family: var(--f-num); font-size: 86px; line-height: 1; color: rgba(255,255,255,.07);
-  transition: color .4s;
+  position: absolute; z-index: 4; top: 12px; left: 14px;
+  font-family: var(--f-num); font-size: 22px; line-height: 1; letter-spacing: .04em; color: var(--grey-2);
+  text-shadow: 0 1px 6px rgba(0,0,0,.8); transition: color .3s;
 }
 .card__info { position: absolute; z-index: 4; left: 16px; right: 16px; bottom: 18px; display: grid; gap: 2px; }
 .card__role { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
@@ -391,7 +391,7 @@ body.is-live .tw-link { color: var(--white); }
 .card:hover, .card:focus-visible { border-color: var(--line-2); }
 .card:hover img, .card:focus-visible img { filter: grayscale(0) brightness(1); transform: scale(1.035); }
 .card:hover::after, .card:focus-visible::after { width: 100%; }
-.card:hover .card__num { color: rgba(225,10,10,.35); }
+.card:hover .card__num, .card:focus-visible .card__num { color: var(--red-2); }
 .card--coach { background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85) 100%), radial-gradient(80% 60% at 50% 30%, #2b1414, #120c0c 75%); }
 
 /* ---------- results ---------- */
