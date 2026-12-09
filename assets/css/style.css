@@ -481,7 +481,7 @@ body.is-live .tw-link { color: var(--white); }
   position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 12px; vertical-align: middle;
   background: #1c1c1e; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
 }
-.st__logo b { font: 400 14px/1 "Anton", sans-serif; color: var(--grey-2); }
+.st__logo b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 14px/1 "Anton", sans-serif; color: var(--grey-2); }
 .st__logo:has(img) b { visibility: hidden; } /* the initial shows only if the logo fails to load */
 .st__logo img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
 .st__logo--us { background: transparent; border-color: transparent; }
@@ -819,4 +819,5 @@ body.is-live .tw-link { color: var(--white); }
 .br__team.win b { color: var(--white); }
 .br__team.us span { color: var(--white); }
 .br__team .st__logo { width: 24px; height: 24px; margin-right: 10px; flex: none; }
+.br__team .st__logo b { font-size: 12px; }
 .br__team .st__logo--us img { inset: 2px 5px; width: 14px; height: 19px; }
