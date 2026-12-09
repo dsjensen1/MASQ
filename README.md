@@ -4,28 +4,44 @@ Static website for MASQ Gaming, a Danish Counter-Strike 2 organisation anchored 
 
 No build step: plain HTML, CSS and JS. Open `index.html` or serve the folder with any static host.
 
-## Hosting and auto-updates
+## Hosting and auto-updates (masqgaming.com)
 
 `.github/workflows/deploy.yml` publishes the site to **GitHub Pages** automatically:
 on every push to `main`, after every PowerStats update (every 3 hours) and on demand.
 The live site therefore always shows the newest version in GitHub. CSS/JS links get the
 commit id appended at deploy time, so visitors' browsers load changes immediately.
-
-One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-(Pages on a private repo needs a paid GitHub plan; otherwise make the repo public.)
 Until Pages is enabled the deploy job skips itself instead of failing.
 
-## Structure
+### One-time launch setup
 
-```
-index.html                 page markup (roster, results, about, organisation, partners, contact)
-assets/css/style.css       styles — brand fonts: Anton, Jost (Futura substitute), Russo One, Teko
-assets/js/main.js          nav, results rendering, player modal, scroll reveal
-assets/img/                players/, staff/, sponsors/, brand/
-data/stats.json            league results + player stats read by the site
-scripts/update-stats.mjs   pulls fresh data from the PowerStats API into data/stats.json
-.github/workflows/update-stats.yml   runs the script every 6 hours (and on demand)
-```
+1. **Repo access for Pages**: Pages on a private repo needs a paid GitHub plan
+   (Pro/Team). Otherwise make the repo public (Settings → General → Danger Zone).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Settings → Pages → Custom domain:** `masqgaming.com` → Save.
+4. **DNS at your domain registrar** for masqgaming.com:
+
+   | Type  | Name / Host | Value                  |
+   |-------|-------------|------------------------|
+   | A     | @           | 185.199.108.153        |
+   | A     | @           | 185.199.109.153        |
+   | A     | @           | 185.199.110.153        |
+   | A     | @           | 185.199.111.153        |
+   | AAAA  | @           | 2606:50c0:8000::153    |
+   | AAAA  | @           | 2606:50c0:8001::153    |
+   | AAAA  | @           | 2606:50c0:8002::153    |
+   | AAAA  | @           | 2606:50c0:8003::153    |
+   | CNAME | www         | dsjensen1.github.io    |
+
+   Remove any other A/AAAA/CNAME records for `@` and `www` (e.g. a parking page).
+5. When the DNS check in Settings → Pages turns green (minutes to a few hours), tick
+   **Enforce HTTPS**. `www.masqgaming.com` then redirects to `masqgaming.com`.
+6. Actions → **Deploy site** → Run workflow (or push anything) to publish.
+
+### Privacy
+
+Fonts are self-hosted (`assets/fonts`, made by the "Vendor fonts" workflow), so no request
+goes to Google. X, Instagram and Twitch clips load only after a visitor clicks. The Twitch
+live check calls decapi.me (no cookies) on load and every 2 minutes.
 
 ## Live stats (PowerStats)
 

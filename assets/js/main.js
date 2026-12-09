@@ -647,7 +647,8 @@
       const host = location.hostname;
       if (host && matchMedia("(min-width: 641px)").matches && !$("iframe", $("#live-player"))) {
         const f = document.createElement("iframe");
-        f.src = `https://player.twitch.tv/?channel=${TWITCH}&parent=${encodeURIComponent(host)}&muted=true&autoplay=true`;
+        const parents = [host, host.startsWith("www.") ? host.slice(4) : "www." + host].map((h) => "&parent=" + encodeURIComponent(h)).join("");
+        f.src = `https://player.twitch.tv/?channel=${TWITCH}${parents}&muted=true&autoplay=true`;
         f.title = "MASQ live on Twitch"; f.allow = "autoplay; fullscreen"; f.loading = "lazy";
         $("#live-player").appendChild(f);
       }
