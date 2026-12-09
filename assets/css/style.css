@@ -477,7 +477,14 @@ body.is-live .tw-link { color: var(--white); }
 .st__table td.pos { color: #d7d9db; }
 .st__table td.neg { color: var(--grey-3); }
 .st__table .t { font-weight: 600; color: var(--white); }
-.st__table .t img { display: inline-block; vertical-align: -6px; margin-right: 10px; }
+.st__logo {
+  position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 12px; vertical-align: middle;
+  background: #1c1c1e; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+}
+.st__logo b { font: 400 14px/1 "Anton", sans-serif; color: var(--grey-2); }
+.st__logo img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
+.st__logo--us { background: transparent; border-color: transparent; }
+.st__logo--us img { inset: 3px 6px; width: 18px; height: 24px; }
 .st__table tr.zone td.c { box-shadow: inset 3px 0 0 var(--white); color: var(--white); }
 .st__table tr.zone-end td { border-bottom: 1px dashed var(--line-2); }
 .st__table tr.us { background: linear-gradient(90deg, rgba(225,10,10,.22), rgba(225,10,10,.04) 70%); }
@@ -495,7 +502,7 @@ body.is-live .tw-link { color: var(--white); }
   .st__table .n { width: 40px; }
   .st__table td.n { font-size: 18px; }
   .st__table .t { font-size: 14px; }
-  .st__table .t img { margin-right: 6px; }
+  .st__logo { width: 26px; height: 26px; margin-right: 8px; }
 }
 .rc-card[hidden] { display: none; }
 .rc-finish {

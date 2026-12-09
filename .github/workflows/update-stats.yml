@@ -30,12 +30,14 @@ jobs:
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: node scripts/update-social.mjs
+      - name: Copy team logos
+        run: node scripts/update-logos.mjs
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain data)" ]; then
+          if [ -n "$(git status --porcelain data assets/img/teams)" ]; then
             git config user.name "masq-stats-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add data
+            git add data assets/img/teams
             git commit -m "chore(data): update PowerStats and social data"
             git push
           else
