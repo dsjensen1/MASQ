@@ -257,12 +257,9 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
   white-space: nowrap; user-select: none;
 }
 /* crack: a real fracture in the surface. Dark tapered gap with chipped edges, a faint light rim
-   where the surface breaks, hairline micro-cracks and a subtle red ember deep inside that warms
-   up near the cursor (--heat set in main.js). Geometry generated once, see #crk-body in index.html. */
+   where the surface breaks and hairline micro-cracks. A red ember inside appears only while the
+   cursor is on the crack (--heat set in main.js). Geometry: #crk-* groups in index.html. */
 @property --heat { syntax: "<number>"; inherits: true; initial-value: 0; }
-.hero { --heat: 0; animation: heroGlow 5s ease-in-out infinite alternate; }
-.hero.is-live { animation: none; }
-@keyframes heroGlow { 0% { --heat: .05; } 100% { --heat: .3; } }
 .hero__crack {
   position: absolute; z-index: 0; left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 300 / 900;
   overflow: visible; pointer-events: none;
@@ -272,8 +269,8 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 .crk-shadow    { fill: #000; opacity: .9; filter: url(#crk-soft); transform: translate(1.6px, 2.2px); }
 .crk-rim       { fill: #b9bcbf; opacity: .26; transform: translate(-.9px, -.7px); filter: url(#crk-rough); }
 .crk-core      { fill: #040404; filter: url(#crk-rough); }
-.crk-ember     { fill: none; stroke: #ff3a24; stroke-width: .8; stroke-linejoin: round; opacity: calc(.15 + var(--heat) * .6); }
-.crk-emberglow { fill: none; stroke: #c40808; stroke-width: calc(4px + var(--heat) * 3px); opacity: calc(var(--heat) * .38); filter: url(#crk-glow); }
+.crk-ember     { fill: none; stroke: #ff3a24; stroke-width: .9; stroke-linejoin: round; opacity: calc(var(--heat) * .85); }
+.crk-emberglow { fill: none; stroke: #c40808; stroke-width: calc(4px + var(--heat) * 3px); opacity: calc(var(--heat) * .45); filter: url(#crk-glow); }
 .crk-hairs     { fill: none; stroke: #020202; stroke-width: .75; opacity: .95; filter: url(#crk-rough); }
 .crk-hairrim   { fill: none; stroke: #b9bcbf; stroke-width: .5; opacity: .16; transform: translate(-.6px, -.5px); }
 

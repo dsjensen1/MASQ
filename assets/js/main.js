@@ -572,32 +572,35 @@
     if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
   });
 
-  /* ---------- hero: crack glows brighter as the pointer gets close ---------- */
+  /* ---------- hero crack: red ember only while the cursor is on the crack ---------- */
   const hero = $(".hero");
-  const crackEl = $(".hero__crack");
-  if (hero && crackEl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const spine = $("#crk-spine path"); // main fracture line
+  const crackSvg = $(".hero__crack");
+  if (hero && spine && crackSvg && matchMedia("(hover: hover)").matches) {
+    // sample the fracture line once (in SVG units)
+    const len = spine.getTotalLength();
+    const pts = Array.from({ length: 160 }, (_, i) => spine.getPointAtLength((len * i) / 159));
     let target = 0, cur = 0, raf = 0;
     const tick = () => {
-      cur += (target - cur) * .08;
+      cur += (target - cur) * (target > cur ? .22 : .08); // quick to ignite, slow to cool
       hero.style.setProperty("--heat", cur.toFixed(3));
-      raf = Math.abs(target - cur) > .002 ? requestAnimationFrame(tick) : 0;
+      raf = Math.abs(target - cur) > .003 ? requestAnimationFrame(tick) : 0;
+      if (!raf) hero.style.setProperty("--heat", target.toFixed(3));
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      if (!hero.classList.contains("is-live")) {
-        cur = parseFloat(getComputedStyle(hero).getPropertyValue("--heat")) || 0;
-        hero.classList.add("is-live");
+      const m = crackSvg.getScreenCTM();
+      if (!m) return;
+      let best = Infinity;
+      for (const p of pts) {
+        const x = m.a * p.x + m.c * p.y + m.e, y = m.b * p.x + m.d * p.y + m.f;
+        const d = (x - e.clientX) ** 2 + (y - e.clientY) ** 2;
+        if (d < best) best = d;
       }
-      const c = crackEl.getBoundingClientRect();
-      const d = Math.abs(e.clientX - (c.left + c.width / 2));
-      target = Math.max(0, 1 - d / 320);
+      target = Math.max(0, 1 - Math.sqrt(best) / 45); // lit within ~45px of the crack
       kick();
     });
-    hero.addEventListener("pointerleave", () => {
-      hero.classList.remove("is-live"); // hand back to the gentle idle pulse
-      hero.style.removeProperty("--heat"); cancelAnimationFrame(raf); raf = 0;
-    });
+    hero.addEventListener("pointerleave", () => { target = 0; kick(); });
   }
 
   /* ---------- sponsor ticker: always full, at any screen width ---------- */
