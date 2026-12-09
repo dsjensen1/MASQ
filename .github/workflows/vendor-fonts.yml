@@ -1,0 +1,28 @@
+name: Vendor fonts
+
+# One-off / on-demand: copies the Google Fonts the site uses into the repo so the live
+# site never loads anything from Google (GDPR). Re-run only if the fonts change.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/vendor-fonts.mjs
+      - name: Commit fonts
+        run: |
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git config user.name "masq-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add assets/fonts assets/css/fonts.css
+            git commit -m "chore(fonts): self-host Google Fonts"
+            git push
+          fi
