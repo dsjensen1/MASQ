@@ -483,17 +483,43 @@ body.is-live .tw-link { color: var(--white); }
 @keyframes float { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
 
 .pillars {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
   margin-top: clamp(60px, 8vw, 110px);
-  background: var(--line); border: 1px solid var(--line);
-  padding: 0;
+  border-top: 1px solid var(--line);
   max-width: calc(var(--wrap) - 2 * var(--pad));
 }
-.pillar { background: var(--bg); padding: 34px 28px 36px; position: relative; transition: background .3s; }
-.pillar:hover { background: var(--bg-2); }
-.pillar__n { font-family: var(--f-num); font-size: 22px; color: var(--red-2); letter-spacing: .06em; }
-.pillar h3 { font-family: var(--f-h2); font-weight: 400; font-size: 22px; margin: 18px 0 10px; line-height: 1.15; }
-.pillar p { margin: 0; font-size: 15px; color: var(--grey-1); }
+.pillar { position: relative; padding: 40px 32px 8px 0; }
+.pillar + .pillar { padding-left: 32px; }
+/* fading divider between values */
+.pillar + .pillar::before {
+  content: ""; position: absolute; left: 0; top: 40px; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, var(--line-2), transparent);
+}
+/* red line that draws in along the top on hover */
+.pillar::after {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--red);
+  transition: width .5s var(--ease);
+}
+.pillar:hover::after { width: 64px; }
+.pillar + .pillar:hover::after { left: 32px; }
+.pillar__mark {
+  position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 22px;
+}
+.pillar__mark::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
+  transition: background .4s;
+}
+.pillar__icon {
+  position: relative; width: 48px; height: 48px; fill: none; stroke: var(--grey-1); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s, transform .5s var(--ease);
+}
+.pillar__icon .fill { fill: var(--grey-1); stroke: none; transition: fill .3s; }
+.pillar:hover .pillar__icon { stroke: var(--red-2); transform: translateY(-3px); }
+.pillar:hover .pillar__icon .fill { fill: var(--red-2); }
+.pillar:hover .pillar__mark::before { background: radial-gradient(closest-side, rgba(225,10,10,.18), transparent); }
+.pillar h3 { font-family: var(--f-h2); font-weight: 400; font-size: 22px; margin: 0 0 10px; line-height: 1.15; }
+.pillar p { margin: 0; font-size: 15px; color: var(--grey-1); max-width: 32ch; }
 
 /* ---------- organisation ---------- */
 .org { background: var(--bg-2); border-top: 1px solid var(--line); }
@@ -649,7 +675,11 @@ body.is-live .tw-link { color: var(--white); }
   .about__grid, .cta__grid { grid-template-columns: 1fr; }
   .about__mask { order: -1; }
   .about__mask img { width: 220px; }
-  .pillars { grid-template-columns: 1fr 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+  .pillar:nth-child(odd) { padding-left: 0; }
+  .pillar:nth-child(odd)::before { display: none; }
+  .pillar:nth-child(odd):hover::after { left: 0; }
+  .pillar:nth-child(even) { padding-right: 0; }
   .staff { grid-template-columns: 1fr; max-width: 560px; }
   .person { flex-direction: row; }
   .person__img { width: 40%; aspect-ratio: 4 / 4.4; align-self: flex-start; flex-shrink: 0; }
@@ -671,7 +701,13 @@ body.is-live .tw-link { color: var(--white); }
   .hero::after { height: 62%; background: linear-gradient(180deg, transparent, var(--bg) 38%); }
   .hero__content { padding-bottom: 64px; }
   .kicker { font-size: 11px; letter-spacing: .16em; }
-  .pillars { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; border-top: 0; }
+  .pillar, .pillar + .pillar { padding: 28px 0 0; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; }
+  .pillar + .pillar::before { display: none; }
+  .pillar::after { display: none; }
+  .pillar__mark { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
+  .pillar__icon { width: 40px; height: 40px; }
+  .pillar h3 { margin: 6px 0 6px; font-size: 20px; }
   .person { flex-direction: column; }
   .person__img { width: 100%; aspect-ratio: 4 / 3.6; }
   .logos { grid-template-columns: repeat(2, 1fr); }
