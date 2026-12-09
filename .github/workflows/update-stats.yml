@@ -26,13 +26,17 @@ jobs:
           POWERSTATS_API_BASE: ${{ vars.POWERSTATS_API_BASE }}
           POWERSTATS_AUTH: ${{ vars.POWERSTATS_AUTH }}
         run: node scripts/update-stats.mjs
+      - name: Fetch Instagram posts
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: node scripts/update-social.mjs
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
             git config user.name "masq-stats-bot"
             git config user.email "actions@users.noreply.github.com"
             git add data
-            git commit -m "chore(stats): update PowerStats data"
+            git commit -m "chore(data): update PowerStats and social data"
             git push
           else
             echo "No changes."

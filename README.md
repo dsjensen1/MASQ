@@ -50,6 +50,18 @@ load and every 2 minutes; no key needed. Visitors who close it won't see it agai
 Add `#live-demo` to the page URL to preview it. The embedded player only works on the real
 domain (Twitch requires it), so file previews show the pop-up without video.
 
+## Social posts
+
+The **Social** section shows recent posts from X and Instagram, listed in `data/social.json`
+(newest first). Nothing loads from X/Instagram until a visitor clicks "Show posts" (their
+embeds set cookies); the choice is remembered in that browser.
+
+- **Instagram** updates by itself every 3 hours once a repository secret `INSTAGRAM_TOKEN`
+  exists: a long-lived token from Meta's "Instagram API with Instagram Login" for the
+  MASQ_CS2 professional account (valid ~60 days, then renew it).
+- **X** has no free read API, so edit the `x` list by hand: paste post links like
+  `https://x.com/MASQ_CS2/status/1234567890`.
+
 ## Editing content
 
 - **Roster / player links:** cards in `index.html` (`#roster`) and the `PLAYERS` object in `assets/js/main.js`.

@@ -675,6 +675,88 @@
     }
   }
 
+  /* ---------- social: latest X / Instagram posts ----------
+     Post links live in data/social.json. Nothing loads from X or Instagram until the visitor
+     clicks "Show posts" (those embeds can set cookies); the choice is remembered per platform. */
+  const SOCIAL_FALLBACK = {"updated": "2026-12-09", "x": ["https://x.com/MASQ_CS2/status/2130024535135318465", "https://x.com/MASQ_CS2/status/2130014591820165357", "https://x.com/MASQ_CS2/status/2127474587554497000", "https://x.com/MASQ_CS2/status/2127387171677999320"], "instagram": ["https://www.instagram.com/reel/DaKgy9Ao4Eh/", "https://www.instagram.com/p/DZz2gHcoUj-/", "https://www.instagram.com/reel/DZmMJvII808/", "https://www.instagram.com/p/DZknMqrCIh8/", "https://www.instagram.com/p/DYKlbiFiL7f/", "https://www.instagram.com/p/DX6xWZ7DLA3/"]};
+  const PLAT = {
+    x: { name: "X", profile: "https://x.com/MASQ_CS2", script: "https://platform.twitter.com/widgets.js",
+         block: (u) => `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="${esc(u)}"></a></blockquote>`,
+         run: () => window.twttr && window.twttr.widgets && window.twttr.widgets.load() },
+    instagram: { name: "Instagram", profile: "https://www.instagram.com/masq_cs2/", script: "https://www.instagram.com/embed.js",
+         block: (u) => `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14" data-instgrm-captioned></blockquote>`,
+         run: () => window.instgrm && window.instgrm.Embeds && window.instgrm.Embeds.process() },
+  };
+  const feeds = { x: $("#social-x"), instagram: $("#social-instagram") };
+  if (feeds.x) {
+    let SOCIAL = SOCIAL_FALLBACK;
+    const loadedScripts = {};
+    const consent = (k, v) => { try { if (v) localStorage.setItem("masq-embed-" + k, "1"); return localStorage.getItem("masq-embed-" + k) === "1"; } catch { return !!v; } };
+    const linkCards = (k) => (SOCIAL[k] || []).map((u, i) =>
+      `<a class="feed__card" href="${esc(u)}" target="_blank" rel="noopener"><span>${k === "x" ? "Post" : /\/reel\//.test(u) ? "Reel" : "Post"} ${i + 1} on ${PLAT[k].name}</span>Open ↗</a>`).join("");
+    const footer = (k) => `<p class="feed__more"><a class="btn btn--ghost" href="${PLAT[k].profile}" target="_blank" rel="noopener">See all on ${PLAT[k].name}</a></p>`;
+
+    function gate(k) {
+      const n = (SOCIAL[k] || []).length;
+      feeds[k].innerHTML = n
+        ? `<div class="feed__gate"><p class="feed__gatetitle">${n} recent ${PLAT[k].name} posts</p>
+             <p>Posts are loaded from ${PLAT[k].name}, which may set cookies.</p>
+             <button class="btn btn--light" data-show="${k}">Show posts</button></div>${footer(k)}`
+        : `<div class="feed__gate"><p class="feed__gatetitle">No posts yet</p></div>${footer(k)}`;
+      const b = $("[data-show]", feeds[k]);
+      if (b) b.addEventListener("click", () => { consent(k, true); show(k); });
+    }
+
+    function show(k) {
+      const list = SOCIAL[k] || [];
+      if (!list.length) return gate(k);
+      feeds[k].innerHTML = `<div class="feed__grid feed__grid--${k}">${list.map((u) => `<div class="feed__item">${PLAT[k].block(u)}</div>`).join("")}</div>${footer(k)}`;
+      const after = () => {
+        PLAT[k].run();
+        // if the platform's script is blocked or fails, offer plain links instead
+        setTimeout(() => {
+          if (!$("iframe", feeds[k])) feeds[k].innerHTML = `<div class="feed__links">${linkCards(k)}</div>${footer(k)}`;
+        }, 8000);
+      };
+      if (loadedScripts[k]) return after();
+      const sc = document.createElement("script");
+      sc.src = PLAT[k].script; sc.async = true;
+      sc.onload = () => { loadedScripts[k] = true; after(); };
+      sc.onerror = () => { feeds[k].innerHTML = `<div class="feed__links">${linkCards(k)}</div>${footer(k)}`; };
+      document.body.appendChild(sc);
+    }
+
+    const ready = {};
+    const open = (k) => { if (ready[k]) return; ready[k] = true; consent(k) ? show(k) : gate(k); };
+
+    // tabs
+    const tabs = $$(".tab[data-tab]");
+    const select = (k, focus) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === k;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      Object.entries(feeds).forEach(([p, el]) => { el.hidden = p !== k; });
+      open(k);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t.dataset.tab));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        select(n.dataset.tab, true);
+      });
+    });
+
+    fetch("data/social.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d) SOCIAL = d; })
+      .catch(() => {})
+      .finally(() => select("x"));
+  }
+
   /* ---------- reveal ---------- */
   const revealTargets = $$(".sec-head, .card, .statboard, .matches, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
