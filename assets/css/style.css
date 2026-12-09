@@ -552,12 +552,6 @@ body.is-live .tw-link { color: var(--white); border-color: rgba(255,42,31,.6); }
 .feed__item { min-width: 0; display: flex; justify-content: center; }
 .feed__item > * { margin: 0 !important; max-width: 100% !important; }
 .feed__item .twitter-tweet, .feed__item .instagram-media { min-width: 0 !important; width: 100% !important; }
-.feed__links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.feed__card {
-  display: flex; justify-content: space-between; align-items: center; padding: 18px 20px;
-  border: 1px solid var(--line-2); background: var(--bg); color: var(--grey-1); font-weight: 600; font-size: 14px;
-}
-.feed__card:hover { color: var(--white); border-color: var(--white); }
 .feed__more { margin: 28px 0 0; display: flex; justify-content: center; }
 
 /* ---------- partners ---------- */

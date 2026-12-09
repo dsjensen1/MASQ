@@ -54,7 +54,9 @@ domain (Twitch requires it), so file previews show the pop-up without video.
 
 The **Social** section shows recent posts from X and Instagram, listed in `data/social.json`
 (newest first). Nothing loads from X/Instagram until a visitor clicks "Show posts" (their
-embeds set cookies); the choice is remembered in that browser.
+embeds set cookies); the choice is remembered in that browser. If a platform's previews
+don't render (blocked or failing), its tab is removed, and with neither left the whole
+section and its menu link are hidden.
 
 - **Instagram** updates by itself every 3 hours once a repository secret `INSTAGRAM_TOKEN`
   exists: a long-lived token from Meta's "Instagram API with Instagram Login" for the

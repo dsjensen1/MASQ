@@ -695,8 +695,6 @@
     let SOCIAL = SOCIAL_FALLBACK;
     const loadedScripts = {};
     const consent = (k, v) => { try { if (v) localStorage.setItem("masq-embed-" + k, "1"); return localStorage.getItem("masq-embed-" + k) === "1"; } catch { return !!v; } };
-    const linkCards = (k) => (SOCIAL[k] || []).map((u, i) =>
-      `<a class="feed__card" href="${esc(u)}" target="_blank" rel="noopener"><span>${k === "x" ? "Post" : /\/reel\//.test(u) ? "Reel" : "Post"} ${i + 1} on ${PLAT[k].name}</span>Open ↗</a>`).join("");
     const footer = (k) => `<p class="feed__more"><a class="btn btn--ghost" href="${PLAT[k].profile}" target="_blank" rel="noopener">See all on ${PLAT[k].name}</a></p>`;
 
     function gate(k) {
@@ -705,27 +703,42 @@
         ? `<div class="feed__gate"><p class="feed__gatetitle">${n} recent ${PLAT[k].name} posts</p>
              <p>Posts are loaded from ${PLAT[k].name}, which may set cookies.</p>
              <button class="btn btn--light" data-show="${k}">Show posts</button></div>${footer(k)}`
-        : `<div class="feed__gate"><p class="feed__gatetitle">No posts yet</p></div>${footer(k)}`;
+        : "";
+      if (!n) return drop(k);
       const b = $("[data-show]", feeds[k]);
       if (b) b.addEventListener("click", () => { consent(k, true); show(k); });
     }
 
+    // a platform that can't show previews is removed; with none left the section goes too
+    function drop(k) {
+      const tab = $(`.tab[data-tab="${k}"]`);
+      if (tab) tab.remove();
+      feeds[k].remove(); delete feeds[k];
+      const left = Object.keys(feeds);
+      if (!left.length) {
+        $("#social").hidden = true;
+        $$('a[href="#social"]').forEach((l) => l.remove());
+      } else select(left[0]);
+    }
+
     function show(k) {
       const list = SOCIAL[k] || [];
-      if (!list.length) return gate(k);
+      if (!list.length) return drop(k);
       feeds[k].innerHTML = `<div class="feed__grid feed__grid--${k}">${list.map((u) => `<div class="feed__item">${PLAT[k].block(u)}</div>`).join("")}</div>${footer(k)}`;
       const after = () => {
         PLAT[k].run();
-        // if the platform's script is blocked or fails, offer plain links instead
+        // give the embeds time to render; if no preview appeared, remove this platform
         setTimeout(() => {
-          if (!$("iframe", feeds[k])) feeds[k].innerHTML = `<div class="feed__links">${linkCards(k)}</div>${footer(k)}`;
-        }, 8000);
+          if (!feeds[k]) return;
+          const ok = $$("iframe", feeds[k]).some((f) => f.getBoundingClientRect().height > 60);
+          if (!ok) drop(k);
+        }, 7000);
       };
       if (loadedScripts[k]) return after();
       const sc = document.createElement("script");
       sc.src = PLAT[k].script; sc.async = true;
       sc.onload = () => { loadedScripts[k] = true; after(); };
-      sc.onerror = () => { feeds[k].innerHTML = `<div class="feed__links">${linkCards(k)}</div>${footer(k)}`; };
+      sc.onerror = () => drop(k);
       document.body.appendChild(sc);
     }
 
@@ -733,9 +746,8 @@
     const open = (k) => { if (ready[k]) return; ready[k] = true; consent(k) ? show(k) : gate(k); };
 
     // tabs
-    const tabs = $$(".tab[data-tab]");
     const select = (k, focus) => {
-      tabs.forEach((t) => {
+      $$(".tab[data-tab]").forEach((t) => {
         const on = t.dataset.tab === k;
         t.classList.toggle("is-active", on);
         t.setAttribute("aria-selected", String(on));
@@ -743,13 +755,14 @@
         if (on && focus) t.focus();
       });
       Object.entries(feeds).forEach(([p, el]) => { el.hidden = p !== k; });
-      open(k);
+      if (feeds[k]) open(k);
     };
-    tabs.forEach((t, i) => {
+    $$(".tab[data-tab]").forEach((t) => {
       t.addEventListener("click", () => select(t.dataset.tab));
       t.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        const all = $$(".tab[data-tab]"), i = all.indexOf(t);
+        const n = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
         select(n.dataset.tab, true);
       });
     });
@@ -757,7 +770,11 @@
     fetch("data/social.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d) SOCIAL = d; })
       .catch(() => {})
-      .finally(() => select("x"));
+      .finally(() => {
+        Object.keys(feeds).forEach((k) => { if (!(SOCIAL[k] || []).length) drop(k); });
+        const first = Object.keys(feeds)[0];
+        if (first) select(first);
+      });
   }
 
   /* ---------- reveal ---------- */
