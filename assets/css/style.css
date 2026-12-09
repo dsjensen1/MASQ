@@ -482,6 +482,7 @@ body.is-live .tw-link { color: var(--white); }
   background: #1c1c1e; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
 }
 .st__logo b { font: 400 14px/1 "Anton", sans-serif; color: var(--grey-2); }
+.st__logo:has(img) b { visibility: hidden; } /* the initial shows only if the logo fails to load */
 .st__logo img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
 .st__logo--us { background: transparent; border-color: transparent; }
 .st__logo--us img { inset: 3px 6px; width: 18px; height: 24px; }
