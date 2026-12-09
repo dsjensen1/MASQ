@@ -491,6 +491,8 @@ body.is-live .tw-link { color: var(--white); }
 .st__table tr.us { background: linear-gradient(90deg, rgba(225,10,10,.22), rgba(225,10,10,.04) 70%); }
 .st__table tr.us td { color: var(--white); }
 .st__table tr.us td.c { box-shadow: inset 3px 0 0 var(--red); color: var(--white); }
+/* in the qualifying zone: keep the white zone bar on the edge, our red bar sits right next to it */
+.st__table tr.us.zone td.c { box-shadow: inset 3px 0 0 var(--white), inset 7px 0 0 var(--red); }
 .st__table tr.us .t img { width: 18px; height: auto; }
 .st__src { margin: 0; padding: 12px 20px; font-size: 13px; color: var(--grey-3); border-top: 1px solid var(--line); }
 .st__src a { color: var(--grey-1); }
