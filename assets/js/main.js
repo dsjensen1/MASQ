@@ -444,60 +444,64 @@
     seasonSelect.closest(".season-pick").hidden = list.length < 2;
   }
 
+  // results as match cards (newest first); next match first for the current season
+  // Final placings PowerStats does not expose: add one line per finished season here.
+  const SEASON_FINISH = { S32: "4th" };
+  const SHOW_FIRST = 6; // phones show this many cards until "Show all" is pressed
+  let filter = "all", expanded = false;
+  const isPo = (m) => /playoff/i.test(m.stage || "");
+  const fullDate = (d) => (d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Copenhagen" }) : "");
+  $$("#rc-filters button").forEach((btn) => btn.addEventListener("click", () => { filter = btn.dataset.f; expanded = false; render(STATS); }));
+  $("#rc-more").addEventListener("click", () => { expanded = !expanded; render(STATS); });
+
   function render(data) {
     const list = seasonsOf(data);
     const sea = list.find((x) => x.season === selected) || list[0] || { matches: [] };
     const isCurrent = sea === list[0];
     const matches = Array.isArray(sea.matches) ? sea.matches : [];
     const wins = matches.filter((m) => +m.us > +m.them).length;
-    const set = (k, v) => { const el = $(`[data-stat="${k}"]`); if (el) el.textContent = v; };
-    set("season", sea.season || "—");
-    set("played", matches.length);
-    set("wins", wins);
-    set("winrate", matches.length ? Math.round((wins / matches.length) * 100) + "%" : "—");
+    const rate = matches.length ? Math.round((wins / matches.length) * 100) : 0;
+    const finish = SEASON_FINISH[sea.season];
+    $("#rc-record").innerHTML = (matches.length
+      ? `${wins} W <span>/</span> ${matches.length - wins} L <span>· ${rate}%</span>`
+      : "") + (finish ? ` <em class="rc-finish">Finished ${esc(finish)}</em>` : "");
 
-    // form: last 5, most recent last
-    $("#form").innerHTML = matches.slice(-5).map((m) => {
-      const w = +m.us > +m.them;
-      return `<b class="${w ? "w" : "l"}" title="${esc(m.opponent)} ${m.us}–${m.them}">${w ? "W" : "L"}</b>`;
-    }).join("") || "<span class='next__meta'>No matches yet</span>";
+    const hasPo = matches.some(isPo);
+    $("#rc-filters").hidden = !hasPo;
+    if (!hasPo) filter = "all";
+    $$("#rc-filters button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.f === filter)));
 
-    // match list, most recent first; league rounds numbered, playoffs labelled
-    let round = 0;
-    const rows = matches.map((m) => {
-      const stage = m.stage || "Ligaen";
-      const label = m.label || (/playoff/i.test(stage) ? "Playoffs" : `Round ${++round}`);
-      return { m, label };
-    });
-    $("#matches").innerHTML = rows.reverse().map(({ m, label }) => {
-      const w = +m.us > +m.them;
-      const when = m.date ? new Date(m.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Copenhagen" }) : "";
-      const small = [when, m.bo3 ? "Bo3" : m.map || ""].filter(Boolean).join(" · ") || (sea.division || "");
-      return `<li class="match ${w ? "is-win" : "is-loss"}${/playoff/i.test(m.stage || "") ? " is-playoff" : ""}">
-        <span class="match__round">${esc(label)}<small>${esc(small)}</small></span>
-        <span class="match__opp"><span class="match__vs">vs</span>${esc(m.opponent)}</span>
-        <span class="match__score"><span class="us">${esc(m.us)}</span><span class="them">${esc(m.them)}</span><span class="res ${w ? "res--w" : "res--l"}">${w ? "W" : "L"}</span></span></li>`;
-    }).join("") || `<li class="match"><span class="match__round">—</span><span class="match__opp">No matches recorded</span><span></span></li>`;
+    const shown = matches.filter((m) => filter === "all" || (filter === "playoff" ? isPo(m) : !isPo(m))).slice().reverse();
+    let cards = shown.map((m) => {
+      const w = +m.us > +m.them, po = isPo(m);
+      const fmt = m.bo3 ? "Bo3" : (m.map || "");
+      return `<article class="rc-card ${w ? "w" : "l"}">
+        <span class="rc-wm" aria-hidden="true">${esc(m.map || (m.bo3 ? "Bo3" : ""))}</span>
+        <div class="rc-top"><span>${esc(fullDate(m.date))}</span><span class="rc-chip${po ? " rc-chip--po" : ""}">${po ? "Playoffs" : "League"}${fmt ? " · " + esc(fmt) : ""}</span></div>
+        <div class="rc-opp"><small>MASQ vs</small>${esc(m.opponent)}</div>
+        <div class="rc-score" aria-label="${esc(`${w ? "Win" : "Loss"} ${m.us}–${m.them}`)}"><span class="${w ? "" : "lo"}">${esc(m.us)}</span><span class="lo">–</span><span class="${w ? "lo" : ""}">${esc(m.them)}</span><b class="rc-res">${w ? "WIN" : "LOSS"}</b></div>
+      </article>`;
+    }).join("");
 
-    // right-hand box: next match for the current season, season summary for past ones
-    const lbl = $("#next-label"), opp = $("#next-opp"), meta = $("#next-meta");
-    if (isCurrent) {
-      lbl.textContent = "Next match";
-      if (sea.next && sea.next.opponent) {
-        opp.textContent = "vs " + sea.next.opponent;
-        const d = sea.next.date ? new Date(sea.next.date) : null;
-        meta.textContent = d && !isNaN(d)
-          ? d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Copenhagen" }) + (sea.division ? " · " + sea.division : "")
-          : (sea.division || "");
-      } else { opp.textContent = "TBA"; meta.textContent = "Follow the schedule on HLTV and Dust2.dk"; }
-    } else {
-      const po = matches.filter((m) => /playoff/i.test(m.stage || ""));
-      lbl.textContent = "Season summary";
-      opp.textContent = po.length ? "Reached playoffs" : "Season complete";
-      const lg = matches.filter((m) => !/playoff/i.test(m.stage || ""));
-      const rec = (a) => `${a.filter((m) => +m.us > +m.them).length}–${a.filter((m) => +m.us <= +m.them).length}`;
-      meta.textContent = [`League ${rec(lg)}`, po.length ? `Playoffs ${rec(po)}` : ""].filter(Boolean).join(" · ");
+    if (isCurrent && sea.next && sea.next.opponent && filter !== "playoff") {
+      const d = sea.next.date ? new Date(sea.next.date) : null;
+      const when = d && !isNaN(d) ? d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Copenhagen" }) : "Date TBA";
+      cards = `<article class="rc-card rc-next">
+        <div class="rc-top"><span>${esc(when)}</span><span class="rc-chip rc-chip--po">Next match</span></div>
+        <div class="rc-opp"><small>MASQ vs</small>${esc(sea.next.opponent)}</div>
+        <div class="rc-score"><span class="lo">vs</span></div>
+      </article>` + cards;
     }
+    const grid = $("#rc-grid");
+    grid.innerHTML = cards || `<p class="rc-empty">No matches recorded yet.</p>`;
+    // on phones, keep the list short until asked
+    const total = grid.children.length, small = matchMedia("(max-width: 640px)").matches;
+    const more = $("#rc-more");
+    if (small && total > SHOW_FIRST) {
+      [...grid.children].forEach((c, i) => { c.hidden = !expanded && i >= SHOW_FIRST; });
+      more.hidden = false;
+      more.textContent = expanded ? "Show fewer" : `Show all ${total} matches`;
+    } else { more.hidden = true; }
 
     if (data.updated) {
       const d = new Date(data.updated);
@@ -505,7 +509,8 @@
     }
   }
 
-  seasonSelect.addEventListener("change", () => { selected = seasonSelect.value; render(STATS); });
+  seasonSelect.addEventListener("change", () => { selected = seasonSelect.value; expanded = false; render(STATS); });
+  matchMedia("(max-width: 640px)").addEventListener("change", () => render(STATS));
   fillSeasons(FALLBACK);
   render(FALLBACK);
   fetch("data/stats.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
@@ -779,7 +784,7 @@
   }
 
   /* ---------- reveal ---------- */
-  const revealTargets = $$(".sec-head, .card, .statboard, .matches, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
+  const revealTargets = $$(".sec-head, .card, .results__bar, .rc-grid, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealTargets.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i % 6) * 60 + "ms"; });
     const rio = new IntersectionObserver((entries) => {
