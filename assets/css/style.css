@@ -801,15 +801,17 @@ body.is-live .tw-link { color: var(--white); }
 /* Playoff bracket under the standings */
 .br { margin-top: 48px; }
 .br__res { font-family: var(--f-num); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
-.br__scroll { overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-.br__cols { display: grid; grid-template-columns: repeat(6, minmax(160px, 1fr)); gap: 12px; min-width: 1020px; }
-.br__col { display: flex; flex-direction: column; gap: 10px; }
-.br__col h4 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 2px; font: 500 15px/1 var(--f-num); letter-spacing: .1em; text-transform: uppercase; color: var(--grey-1); }
-.br__col h4 small { font-size: 13px; color: var(--grey-2); letter-spacing: .06em; }
-.br__col .br__extra { margin-top: 14px; }
-.br__match { border: 1px solid var(--line); background: #0d0d0e; }
-.br__match.has-us { border-color: rgba(225, 10, 10, .6); }
-.br__team { display: flex; align-items: center; gap: 0; padding: 7px 10px; font-size: 14px; color: var(--grey-2); }
+.br__scroll { overflow-x: auto; padding: 22px 0 6px; -webkit-overflow-scrolling: touch; }
+.br__board { position: relative; margin: 0 auto; }
+.br__lines { position: absolute; inset: 0; overflow: visible; }
+.br__lines path { fill: none; stroke: #3a3b3f; stroke-width: 1.5; }
+.br__lines path.halo { stroke: #070707; stroke-width: 7; }
+.br__lines path.us { stroke: var(--red); stroke-width: 2; }
+.br__label { position: absolute; width: 210px; display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 500 14px/1 var(--f-num); letter-spacing: .1em; text-transform: uppercase; color: var(--grey-1); }
+.br__label small { font-size: 13px; color: var(--grey-3); letter-spacing: .06em; }
+.br__match { position: absolute; width: 210px; height: 72px; box-sizing: border-box; border: 1px solid var(--line-2); background: #0d0d0e; }
+.br__match.has-us { border-color: rgba(225, 10, 10, .7); }
+.br__team { display: flex; align-items: center; gap: 0; height: 35px; box-sizing: border-box; padding: 0 10px; font-size: 14px; color: var(--grey-2); }
 .br__team + .br__team { border-top: 1px solid var(--line); }
 .br__team span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .br__team b { font-family: var(--f-num); font-size: 18px; font-weight: 500; min-width: 22px; text-align: right; }
