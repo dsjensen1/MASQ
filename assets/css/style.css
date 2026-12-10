@@ -148,16 +148,21 @@ p { color: #c9cbcd; }
 .nav__toggle[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 .mobile-menu {
-  display: flex; flex-direction: column; gap: 4px;
-  padding: 12px var(--pad) 28px; background: rgba(7,7,7,.97);
+  display: flex; flex-direction: column;
+  padding: 8px var(--pad) calc(24px + env(safe-area-inset-bottom)); background: #070707;
   border-bottom: 1px solid var(--line);
+  /* fills the rest of the screen, scrolls if needed, nothing from the page shows underneath */
+  height: calc(100dvh - var(--nav-h, 77px)); overflow-y: auto; overscroll-behavior: contain;
 }
 .mobile-menu[hidden] { display: none; }
-.mobile-menu a:not(.btn) {
-  font-family: var(--f-title); font-size: 34px; text-transform: uppercase;
-  padding: 6px 0; color: var(--grey-1); border-bottom: 1px solid var(--line);
+.mobile-menu > a:not(.btn) {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-title); font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: .01em;
+  padding: 15px 0; color: var(--grey-1); border-bottom: 1px solid var(--line); transition: color .2s;
 }
-.mobile-menu .btn { margin-top: 18px; }
+.mobile-menu > a:not(.btn)::after { content: "→"; font-family: var(--f-sub); font-size: 18px; color: var(--grey-3); }
+.mobile-menu > a:not(.btn):active, .mobile-menu > a:not(.btn):hover { color: var(--white); }
+.mobile-menu .btn { margin-top: 22px; flex: none; }
 
 /* ---------- socials ---------- */
 .socials { display: flex; gap: 6px; }
@@ -168,10 +173,11 @@ p { color: #c9cbcd; }
 .socials a:hover { color: var(--white); transform: translateY(-1px); }
 .socials svg { width: 18px; height: 18px; fill: currentColor; }
 .nav__socials { margin-left: -14px; gap: 2px; }
-.mobile-menu__socials { display: flex; gap: 10px; margin-top: 18px; }
+.mobile-menu__socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
 .mobile-menu__socials a {
-  display: flex; align-items: center; gap: 10px; height: 44px; padding-right: 18px;
-  font-weight: 600; font-size: 14px; color: var(--grey-1);
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px;
+  font: 600 13px var(--f-sub); letter-spacing: .04em; color: var(--grey-1);
+  border: 1px solid var(--line-2); background: #0d0d0e;
 }
 .mobile-menu__socials svg { width: 16px; height: 16px; fill: currentColor; }
 .footer__socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
