@@ -917,13 +917,14 @@
       }
       const pk = renderEvents.pick, pl = PLAYERS[pk];
       const dayKey = (x) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(x);
-      const today = dayKey(d) === dayKey(new Date());
-      const kick = live ? "Live now" : today ? (+fmtTime(d).slice(0, 2) >= 17 ? "Tonight" : "Today") : fmtDay(d);
+      const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+      const when = dayKey(d) === dayKey(new Date()) ? "Today" : dayKey(d) === dayKey(tmr) ? "Tomorrow" : "";
+      const kickText = live ? `Live now · ${m.stage}` : when ? `${when} · ${m.stage}` : m.stage;
       nm.innerHTML = `<article class="nm${live ? " is-live" : ""}">
         <div class="nm__glow" aria-hidden="true"></div>
         <img class="nm__player" src="assets/img/players/${esc(pk)}.webp" alt="" width="900" height="1213">
         <div class="nm__top">
-          <p class="nm__kick">${live ? "<i></i>" : ""}${esc(kick)} · ${esc(m.stage)}</p>
+          <p class="nm__kick">${live ? "<i></i>" : ""}${esc(kickText)}</p>
           <div class="nm__event">
             ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
             <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}</p>
