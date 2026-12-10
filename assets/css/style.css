@@ -970,3 +970,31 @@ body.is-live .tw-link { color: var(--white); }
 .modal__hist td small { font: 400 12px var(--f-sub); color: var(--grey-3); }
 .modal__hist td:nth-child(2) { white-space: normal; }
 @media (max-width: 560px) { .modal__hist td small { display: block; margin-top: 3px; } }
+
+/* soft edges on player cut-outs: no hard cut at the bottom or where arms leave the frame */
+.card img {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+.modal__img img {
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(180deg, #000 58%, transparent 96%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+          mask-composite: intersect;
+}
+/* low smoke along the bottom of the pop-up photo */
+.modal__img::after {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -30px; height: 42%; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(40% 60% at 22% 80%, rgba(120,122,126,.16), transparent 70%),
+    radial-gradient(45% 55% at 70% 85%, rgba(120,122,126,.13), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(225,10,10,.10), transparent 75%),
+    linear-gradient(180deg, transparent, #0e0e0f 85%);
+  filter: blur(14px);
+}
+.nm__player {
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 98%), linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(180deg, #000 62%, transparent 98%), linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+          mask-composite: intersect;
+}
