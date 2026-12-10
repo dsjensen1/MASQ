@@ -183,6 +183,17 @@
         "kd": 0.9,
         "kills": 300
       }
+    ],
+    "bl4ze": [
+      {
+        "season": "S32",
+        "team": "Sashi Academy",
+        "maps": 14,
+        "playoffMaps": 5,
+        "rating": 1.2,
+        "kd": 1.23,
+        "kills": 239
+      }
     ]
   },
   "seasons": [

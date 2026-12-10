@@ -384,12 +384,12 @@
     joker:     { num: "02", name: "Joker",     role: "In-game leader", flag: "fr", country: "France",     links: [X("JokerMatlej"), { label: "HLTV", href: "https://www.hltv.org/player/25015/joker" }],
                  clip: "InventiveDependableJuiceRedCoat-mwt9md1M5fKgBFBk",
                  bio: "The in-game leader who calls the shots for the MASQ starting five in POWER Ligaen." },
-    crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark",     links: [X("craxcs2")],
+    crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark",     links: [X("craxcs2"), { label: "HLTV", href: "https://www.hltv.org/player/25951/crax" }],
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
                  bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
-    deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark",     links: [X("deequecs")],
+    deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark",     links: [X("deequecs"), { label: "HLTV", href: "https://www.hltv.org/player/26397/deeque" }],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
-    superflik: { num: "05", name: "Superflik", role: "Rifler", flag: "rs", country: "Serbia",     links: [X("superflikCS2")],
+    superflik: { num: "05", name: "Superflik", role: "Rifler", flag: "rs", country: "Serbia",     links: [X("superflikCS2"), { label: "HLTV", href: "https://www.hltv.org/player/22872/superflik" }],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
     nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", flag: "dk", country: "Denmark", links: [X("nikiodoz_")],
                  bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }
@@ -429,7 +429,7 @@
   }
 
   /* ---------- results ---------- */
-  if (!FALLBACK.history) FALLBACK.history = {"superflik":[{"season":"S32","team":"MASQ","maps":20,"playoffMaps":9,"rating":1.02,"kd":0.9,"kills":300}],"crax":[{"season":"S31","team":"SERA Esport","maps":2,"playoffMaps":0,"rating":1.01,"kd":0.96,"kills":25}]}; // earlier POWER Ligaen seasons
+  if (!FALLBACK.history) FALLBACK.history = {"bl4ze":[{"season":"S32","team":"Sashi Academy","maps":14,"playoffMaps":5,"rating":1.2,"kd":1.23,"kills":239}],"superflik":[{"season":"S32","team":"MASQ","maps":20,"playoffMaps":9,"rating":1.02,"kd":0.9,"kills":300}],"crax":[{"season":"S31","team":"SERA Esport","maps":2,"playoffMaps":0,"rating":1.01,"kd":0.96,"kills":25}]}; // earlier POWER Ligaen seasons
   let STATS = FALLBACK;
 
   // one entry per season, newest first (older stats.json files had a single season at top level)

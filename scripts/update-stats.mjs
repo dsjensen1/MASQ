@@ -24,7 +24,7 @@ const OUT = "data/stats.json";
 
 // site player id -> how to recognise them in PowerStats (Steam ID first, then nickname)
 const ROSTER = {
-  bl4ze:     { steam: [],                     names: ["bl4ze", "blaze"] },
+  bl4ze:     { steam: ["76561199223906381"],  names: ["bl4ze", "blaze"] },
   joker:     { steam: ["76561198348870506"],  names: ["joker"] },
   crax:      { steam: ["76561198838416894"],  names: ["crax"] },
   deeque:    { steam: ["76561198094184035"],  names: ["deeque"] },
