@@ -1,5 +1,5 @@
 // Decides whether a scheduled run should fetch PowerStats now.
-// Regular runs every 3 hours always do; the extra 10-minute runs only do while a match may have
+// Regular runs every 30 minutes always do; the extra 10-minute runs only do while a match may have
 // just finished (from its start until 6 hours later) and no result is in data/stats.json yet.
 import { readFile, appendFile } from "node:fs/promises";
 const out = (v) => (process.env.GITHUB_OUTPUT ? appendFile(process.env.GITHUB_OUTPUT, `run=${v}\n`) : console.log(`run=${v}`));

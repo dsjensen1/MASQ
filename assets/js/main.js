@@ -7,7 +7,7 @@
   "use strict";
 
   /* ---------- fallback data (POWER Ligaen season 33, from PowerStats.dk) ---------- */
-  // mirror of data/stats.json at build time; the live file (refreshed every 3 h) replaces it on load
+  // mirror of data/stats.json at build time; the live file (refreshed every 30 min) replaces it on load
   // same version tag as main.js itself (set to the commit on deploy), so replaced photos are never served from an old cache
   const IMG_V = (() => { const m = (document.currentScript && document.currentScript.src || "").match(/[?&]v=([^&]+)/); return m ? "?v=" + m[1] : ""; })();
   const FALLBACK = {

@@ -7,7 +7,7 @@ No build step: plain HTML, CSS and JS. Open `index.html` or serve the folder wit
 ## Hosting and auto-updates (masqgaming.com)
 
 `.github/workflows/deploy.yml` publishes the site to **GitHub Pages** automatically:
-on every push to `main`, after every PowerStats update (every 3 hours) and on demand.
+on every push to `main`, after every PowerStats update (every 30 minutes) and on demand.
 The live site therefore always shows the newest version in GitHub. CSS/JS links get the
 commit id appended at deploy time, so visitors' browsers load changes immediately.
 Until Pages is enabled the deploy job skips itself instead of failing.
@@ -47,7 +47,7 @@ live check calls decapi.me (no cookies) on load and every 2 minutes.
 
 `scripts/update-stats.mjs` reads the same public endpoints powerstats.dk uses
 (`api.powerstats.dk/PowerStats/api/...`): player season stats, every match this season and
-upcoming matches. The GitHub Action **Update PowerStats** runs it **every 3 hours** and commits
+upcoming matches. The GitHub Action **Update PowerStats** runs it **every 30 minutes** and commits
 `data/stats.json` when something changed. The site shows rating 3.0, ADR and K/D on each card,
 and the full line (maps, HS %, KAST %, opening duels) in the player pop-up.
 
@@ -74,7 +74,7 @@ embeds set cookies); the choice is remembered in that browser. If a platform's p
 don't render (blocked or failing), its tab is removed, and with neither left the whole
 section and its menu link are hidden.
 
-- **Instagram** updates by itself every 3 hours once a repository secret `INSTAGRAM_TOKEN`
+- **Instagram** updates by itself every 30 minutes once a repository secret `INSTAGRAM_TOKEN`
   exists: a long-lived token from Meta's "Instagram API with Instagram Login" for the
   MASQ_CS2 professional account (valid ~60 days, then renew it).
 - **X** has no free read API, so edit the `x` list by hand: paste post links like
