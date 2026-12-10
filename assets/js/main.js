@@ -8,6 +8,8 @@
 
   /* ---------- fallback data (POWER Ligaen season 33, from PowerStats.dk) ---------- */
   // mirror of data/stats.json at build time; the live file (refreshed every 3 h) replaces it on load
+  // same version tag as main.js itself (set to the commit on deploy), so replaced photos are never served from an old cache
+  const IMG_V = (() => { const m = (document.currentScript && document.currentScript.src || "").match(/[?&]v=([^&]+)/); return m ? "?v=" + m[1] : ""; })();
   const FALLBACK = {
     "updated": "2026-12-08T23:12:16.103Z",
     "source": "PowerStats.dk",
@@ -627,7 +629,7 @@
     if (!p) return;
     $("#pm-num").textContent = p.num;
     const img = $("#pm-img");
-    img.src = `assets/img/players/${id}.webp`;
+    img.src = `assets/img/players/${id}.webp${IMG_V}`;
     img.alt = p.name;
     $("#pm-role").textContent = p.role;
     $("#pm-name").textContent = p.name;
@@ -931,7 +933,7 @@
       const kickText = live ? `Live now · ${m.stage}` : when ? `${when} · ${m.stage}` : m.stage;
       nm.innerHTML = `<article class="nm${live ? " is-live" : ""}">
         <div class="nm__glow" aria-hidden="true"></div>
-        <img class="nm__player" src="assets/img/players/${esc(pk)}.webp" alt="" width="900" height="1213">
+        <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
         <div class="nm__top">
           ${live && stream
             ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener"><span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>${esc(kickText)}</a>`
