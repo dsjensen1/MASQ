@@ -39,6 +39,7 @@
       </a>
       <nav class="nav__links" aria-label="Main">
         <a href="#roster">Roster</a>
+        <a href="#next">Matches</a>
         <a href="#results">Results</a>
         <a href="#about">About</a>
         <a href="#organisation">Organisation</a>
@@ -53,6 +54,7 @@
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="#roster">Roster</a>
+      <a href="#next">Matches</a>
       <a href="#results">Results</a>
       <a href="#about">About</a>
       <a href="#organisation">Organisation</a>
@@ -200,6 +202,30 @@
             </span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT MATCH ============ -->
+    <section class="section next" id="next" aria-labelledby="next-title" hidden>
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Next match</p>
+          <h2 class="title" id="next-title">Game day</h2>
+          <p class="sec-head__aside">Times are shown in Danish time (CET).</p>
+        </header>
+        <div id="nm"></div>
+      </div>
+    </section>
+
+    <!-- ============ TOURNAMENTS ============ -->
+    <section class="section events" id="tournaments" aria-labelledby="ev-title" hidden>
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Upcoming</p>
+          <h2 class="title" id="ev-title">Tournaments</h2>
+          <p class="sec-head__aside">Where MASQ competes next, with format and prize pool.</p>
+        </header>
+        <div class="ev-list" id="ev-list"></div>
       </div>
     </section>
 
@@ -403,6 +429,7 @@
       <nav class="footer__col" aria-label="Footer">
         <h4>Explore</h4>
         <a href="#roster">Roster</a>
+        <a href="#next">Matches</a>
         <a href="#results">Results</a>
         <a href="#about">About</a>
         <a href="#organisation">Organisation</a>

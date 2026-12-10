@@ -881,7 +881,102 @@
   }
 
   /* ---------- reveal ---------- */
-  const revealTargets = $$(".sec-head, .card, .results__bar, .rc-grid, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
+
+  /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
+  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a"}],"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00"}]}]}; // fallback copy of data/events.json
+  const TZ = "Europe/Copenhagen", MATCH_LEN = 3 * 3600e3;
+  const fmtDay = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" }).format(d);
+  const fmtTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d);
+  const fmtRange = (a, b) => {
+    const o = { timeZone: TZ, day: "numeric", month: "short" }, A = new Date(a + "T12:00:00Z"), B = new Date(b + "T12:00:00Z");
+    return `${new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric" }).format(A)}–${new Intl.DateTimeFormat("en-GB", { ...o, year: "numeric" }).format(B)}`;
+  };
+  const prizeBlock = (t, big) => t.prize ? `<div class="prize${big ? " prize--big" : ""}"><small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>${
+    t.prize.split ? `<ul>${t.prize.split.map(([p, v]) => `<li><span>${esc(p)}</span>${esc(v)}</li>`).join("")}</ul>` : ""}</div>` : "";
+  let nmTimer = null;
+
+  function renderEvents() {
+    const now = Date.now(), list = (EVENTS && EVENTS.tournaments) || [];
+    // next match: first match not finished yet (start + 3 h) across all tournaments
+    const all = [];
+    list.forEach((t) => (t.matches || []).forEach((m) => all.push({ t, m, at: new Date(m.time).getTime() })));
+    all.sort((a, b) => a.at - b.at);
+    const nx = all.find((x) => x.at + MATCH_LEN > now);
+    const nmSec = $("#next"), nm = $("#nm");
+    clearInterval(nmTimer);
+    if (nx && nm) {
+      const { t, m, at } = nx, d = new Date(at), live = now >= at;
+      const stream = m.stream || (t.links && t.links.stream);
+      nm.innerHTML = `<article class="nm${live ? " is-live" : ""}">
+        <div class="nm__event">
+          ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="99">` : `<strong>${esc(t.name)}</strong>`}
+          <p>${esc(m.stage)} · Bo${esc(m.bo || 3)}</p>
+          ${prizeBlock(t, false)}
+        </div>
+        <div class="nm__vs">
+          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><b>MASQ</b></div>
+          <div class="nm__mid">
+            ${live ? `<span class="nm__live"><i></i>Live now</span>` : `<span class="nm__count" id="nm-count" aria-live="off"></span>`}
+            <span class="nm__x">VS</span>
+          </div>
+          <div class="nm__team"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><b>${esc(m.opponent || "TBD")}</b></div>
+        </div>
+        <div class="nm__when">
+          <div class="nm__date"><span>${esc(fmtDay(d))}</span><strong>${esc(fmtTime(d))}</strong><small>CET</small></div>
+          <div class="nm__btns">
+            ${stream ? `<a class="btn btn--red" href="${esc(stream)}" target="_blank" rel="noopener">${live ? "Watch live" : "Stream"} ↗</a>` : ""}
+            ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+      nmSec.hidden = false;
+      const c = $("#nm-count");
+      if (c) {
+        const tick = () => {
+          let s = Math.max(0, Math.round((at - Date.now()) / 1000));
+          if (s <= 0) { renderEvents(); return; }
+          const dd = Math.floor(s / 86400), hh = Math.floor(s / 3600) % 24, mm = Math.floor(s / 60) % 60, ss = s % 60;
+          const p = (n) => String(n).padStart(2, "0");
+          c.innerHTML = dd ? `${dd}<i>d</i> ${p(hh)}<i>h</i> ${p(mm)}<i>m</i>` : `${p(hh)}<i>h</i> ${p(mm)}<i>m</i> ${p(ss)}<i>s</i>`;
+        };
+        tick(); nmTimer = setInterval(tick, 1000);
+      } else if (live) nmTimer = setInterval(renderEvents, 60e3);
+    } else if (nmSec) nmSec.hidden = true;
+
+    // upcoming / ongoing tournaments (until the day after they end)
+    const up = list.filter((t) => new Date(t.end + "T23:59:59+01:00").getTime() >= now)
+      .sort((a, b) => a.start.localeCompare(b.start));
+    const evSec = $("#tournaments"), box = $("#ev-list");
+    if (!up.length || !box) { if (evSec) evSec.hidden = true; return; }
+    box.innerHTML = up.map((t) => {
+      const on = new Date(t.start + "T00:00:00+01:00").getTime() <= now;
+      const ms = (t.matches || []).concat(t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
+      return `<article class="ev${on ? " is-on" : ""}">
+        <div class="ev__brand">${t.mark ? `<img src="${esc(t.mark)}" alt="" width="112" height="92">` : ""}</div>
+        <div class="ev__main">
+          <span class="ev__tag">${on ? "<i></i>Ongoing" : "Upcoming"}</span>
+          <h3>${esc(t.name)}${t.edition ? ` <span>${esc(t.edition)}</span>` : ""}</h3>
+          <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
+          <p class="ev__meta">${esc(t.format || "")}</p>
+          ${ms.length ? `<ol class="ev__path">${ms.map((m) => {
+            const d = new Date(m.time), done = d.getTime() + MATCH_LEN < now;
+            return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}</em>` : `<em>if we advance</em>`}</li>`;
+          }).join("")}</ol>` : ""}
+          <div class="ev__links">
+            ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">Twitch ↗</a>` : ""}
+            ${t.links && t.links.x ? `<a href="${esc(t.links.x)}" target="_blank" rel="noopener">X ↗</a>` : ""}
+          </div>
+        </div>
+        ${prizeBlock(t, true)}
+      </article>`;
+    }).join("");
+    evSec.hidden = false;
+  }
+  renderEvents();
+  fetch("data/events.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { EVENTS = d; renderEvents(); }).catch(() => {});
+
+  const revealTargets = $$(".sec-head, .card, .nm, .ev, .results__bar, .rc-grid, .about__copy, .pillar, .person, .logos li, .cta__grid > *");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealTargets.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i % 6) * 60 + "ms"; });
     const rio = new IntersectionObserver((entries) => {
