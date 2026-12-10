@@ -486,7 +486,7 @@ body.is-live .tw-link { color: var(--white); }
 .st__logo:has(img) b { visibility: hidden; } /* the initial shows only if the logo fails to load */
 .st__logo img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
 .st__logo--us { } /* same tile as every other team */
-.st__logo--us img { inset: 3px 6px; width: 18px; height: 24px; }
+.st__logo--us img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 .st__table tr.zone td.c { box-shadow: inset 3px 0 0 var(--white); color: var(--white); }
 .st__table tr.zone-end td { border-bottom: 1px dashed var(--line-2); }
 .st__table tr.us { background: linear-gradient(90deg, rgba(225,10,10,.22), rgba(225,10,10,.04) 70%); }
@@ -821,7 +821,7 @@ body.is-live .tw-link { color: var(--white); }
 .br__team.us span { color: var(--white); }
 .br__team .st__logo { width: 24px; height: 24px; margin-right: 10px; flex: none; }
 .br__team .st__logo b { font-size: 12px; }
-.br__team .st__logo--us img { inset: 2px 5px; width: 14px; height: 19px; }
+
 
 /* ---------- next match (same look as the game-day graphic) ---------- */
 .next { padding-bottom: 0; }
