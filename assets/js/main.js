@@ -627,7 +627,6 @@
   function openPlayer(id) {
     const p = PLAYERS[id];
     if (!p) return;
-    $("#pm-num").textContent = p.num;
     const img = $("#pm-img");
     img.src = `assets/img/players/${id}.webp${IMG_V}`;
     img.alt = p.name;

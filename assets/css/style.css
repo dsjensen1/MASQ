@@ -956,9 +956,11 @@ body.is-live .tw-link { color: var(--white); }
 .modal__hist { margin: -8px 0 26px; }
 .modal__hist h4 { margin: 0 0 10px; font: 700 11px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
 .modal__hist table { width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid var(--line); }
-.modal__hist th { text-align: left; padding: 8px 12px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--grey-3); border-bottom: 1px solid var(--line); }
-.modal__hist td { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--grey-1); }
+.modal__hist th { white-space: nowrap; text-align: left; padding: 8px 12px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--grey-3); border-bottom: 1px solid var(--line); }
+.modal__hist td { white-space: nowrap; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--grey-1); }
 .modal__hist tr:last-child td { border-bottom: 0; }
 .modal__hist .n { text-align: right; font-variant-numeric: tabular-nums; }
 .modal__hist td.n { font: 500 20px/1 var(--f-num); color: var(--white); }
 .modal__hist td small { font: 400 12px var(--f-sub); color: var(--grey-3); }
+.modal__hist td:nth-child(2) { white-space: normal; }
+@media (max-width: 560px) { .modal__hist td small { display: block; margin-top: 3px; } }
