@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#050505;font-family:Jost,sans-serif;color:#f3f3f2}
+.g{position:relative;width:1080px;height:1920px;overflow:hidden;
+ background:radial-gradient(70% 45% at 50% 46%,rgba(225,10,10,.30),transparent 65%),linear-gradient(180deg,#121214,#050505)}
+.grain{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 10px)}
+.edge{position:absolute;left:0;top:0;bottom:0;width:16px;background:#e10a0a}
+.smoke{position:absolute;left:-10%;right:-10%;height:520px;filter:blur(40px);opacity:.5;
+ background:radial-gradient(35% 50% at 25% 50%,rgba(140,142,146,.35),transparent 70%),radial-gradient(40% 55% at 75% 60%,rgba(140,142,146,.28),transparent 70%)}
+header{position:absolute;left:90px;right:80px;top:250px}
+.kick{font:700 30px Jost;letter-spacing:.34em;text-transform:uppercase;color:#ff2a1f}
+h1{font:400 210px/.86 Anton;text-transform:uppercase;margin-top:16px;
+ background:linear-gradient(180deg,#fff 0%,#c9cbcd 60%,#8b8e91 100%);-webkit-background-clip:text;color:transparent}
+.ev{position:absolute;right:80px;top:268px;text-align:right}
+.ev img{width:300px;display:block;margin-left:auto}
+.ev p{margin-top:12px;font:700 22px Jost;letter-spacing:.2em;text-transform:uppercase;color:#b7babd}
+.halo{position:absolute;left:50%;top:560px;width:900px;height:900px;transform:translateX(-50%);
+ background:radial-gradient(closest-side,rgba(225,10,10,.32),rgba(225,10,10,.1) 55%,transparent)}
+.player{position:absolute;left:50%;top:540px;height:930px;transform:translateX(-50%);filter:grayscale(1) contrast(1.08) brightness(.95);
+ -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in}
+.tag{position:absolute;left:0;right:0;top:1440px;text-align:center;font:700 24px Jost;letter-spacing:.28em;text-transform:uppercase;color:#b7babd}
+.tag b{color:#fff}
+.vs{position:absolute;left:70px;right:70px;top:1050px;display:grid;grid-template-columns:1fr 180px 1fr;align-items:end}
+.team{display:grid;justify-items:center;gap:18px;text-align:center}
+.crest{width:230px;height:230px;display:grid;place-items:center;background:#0b0b0c;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.crest img{width:80%;height:80%;object-fit:contain}.crest.us img{width:62%}
+.team b{font:400 74px/.9 Anton;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+.nat{display:inline-flex;align-items:center;gap:12px;font:500 28px Jost;color:#d0d2d4;text-shadow:0 2px 10px #000}
+.flag{width:44px;height:30px;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.dk{background:linear-gradient(90deg,transparent 33%,#fff 33%,#fff 45%,transparent 45%),linear-gradient(0deg,transparent 42%,#fff 42%,#fff 58%,transparent 58%),#c8102e}
+.tr{position:relative;background:radial-gradient(circle at 46% 50%,#e30a17 0 5.5px,transparent 6px),radial-gradient(circle at 37% 50%,#fff 0 8px,transparent 8.6px),#e30a17}
+.tr::after{content:"★";position:absolute;left:53%;top:50%;transform:translate(-50%,-54%) rotate(-18deg);color:#fff;font-size:10px;line-height:1}
+.x{text-align:center;font:400 150px/1 Anton;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.95);padding-bottom:120px}
+.info{position:absolute;left:70px;right:70px;top:1500px;display:grid;grid-template-columns:1.15fr 1fr;border:1px solid rgba(255,255,255,.12)}
+.info>div{padding:26px 34px}
+.when{background:#e10a0a}
+.info small{display:block;font:700 20px Jost;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.info strong{display:block;font:500 92px/.95 Teko;margin-top:6px}
+.info strong em{font-style:normal;font-size:44px;color:rgba(255,255,255,.7);margin-left:10px}
+.prize{background:rgba(0,0,0,.6)}.prize small{color:#8d9093}
+.watch{position:absolute;left:0;right:0;top:1700px;text-align:center;font:600 26px Jost;color:#b7babd;letter-spacing:.04em}
+.watch b{color:#fff;font-weight:700}
+</style></head><body><div class="g">
+<div class="grain"></div><div class="smoke" style="top:1150px"></div>
+<header><div class="kick">Tonight · Round of 16</div><h1>Game<br>day</h1></header>
+<div class="ev"><img src="../assets/img/events/prime-circuit-series1.png"><p>Best of 3</p></div>
+<div class="halo"></div>
+<img class="player" src="../assets/img/players/crax.webp">
+<div class="smoke" style="top:1230px;opacity:.35"></div>
+<section class="vs">
+ <div class="team"><span class="crest us"><img src="../assets/img/brand/mask.png"></span><b>MASQ</b><span class="nat"><i class="flag dk"></i>Denmark</span></div>
+ <div class="x">VS</div>
+ <div class="team"><span class="crest"><img src="../assets/img/teams/banger-gang.png"></span><b>Banger Gang</b><span class="nat"><i class="flag tr"></i>Turkey</span></div>
+</section>
+<p class="tag"><b>Crax</b> · Anchor &amp; lurk</p>
+<div class="info"><div class="when"><small>Thursday 10 December</small><strong>21:00<em>CET</em></strong></div>
+<div class="prize"><small>Total prize pool</small><strong>$5,000</strong></div></div>
+<p class="watch">Watch live: <b>twitch.tv/prime_community_a</b> · @MASQ_CS2</p>
+<div class="edge"></div>
+</div></body></html>
