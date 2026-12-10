@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T10:49:32.583Z",
+  "updated": "2026-12-10T13:56:37.311Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -162,6 +162,17 @@
     }
   },
   "history": {
+    "bl4ze": [
+      {
+        "season": "S32",
+        "team": "Sashi Academy",
+        "maps": 14,
+        "playoffMaps": 5,
+        "rating": 1.2,
+        "kd": 1.23,
+        "kills": 239
+      }
+    ],
     "crax": [
       {
         "season": "S31",
@@ -182,17 +193,6 @@
         "rating": 1.02,
         "kd": 0.9,
         "kills": 300
-      }
-    ],
-    "bl4ze": [
-      {
-        "season": "S32",
-        "team": "Sashi Academy",
-        "maps": 14,
-        "playoffMaps": 5,
-        "rating": 1.2,
-        "kd": 1.23,
-        "kills": 239
       }
     ]
   },
