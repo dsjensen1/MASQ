@@ -907,25 +907,42 @@
     if (nx && nm) {
       const { t, m, at } = nx, d = new Date(at), live = now >= at;
       const stream = m.stream || (t.links && t.links.stream);
+      // featured player: picked at random per match (same pick for every visitor and reload of that match)
+      const keys = Object.keys(PLAYERS);
+      let h = 0; for (const ch of (t.id || t.name) + m.time) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const pk = keys[h % keys.length], pl = PLAYERS[pk];
+      const dayKey = (x) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(x);
+      const today = dayKey(d) === dayKey(new Date());
+      const kick = live ? "Live now" : today ? (+fmtTime(d).slice(0, 2) >= 17 ? "Tonight" : "Today") : fmtDay(d);
       nm.innerHTML = `<article class="nm${live ? " is-live" : ""}">
-        <div class="nm__event">
-          ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="99">` : `<strong>${esc(t.name)}</strong>`}
-          <p>${esc(m.stage)} · Bo${esc(m.bo || 3)}</p>
-          ${prizeBlock(t, false)}
+        <div class="nm__glow" aria-hidden="true"></div>
+        <img class="nm__player" src="assets/img/players/${esc(pk)}.webp" alt="" width="900" height="1213">
+        <div class="nm__top">
+          <p class="nm__kick">${live ? "<i></i>" : ""}${esc(kick)} · ${esc(m.stage)}</p>
+          <div class="nm__event">
+            ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
+            <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}</p>
+          </div>
         </div>
         <div class="nm__vs">
-          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div>
-          <div class="nm__mid">
-            ${live ? `<span class="nm__live"><i></i>Live now</span>` : `<span class="nm__count" id="nm-count" aria-live="off"></span>`}
-            <span class="nm__x">VS</span>
-          </div>
-          <div class="nm__team"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><b>${esc(m.opponent || "TBD")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div>
+          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
+          <span class="nm__x">VS</span>
+          <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
         </div>
-        <div class="nm__when">
-          <div class="nm__date"><span>${esc(fmtDay(d))}</span><strong>${esc(fmtTime(d))}</strong><small>CET</small></div>
-          <div class="nm__btns">
-            ${stream ? `<a class="btn btn--red" href="${esc(stream)}" target="_blank" rel="noopener">${live ? "Watch live" : "Stream"} ↗</a>` : ""}
-            ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
+        <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
+        <div class="nm__bar">
+          <div class="nm__when">
+            <small>${esc(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(d))}</small>
+            <strong>${esc(fmtTime(d))}<em>CET</em></strong>
+            ${live ? `<span class="nm__live"><i></i>Live now</span>` : `<span class="nm__count" id="nm-count" aria-live="off"></span>`}
+          </div>
+          <div class="nm__prize">${t.prize ? `<small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>` : ""}</div>
+          <div class="nm__watch">
+            <small>${live ? "Watch live" : "Watch"}</small>
+            <div class="nm__btns">
+              ${stream ? `<a class="btn btn--red" href="${esc(stream)}" target="_blank" rel="noopener">${live ? "Watch live" : "Stream"} ↗</a>` : ""}
+              ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
+            </div>
           </div>
         </div>
       </article>`;
