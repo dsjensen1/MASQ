@@ -960,7 +960,7 @@
       </div>
       <div class="nm__vs">
         <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
-        <div class="nl__score"><span class="nl__res">${win ? "Victory" : "Defeat"}</span><span class="nl__num"><b class="${win ? "w" : ""}">${esc(g.us)}</b><i>–</i><b class="${win ? "" : "w"}">${esc(g.them)}</b></span></div>
+        <div class="nl__score"><span class="nl__num" aria-label="${win ? "Win" : "Loss"} ${esc(g.us)} to ${esc(g.them)}"><b class="${win ? "w" : ""}">${esc(g.us)}</b><i>–</i><b class="${win ? "" : "w"}">${esc(g.them)}</b></span></div>
         <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
       </div>
       <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
