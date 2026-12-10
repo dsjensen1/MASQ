@@ -852,8 +852,8 @@ body.is-live .tw-link { color: var(--white); }
 .nm__crest--us img { width: 60%; }
 .nm__crest > b { font: 400 40px var(--f-title); color: var(--grey-2); }
 .nm__nat { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; color: var(--grey-1); }
-.nm__x { justify-self: center; align-self: end; margin-bottom: -10px; font: 400 clamp(64px, 7vw, 110px)/1 var(--f-title); color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.9); }
-.nm__tag { margin: 0 0 14px; text-align: center; font: 700 13px var(--f-sub); letter-spacing: .24em; text-transform: uppercase; color: var(--grey-1); text-shadow: 0 2px 10px #000; }
+.nm__x { justify-self: center; align-self: center; margin: 30px 0 0; font: 400 clamp(64px, 7vw, 110px)/1 var(--f-title); color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.9); }
+.nm__tag { margin: 26px 0 14px; text-align: center; font: 700 13px var(--f-sub); letter-spacing: .24em; text-transform: uppercase; color: var(--grey-1); text-shadow: 0 2px 10px #000; }
 .nm__tag b { color: #fff; font-weight: 800; }
 .nm__bar { display: grid; grid-template-columns: 1.15fr 1fr 1.1fr; border-top: 1px solid var(--line); background: rgba(0,0,0,.5); }
 .nm__bar > div { padding: 22px 32px; display: flex; flex-direction: column; justify-content: center; }
