@@ -924,7 +924,9 @@
         <div class="nm__glow" aria-hidden="true"></div>
         <img class="nm__player" src="assets/img/players/${esc(pk)}.webp" alt="" width="900" height="1213">
         <div class="nm__top">
-          <p class="nm__kick">${live ? "<i></i>" : ""}${esc(kickText)}</p>
+          ${live && stream
+            ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener"><span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>${esc(kickText)}</a>`
+            : `<p class="nm__kick">${esc(kickText)}</p>`}
           <div class="nm__event">
             ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
             <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}</p>
@@ -946,7 +948,7 @@
           <div class="nm__watch">
             <small>${live ? "Watch live" : "Watch"}</small>
             <div class="nm__btns">
-              ${stream ? `<a class="btn btn--red" href="${esc(stream)}" target="_blank" rel="noopener">${live ? "Watch live" : "Stream"} ↗</a>` : ""}
+              ${stream ? `<a class="btn btn--red${live ? " btn--live" : ""}" href="${esc(stream)}" target="_blank" rel="noopener">${live ? `<span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>Watch live` : "Stream ↗"}</a>` : ""}
               ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
             </div>
           </div>

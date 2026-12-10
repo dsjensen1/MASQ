@@ -939,3 +939,15 @@ body.is-live .tw-link { color: var(--white); }
   .ev__brand { width: 84px; }
 }
 .ev__path li em .flag { width: 14px; height: 9px; vertical-align: -1px; margin-left: 3px; }
+
+/* live: pulsing Twitch mark linking to the match stream */
+.nm__kick--live { color: #fff; text-decoration: none; }
+.nm__kick--live:hover { color: var(--red-2); }
+.nm__tw { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #9146ff; flex: none; }
+.nm__tw svg { width: 16px; height: 16px; fill: #fff; position: relative; z-index: 1; }
+.nm__tw::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #9146ff; animation: twpulse 1.6s ease-out infinite; }
+@keyframes twpulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.1); opacity: 0; } }
+.btn--live { display: inline-flex; align-items: center; gap: 10px; }
+.btn--live .nm__tw { width: 24px; height: 24px; }
+.btn--live .nm__tw svg { width: 13px; height: 13px; }
+@media (prefers-reduced-motion: reduce) { .nm__tw::after { animation: none; opacity: 0; } }
