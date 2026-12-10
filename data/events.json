@@ -45,23 +45,28 @@
           "opponentLogo": "assets/img/teams/banger-gang.png",
           "stream": "https://www.twitch.tv/prime_community_a",
           "opponentFlag": "tr",
-          "opponentCountry": "Turkey"
+          "opponentCountry": "Turkey",
+          "result": {
+            "us": 1,
+            "them": 2,
+            "maps": [
+              {
+                "us": 8,
+                "them": 13
+              },
+              {
+                "us": 13,
+                "them": 9
+              },
+              {
+                "us": 9,
+                "them": 13
+              }
+            ]
+          }
         }
       ],
-      "next": [
-        {
-          "stage": "Quarter-final",
-          "time": "2026-12-12T12:00:00+01:00"
-        },
-        {
-          "stage": "Semi-final",
-          "time": "2026-12-13T15:00:00+01:00"
-        },
-        {
-          "stage": "Grand final",
-          "time": "2026-12-14T15:00:00+01:00"
-        }
-      ]
+      "out": "Round of 16"
     }
   ]
 }

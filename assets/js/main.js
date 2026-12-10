@@ -893,7 +893,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey"}],"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -907,6 +907,76 @@
   const prizeBlock = (t, big) => t.prize ? `<div class="prize${big ? " prize--big" : ""}"><small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>${
     ""}</div>` : "";
   let nmTimer = null;
+
+  // ---- last game: newest played match, from a result in data/events.json or from PowerStats ----
+  const logoFor = (name) => {
+    const n = String(name || "").toLowerCase();
+    for (const sea of Object.values((STANDINGS && STANDINGS.seasons) || {})) for (const r of sea.rows || [])
+      if (String(r.team).toLowerCase() === n && r.logo) return `assets/img/teams/${String(r.logo).replace(/[^a-z0-9]/gi, "")}.png`;
+    return null;
+  };
+  let nmView = null;
+  function setMatchView(v) {
+    nmView = v;
+    const next = v === "next";
+    $("#nm").hidden = !next; $("#nl").hidden = next;
+    [["#tab-next", next], ["#tab-last", !next]].forEach(([sel, on]) => { const b = $(sel); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    $("#next-title").textContent = next ? "Game day" : "Last game";
+  }
+  $("#tab-next") && $("#tab-next").addEventListener("click", () => setMatchView("next"));
+  $("#tab-last") && $("#tab-last").addEventListener("click", () => setMatchView("last"));
+  $("#nm-tabs") && $("#nm-tabs").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const v = nmView === "next" ? "last" : "next"; setMatchView(v); $(v === "next" ? "#tab-next" : "#tab-last").focus(); }
+  });
+  function renderLast(list, now, hasNext) {
+    const games = [];
+    list.forEach((t) => (t.matches || []).forEach((m) => { if (m.result) games.push({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [] }); }));
+    ((STATS && STATS.matches) || []).forEach((p) => games.push({
+      t: { name: "POWER Ligaen", links: { x: "https://liga.dust2.dk" } },
+      m: { stage: p.stage === "Playoff" ? "POWER Ligaen · Playoffs" : "POWER Ligaen", opponent: p.opponent, bo: p.bo3 ? 3 : 1, opponentLogo: logoFor(p.opponent) },
+      at: new Date(p.date).getTime(), us: p.us, them: p.them, maps: [], map: p.map,
+    }));
+    const g = games.filter((x) => x.at <= now).sort((a, b) => b.at - a.at)[0];
+    const sec = $("#next"), box = $("#nl"), tabs = $("#nm-tabs");
+    if (!g) { box.innerHTML = ""; tabs.hidden = true; sec.hidden = !hasNext; if (hasNext) setMatchView("next"); return; }
+    const { t, m, at } = g, d = new Date(at), win = +g.us > +g.them;
+    if (!renderEvents.pick || !PLAYERS[renderEvents.pick]) {
+      let last = null; try { last = localStorage.getItem("masq-nm-pick"); } catch (e) {}
+      const pool = Object.keys(PLAYERS).filter((k) => k !== last);
+      renderEvents.pick = pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem("masq-nm-pick", renderEvents.pick); } catch (e) {}
+    }
+    const pk = renderEvents.pick, pl = PLAYERS[pk];
+    const maps = g.maps.length ? g.maps.map((x) => `<li class="${+x.us > +x.them ? "w" : "l"}">${esc(x.us)}–${esc(x.them)}</li>`).join("") : g.map ? `<li>${esc(g.map)}</li>` : "";
+    box.innerHTML = `<article class="nm nl ${win ? "is-win" : "is-loss"}">
+      <div class="nm__glow" aria-hidden="true"></div>
+      <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
+      <div class="nm__top">
+        <p class="nm__kick">Final · ${esc(m.stage)}</p>
+        <div class="nm__event">
+          ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong class="nm__evname">${esc(t.name)}</strong>`}
+          <p>${esc(m.stage)} · Best of ${esc(m.bo || 1)}</p>
+        </div>
+      </div>
+      <div class="nm__vs">
+        <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
+        <div class="nl__score"><span class="nl__res">${win ? "Victory" : "Defeat"}</span><span class="nl__num"><b class="${win ? "w" : ""}">${esc(g.us)}</b><i>–</i><b class="${win ? "" : "w"}">${esc(g.them)}</b></span></div>
+        <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
+      </div>
+      <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
+      <div class="nm__bar">
+        <div class="nm__when nl__when"><small>Played</small><strong>${esc(fmtDay(d))}</strong></div>
+        <div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>
+        <div class="nm__watch"><small>${t.out ? `Out in the ${esc(t.out)}` : "More"}</small>
+          <div class="nm__btns">${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">${t.id ? "Tournament" : "League"} ↗</a>` : ""}</div></div>
+      </div>
+    </article>`;
+    tabs.hidden = !hasNext;
+    sec.hidden = false;
+    if (!hasNext) setMatchView("last");
+    else if (!nmView) setMatchView("next");
+    else setMatchView(nmView);
+  }
 
   function renderEvents() {
     const now = Date.now(), list = (EVENTS && EVENTS.tournaments) || [];
@@ -929,7 +999,7 @@
     const finished = (x) => !!(x.m.result || (played.some((p) => p.opponent && x.m.opponent
       && p.opponent.toLowerCase() === String(x.m.opponent).toLowerCase()
       && Math.abs(new Date(p.date).getTime() - x.at) < 8 * 3600e3)));
-    let i = all.findIndex((x) => x.at + matchLen(x.m) > now && !(now >= x.at && finished(x)));
+    let i = all.findIndex((x) => x.at + matchLen(x.m) > now && !finished(x));
     // if the following match starts within 15 minutes (or already has), show that one instead
     while (i >= 0 && i + 1 < all.length && now >= all[i + 1].at - NEXT_LEAD) i++;
     const nx = i >= 0 ? all[i] : null;
@@ -985,7 +1055,6 @@
           </div>
         </div>
       </article>`;
-      nmSec.hidden = false;
       const c = $("#nm-count");
       if (c) {
         const tick = () => {
@@ -1008,10 +1077,11 @@
           }).catch(() => {});
         }, 180e3);
       }
-    } else if (nmSec) nmSec.hidden = true;
+    } else if (nm) nm.innerHTML = "";
+    renderLast(list, now, !!nx);
 
     // upcoming / ongoing tournaments (until the day after they end)
-    const up = list.filter((t) => new Date(t.end + "T23:59:59+01:00").getTime() >= now)
+    const up = list.filter((t) => !t.out && new Date(t.end + "T23:59:59+01:00").getTime() >= now)
       .sort((a, b) => a.start.localeCompare(b.start));
     const evSec = $("#tournaments"), box = $("#ev-list");
     if (!up.length || !box) { if (evSec) evSec.hidden = true; return; }

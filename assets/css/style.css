@@ -998,3 +998,19 @@ body.is-live .tw-link { color: var(--white); }
           mask-image: linear-gradient(180deg, #000 62%, transparent 98%), linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
           mask-composite: intersect;
 }
+
+/* last game */
+.nm-tabs { margin-bottom: 18px; }
+.nl__score { justify-self: center; display: grid; justify-items: center; gap: 8px; align-self: center; }
+.nl__res { padding: 5px 12px; font: 700 12px var(--f-sub); letter-spacing: .22em; text-transform: uppercase; background: var(--red); color: #fff; }
+.nl.is-loss .nl__res { background: #2a2a2d; color: var(--grey-1); }
+.nl__num { display: flex; align-items: baseline; gap: 12px; font: 400 clamp(64px, 7vw, 110px)/1 var(--f-title); color: var(--grey-2); text-shadow: 0 10px 40px rgba(0,0,0,.9); }
+.nl__num b { font-weight: 400; } .nl__num b.w { color: #fff; } .nl__num i { font-style: normal; color: var(--grey-3); font-size: .6em; }
+.nl__when { background: #1b1b1d !important; } .nl.is-win .nl__when { background: var(--red) !important; }
+.nl__when strong { font-size: clamp(34px, 3vw, 44px) !important; }
+.nl__maps ol { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nl__maps li { padding: 6px 12px; border: 1px solid var(--line-2); font: 500 24px/1 var(--f-num); letter-spacing: .03em; color: var(--grey-1); }
+.nl__maps li.w { border-color: rgba(225,10,10,.7); color: #fff; }
+.nm__evname { font: 400 32px/1 var(--f-title); text-transform: uppercase; }
+@media (max-width: 900px) { .nl__maps ol { justify-content: center; } .nl__score { margin-top: 18px; } }
+.nm-tabs[hidden] { display: none; }

@@ -211,11 +211,16 @@
     <section class="section next" id="next" aria-labelledby="next-title" hidden>
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow">Next match</p>
+          <p class="eyebrow">Matches</p>
           <h2 class="title" id="next-title">Game day</h2>
           <p class="sec-head__aside">Times are shown in Danish time (CET).</p>
         </header>
-        <div id="nm"></div>
+        <div class="rc-view nm-tabs" id="nm-tabs" role="tablist" aria-label="Match view" hidden>
+          <button type="button" role="tab" id="tab-next" aria-controls="nm" aria-selected="true">Next match</button>
+          <button type="button" role="tab" id="tab-last" aria-controls="nl" aria-selected="false" tabindex="-1">Last game</button>
+        </div>
+        <div id="nm" role="tabpanel" aria-labelledby="tab-next"></div>
+        <div id="nl" role="tabpanel" aria-labelledby="tab-last" hidden></div>
       </div>
     </section>
 
