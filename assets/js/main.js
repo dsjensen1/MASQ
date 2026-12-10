@@ -894,7 +894,10 @@
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
   let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey"}],"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00"}]}]}; // fallback copy of data/events.json
-  const TZ = "Europe/Copenhagen", MATCH_LEN = 3 * 3600e3;
+  const TZ = "Europe/Copenhagen";
+  // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
+  const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
+  const NEXT_LEAD = 15 * 60e3; // the next match takes over no later than 15 minutes before it starts
   const fmtDay = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" }).format(d);
   const fmtTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d);
   const fmtRange = (a, b) => {
@@ -911,7 +914,10 @@
     const all = [];
     list.forEach((t) => (t.matches || []).forEach((m) => all.push({ t, m, at: new Date(m.time).getTime() })));
     all.sort((a, b) => a.at - b.at);
-    const nx = all.find((x) => x.at + MATCH_LEN > now);
+    let i = all.findIndex((x) => x.at + matchLen(x.m) > now);
+    // if the following match starts within 15 minutes (or already has), show that one instead
+    while (i >= 0 && i + 1 < all.length && now >= all[i + 1].at - NEXT_LEAD) i++;
+    const nx = i >= 0 ? all[i] : null;
     const nmSec = $("#next"), nm = $("#nm");
     clearInterval(nmTimer);
     if (nx && nm) {
@@ -994,7 +1000,7 @@
           <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
           <p class="ev__meta">${esc(t.format || "")}</p>
           ${ms.length ? `<ol class="ev__path">${ms.map((m) => {
-            const d = new Date(m.time), done = d.getTime() + MATCH_LEN < now;
+            const d = new Date(m.time), done = d.getTime() + matchLen(m) < now;
             return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>if we advance</em>`}</li>`;
           }).join("")}</ol>` : ""}
           <div class="ev__links">
