@@ -3,10 +3,12 @@ name: Update PowerStats
 on:
   schedule:
     - cron: "17 */3 * * *"   # every 3 hours
+    - cron: "*/10 * * * *"   # every 10 minutes, but only does anything while a match is live (see should-update.mjs)
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write   # to start "Deploy site" when new data was committed
 
 concurrency:
   group: update-stats
@@ -20,19 +22,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Is a match live?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: node scripts/should-update.mjs
       - name: Fetch stats
+        if: steps.gate.outputs.run == 'true'
         env:
           POWERSTATS_API_KEY: ${{ secrets.POWERSTATS_API_KEY }}
           POWERSTATS_API_BASE: ${{ vars.POWERSTATS_API_BASE }}
           POWERSTATS_AUTH: ${{ vars.POWERSTATS_AUTH }}
         run: node scripts/update-stats.mjs
       - name: Fetch Instagram posts
+        if: steps.gate.outputs.run == 'true'
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: node scripts/update-social.mjs
       - name: Copy team logos
+        if: steps.gate.outputs.run == 'true'
         run: node scripts/update-logos.mjs
       - name: Commit if changed
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain data assets/img/teams)" ]; then
             git config user.name "masq-stats-bot"
@@ -40,6 +54,7 @@ jobs:
             git add data assets/img/teams
             git commit -m "chore(data): update PowerStats and social data"
             git push
+            gh workflow run deploy.yml --ref main   # bot commits don't trigger push workflows
           else
             echo "No changes."
           fi

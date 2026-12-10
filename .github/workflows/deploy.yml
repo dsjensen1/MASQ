@@ -2,15 +2,12 @@ name: Deploy site
 
 # Publishes the newest version of the site to GitHub Pages:
 # - on every push to main
-# - after every PowerStats update (its commits are made by the Actions bot, which
-#   does not trigger "push" workflows, so we also listen for that workflow finishing)
+# - after a PowerStats update that changed data (that workflow starts this one, because
+#   commits made by the Actions bot do not trigger "push" workflows)
 # - manually from the Actions tab
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Update PowerStats"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:

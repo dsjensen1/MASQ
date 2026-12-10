@@ -115,6 +115,8 @@ try {
   const next = up ? {
     opponent: (up.team1.teamId === TEAM ? up.team2 : up.team1).teamName,
     date: up.match_time ? (String(up.match_time).endsWith("Z") ? up.match_time : up.match_time + "Z") : null,
+    bo: up.bo5 ? 5 : up.bo3 ? 3 : 1,
+    stage: /playoff/i.test(up.division || "") ? "POWER Ligaen · Playoffs" : "POWER Ligaen",
   } : null;
 
   if (!list.length && !Object.keys(out).length) throw new Error("PowerStats returned no matches or player stats");

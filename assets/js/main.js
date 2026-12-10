@@ -614,7 +614,7 @@
   fetch("data/stats.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
-      if (d && (seasonsOf(d)[0].matches || []).length) { STATS = d; fillSeasons(d); render(d); }
+      if (d && (seasonsOf(d)[0].matches || []).length) { STATS = d; fillSeasons(d); render(d); if (typeof renderEvents === "function") renderEvents(); }
       else if (d && d.players) { STATS = Object.assign({}, FALLBACK, { players: d.players, updated: d.updated }); }
     })
     .catch(() => {});
@@ -913,8 +913,23 @@
     // next match: first match not finished yet (start + 3 h) across all tournaments
     const all = [];
     list.forEach((t) => (t.matches || []).forEach((m) => all.push({ t, m, at: new Date(m.time).getTime() })));
+    // POWER Ligaen: the next fixture from PowerStats joins the schedule
+    const psNext = STATS && STATS.next;
+    if (psNext && psNext.date && psNext.opponent) {
+      const at = new Date(psNext.date).getTime();
+      if (!all.some((x) => Math.abs(x.at - at) < 3600e3)) all.push({
+        t: { id: "power-ligaen", name: "POWER Ligaen", edition: "", links: { stream: "https://www.twitch.tv/dust2dk" } },
+        m: { stage: psNext.stage || "POWER Ligaen", bo: psNext.bo || 1, time: psNext.date, opponent: psNext.opponent, ps: true },
+        at,
+      });
+    }
     all.sort((a, b) => a.at - b.at);
-    let i = all.findIndex((x) => x.at + matchLen(x.m) > now);
+    // finished early: a result was entered for the match, or PowerStats already has the score
+    const played = (STATS && STATS.matches) || [];
+    const finished = (x) => !!(x.m.result || (played.some((p) => p.opponent && x.m.opponent
+      && p.opponent.toLowerCase() === String(x.m.opponent).toLowerCase()
+      && Math.abs(new Date(p.date).getTime() - x.at) < 8 * 3600e3)));
+    let i = all.findIndex((x) => x.at + matchLen(x.m) > now && !(now >= x.at && finished(x)));
     // if the following match starts within 15 minutes (or already has), show that one instead
     while (i >= 0 && i + 1 < all.length && now >= all[i + 1].at - NEXT_LEAD) i++;
     const nx = i >= 0 ? all[i] : null;
@@ -981,7 +996,18 @@
           c.innerHTML = dd ? `${dd}<i>d</i> ${p(hh)}<i>h</i> ${p(mm)}<i>m</i>` : `${p(hh)}<i>h</i> ${p(mm)}<i>m</i> ${p(ss)}<i>s</i>`;
         };
         tick(); nmTimer = setInterval(tick, 1000);
-      } else if (live) nmTimer = setInterval(renderEvents, 60e3);
+      } else if (live) {
+        nmTimer = setInterval(renderEvents, 60e3);
+        // while a match is live, look for a final score every 3 minutes so the next match can take over
+        if (!renderEvents.poll) renderEvents.poll = setInterval(() => {
+          fetch("data/stats.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+            if (d && d.matches) { STATS = d; renderEvents(); }
+          }).catch(() => {});
+          fetch("data/events.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+            if (d && d.tournaments) { EVENTS = d; renderEvents(); }
+          }).catch(() => {});
+        }, 180e3);
+      }
     } else if (nmSec) nmSec.hidden = true;
 
     // upcoming / ongoing tournaments (until the day after they end)
