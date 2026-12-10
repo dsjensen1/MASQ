@@ -907,10 +907,15 @@
     if (nx && nm) {
       const { t, m, at } = nx, d = new Date(at), live = now >= at;
       const stream = m.stream || (t.links && t.links.stream);
-      // featured player: picked at random per match (same pick for every visitor and reload of that match)
+      // featured player or coach: a new random pick on every page load (kept while the page is open)
       const keys = Object.keys(PLAYERS);
-      let h = 0; for (const ch of (t.id || t.name) + m.time) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      const pk = keys[h % keys.length], pl = PLAYERS[pk];
+      if (!renderEvents.pick || !PLAYERS[renderEvents.pick]) {
+        let last = null; try { last = localStorage.getItem("masq-nm-pick"); } catch (e) {}
+        const pool = keys.filter((k) => k !== last); // never the same face twice in a row
+        renderEvents.pick = pool[Math.floor(Math.random() * pool.length)];
+        try { localStorage.setItem("masq-nm-pick", renderEvents.pick); } catch (e) {}
+      }
+      const pk = renderEvents.pick, pl = PLAYERS[pk];
       const dayKey = (x) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(x);
       const today = dayKey(d) === dayKey(new Date());
       const kick = live ? "Live now" : today ? (+fmtTime(d).slice(0, 2) >= 17 ? "Tonight" : "Today") : fmtDay(d);
