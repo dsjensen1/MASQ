@@ -883,7 +883,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a"}],"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey"}],"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00"}]}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen", MATCH_LEN = 3 * 3600e3;
   const fmtDay = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" }).format(d);
   const fmtTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d);
@@ -892,7 +892,7 @@
     return `${new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric" }).format(A)}–${new Intl.DateTimeFormat("en-GB", { ...o, year: "numeric" }).format(B)}`;
   };
   const prizeBlock = (t, big) => t.prize ? `<div class="prize${big ? " prize--big" : ""}"><small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>${
-    t.prize.split ? `<ul>${t.prize.split.map(([p, v]) => `<li><span>${esc(p)}</span>${esc(v)}</li>`).join("")}</ul>` : ""}</div>` : "";
+    ""}</div>` : "";
   let nmTimer = null;
 
   function renderEvents() {
@@ -914,12 +914,12 @@
           ${prizeBlock(t, false)}
         </div>
         <div class="nm__vs">
-          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><b>MASQ</b></div>
+          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div>
           <div class="nm__mid">
             ${live ? `<span class="nm__live"><i></i>Live now</span>` : `<span class="nm__count" id="nm-count" aria-live="off"></span>`}
             <span class="nm__x">VS</span>
           </div>
-          <div class="nm__team"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><b>${esc(m.opponent || "TBD")}</b></div>
+          <div class="nm__team"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><b>${esc(m.opponent || "TBD")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div>
         </div>
         <div class="nm__when">
           <div class="nm__date"><span>${esc(fmtDay(d))}</span><strong>${esc(fmtTime(d))}</strong><small>CET</small></div>
@@ -960,7 +960,7 @@
           <p class="ev__meta">${esc(t.format || "")}</p>
           ${ms.length ? `<ol class="ev__path">${ms.map((m) => {
             const d = new Date(m.time), done = d.getTime() + MATCH_LEN < now;
-            return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}</em>` : `<em>if we advance</em>`}</li>`;
+            return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>if we advance</em>`}</li>`;
           }).join("")}</ol>` : ""}
           <div class="ev__links">
             ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">Twitch ↗</a>` : ""}
