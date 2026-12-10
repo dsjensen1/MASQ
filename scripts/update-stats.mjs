@@ -9,6 +9,7 @@
  *   PlayerStat/getPlayersByTeamId?teamid=TEAM&season=N   per-player season stats
  *   Match/team?teamId=TEAM&season=N                      every match this season
  *   Match/getUpcomingMatchesForTeam?teamId=TEAM          scheduled matches
+ *   PlayerStat/getSeasonsPlayed/STEAM, Match/player/withStats?steamId=..&season=N   earlier Ligaen seasons
  *
  * POWERSTATS_API_KEY (GitHub secret) is optional: requests go out without it first and
  * are retried with it only if PowerStats answers 401/403. The key is never written out.
@@ -118,6 +119,40 @@ try {
 
   if (!list.length && !Object.keys(out).length) throw new Error("PowerStats returned no matches or player stats");
 
+  /* earlier POWER Ligaen seasons per player (league + playoffs only; divisions and qualifiers left out).
+     PlayerStat/getSeasonsPlayed/{steam} lists seasons, Match/player/withStats gives every map with the
+     player's kills, deaths and rating; maps are summed, rating is weighted by rounds played. */
+  const history = {};
+  for (const [id, r] of Object.entries(ROSTER)) {
+    for (const steam of r.steam) {
+      const seasonsPlayed = await get(`PlayerStat/getSeasonsPlayed/${steam}`).catch(() => []);
+      for (const n of (Array.isArray(seasonsPlayed) ? seasonsPlayed : []).map(Number).filter((n) => n && n < season)) {
+        const maps = await get(`Match/player/withStats?steamId=${steam}&season=${n}&limit=200`).catch(() => []);
+        const L = (Array.isArray(maps) ? maps : []).filter((m) => /(^|:)ligaen$/.test(m.scopeDivision || m.division || "") && !/kval/i.test(m.division || ""));
+        if (!L.length) continue;
+        let k = 0, d = 0, rounds = 0, rw = 0;
+        const teams = {};
+        for (const m of L) {
+          k += m.kills || 0; d += m.deaths || 0;
+          const rr = (m.team1score || 0) + (m.team2score || 0), rating = m.rating30 ?? m.rating21 ?? m.rating2;
+          if (rating != null && rr) { rounds += rr; rw += rating * rr; }
+          const t = (m.team1playerids || []).includes(steam) ? m.team1 : m.team2;
+          if (t && t.teamName) teams[t.teamName] = (teams[t.teamName] || 0) + 1;
+        }
+        (history[id] ||= []).push({
+          season: `S${n}`,
+          team: Object.entries(teams).sort((a, b) => b[1] - a[1]).map(([t]) => t)[0] || null,
+          maps: L.length,
+          playoffMaps: L.filter((m) => /playoff/i.test(m.division || "")).length,
+          rating: rounds ? round(rw / rounds, 2) : null,
+          kd: d ? round(k / d, 2) : null,
+          kills: k,
+        });
+      }
+    }
+  }
+  for (const id of Object.keys(history)) history[id].sort((a, b) => parseInt(b.season.slice(1)) - parseInt(a.season.slice(1)));
+
   let prev = {};
   try { prev = JSON.parse(await readFile(OUT, "utf8")); } catch {}
   const data = {
@@ -129,6 +164,7 @@ try {
     matches: list.length ? list : prev.matches || [],
     next,
     players: out,
+    history: Object.keys(history).length ? history : prev.history || {},
     seasons: seasonNums.map((n) => ({
       season: `S${n}`,
       division: "POWER Ligaen",

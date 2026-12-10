@@ -427,6 +427,7 @@
   }
 
   /* ---------- results ---------- */
+  if (!FALLBACK.history) FALLBACK.history = {"superflik":[{"season":"S32","team":"MASQ","maps":20,"playoffMaps":9,"rating":1.02,"kd":0.9,"kills":300}],"crax":[{"season":"S31","team":"SERA Esport","maps":2,"playoffMaps":0,"rating":1.01,"kd":0.96,"kills":25}]}; // earlier POWER Ligaen seasons
   let STATS = FALLBACK;
 
   // one entry per season, newest first (older stats.json files had a single season at top level)
@@ -640,6 +641,14 @@
     $("#pm-statnote").textContent = rows
       ? `${STATS.statsScope || "Power Ligaen " + (STATS.season || "")} · Source: PowerStats.dk`
       : (id === "nikiodoz" ? "" : "No Power Ligaen stats for MASQ yet this season · PowerStats.dk");
+    // earlier POWER Ligaen seasons (league + playoffs only, no divisions or qualifiers)
+    const hist = ((STATS.history || {})[id] || []).slice().sort((a, b) => String(b.season).localeCompare(String(a.season), undefined, { numeric: true }));
+    const hb = $("#pm-hist");
+    hb.hidden = !hist.length;
+    hb.innerHTML = hist.length ? `<h4>Previous POWER Ligaen seasons</h4>
+      <table><thead><tr><th>Season</th><th>Team</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">K/D</th></tr></thead><tbody>${
+        hist.map((h) => `<tr><td>${esc(String(h.season).replace(/^S/, "Season "))}</td><td>${esc(h.team || "")}</td><td class="n">${esc(h.maps)}${h.playoffMaps ? `<small> (${esc(h.playoffMaps)} playoff)</small>` : ""}</td><td class="n">${h.rating != null ? Number(h.rating).toFixed(2) : "–"}</td><td class="n">${h.kd != null ? Number(h.kd).toFixed(2) : "–"}</td></tr>`).join("")
+      }</tbody></table>` : "";
     $("#pm-links").innerHTML = p.links.map((l, i) =>
       `<a class="btn ${i === 0 ? "btn--light" : "btn--ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${l.x ? xIcon : ""}${esc(l.label)}</a>`).join("");
     // Twitch clip highlight (the embed only plays on the site's own domain, so "parent" is filled in here)

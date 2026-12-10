@@ -360,5 +360,29 @@
       ],
       "next": null
     }
-  ]
+  ],
+  "history": {
+    "superflik": [
+      {
+        "season": "S32",
+        "team": "MASQ",
+        "maps": 20,
+        "playoffMaps": 9,
+        "rating": 1.02,
+        "kd": 0.9,
+        "kills": 300
+      }
+    ],
+    "crax": [
+      {
+        "season": "S31",
+        "team": "SERA Esport",
+        "maps": 2,
+        "playoffMaps": 0,
+        "rating": 1.01,
+        "kd": 0.96,
+        "kills": 25
+      }
+    ]
+  }
 }

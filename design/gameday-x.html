@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 900px; background: #050505; overflow: hidden; font-family: Jost, sans-serif; color: #f3f3f2; }
+  .g { position: relative; width: 1600px; height: 900px; overflow: hidden;
+    background: radial-gradient(70% 90% at 50% 42%, rgba(225,10,10,.26), transparent 62%), linear-gradient(180deg, #121214, #050505); }
+  .grain { position: absolute; inset: 0; opacity: .5; background: repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px); }
+  .bigmask { position: absolute; left: 50%; top: 50%; width: 900px; transform: translate(-50%, -48%); opacity: .05; filter: grayscale(1); }
+  .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #e10a0a; }
+  .frame { position: absolute; inset: 34px 34px 34px 62px; border: 1px solid rgba(255,255,255,.1); }
+  header { position: absolute; left: 110px; right: 90px; top: 74px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .gd small { display: block; font: 700 22px Jost; letter-spacing: .34em; color: #ff2a1f; text-transform: uppercase; }
+  .gd h1 { font: 400 150px/.86 Anton; letter-spacing: .01em; text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 0%, #c9cbcd 60%, #8b8e91 100%); -webkit-background-clip: text; color: transparent; margin-top: 10px; }
+  .ev { text-align: right; }
+  .ev img { width: 360px; display: block; margin-left: auto; }
+  .ev p { margin-top: 14px; font: 700 22px Jost; letter-spacing: .2em; text-transform: uppercase; color: #b7babd; }
+  .vs { position: absolute; left: 110px; right: 90px; top: 380px; display: grid; grid-template-columns: 1fr 440px 1fr; align-items: center; z-index: 2; }
+  .player { position: absolute; left: 50%; bottom: 204px; height: 640px; transform: translateX(-50%); z-index: 1;
+    filter: grayscale(1) contrast(1.08) brightness(.95);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .halo { position: absolute; left: 50%; top: 120px; width: 760px; height: 560px; transform: translateX(-50%); z-index: 0;
+    background: radial-gradient(closest-side, rgba(225,10,10,.30), rgba(225,10,10,.10) 55%, transparent 100%); }
+  .tag { position: absolute; left: 50%; bottom: 214px; transform: translateX(-50%); z-index: 3; white-space: nowrap;
+    font: 700 18px Jost; letter-spacing: .24em; text-transform: uppercase; color: #b7babd; text-align: center; }
+  .tag b { color: #fff; font-weight: 800; }
+  .team { display: flex; align-items: center; gap: 28px; }
+  .team.r { flex-direction: row-reverse; text-align: right; }
+  .crest { width: 190px; height: 190px; flex: none; display: grid; place-items: center; background: #0b0b0c; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .crest img { width: 80%; height: 80%; object-fit: contain; }
+  .crest.us img { width: 62%; }
+  .team b { display: block; font: 400 80px/.9 Anton; text-transform: uppercase; }
+  .nat { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font: 500 26px Jost; color: #b7babd; }
+  .team.r .nat { flex-direction: row-reverse; }
+  .flag { width: 40px; height: 27px; display: inline-block; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+  .dk { background: linear-gradient(90deg, transparent 33%, #fff 33%, #fff 45%, transparent 45%), linear-gradient(0deg, transparent 42%, #fff 42%, #fff 58%, transparent 58%), #c8102e; }
+  .tr { background: radial-gradient(circle at 46% 50%, #e30a17 0 5px, transparent 5.6px), radial-gradient(circle at 37% 50%, #fff 0 7.2px, transparent 7.8px), #e30a17; position: relative; }
+  .tr::after { content: "★"; position: absolute; left: 52%; top: 50%; transform: translate(-50%, -54%) rotate(-18deg); color: #fff; font-size: 9px; line-height: 1; }
+  .x { text-align: center; font: 400 130px/1 Anton; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.9); align-self: end; margin-bottom: -40px; }
+  footer { position: absolute; left: 62px; right: 34px; bottom: 34px; height: 170px; display: grid; grid-template-columns: 1.25fr 1fr 1.1fr; border-top: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.45); }
+  footer > div { padding: 30px 48px; display: flex; flex-direction: column; justify-content: center; }
+  footer > div + div { border-left: 1px solid rgba(255,255,255,.1); }
+  footer small { font: 700 18px Jost; letter-spacing: .26em; text-transform: uppercase; color: #8d9093; }
+  footer strong { font: 500 76px/.95 Teko; letter-spacing: .02em; margin-top: 6px; }
+  footer strong em { font-style: normal; font-size: 40px; color: #8d9093; margin-left: 10px; }
+  .when { background: #e10a0a; }
+  .when small { color: rgba(255,255,255,.8); }
+  .watch strong { font-size: 44px; line-height: 1; margin-top: 12px; }
+  .watch span { margin-top: 8px; font: 500 22px Jost; color: #b7babd; }
+  .brand { position: absolute; right: 90px; top: 276px; display: none; }
+</style></head>
+<body><div class="g">
+  <div class="grain"></div>
+  <div class="edge"></div><div class="frame"></div>
+  <header>
+    <div class="gd"><small>Tonight · Round of 16</small><h1>Game day</h1></div>
+    <div class="ev"><img src="../assets/img/events/prime-circuit-series1.png" alt=""><p>Round of 16 · Best of 3</p></div>
+  </header>
+  <div class="halo"></div>
+  <img class="player" src="../assets/img/players/crax.webp" alt="">
+  <p class="tag"><b>Crax</b> · Anchor &amp; lurk</p>
+  <section class="vs">
+    <div class="team"><span class="crest us"><img src="../assets/img/brand/mask.png" alt=""></span><div><b>MASQ</b><span class="nat"><i class="flag dk"></i>Denmark</span></div></div>
+    <div class="x">VS</div>
+    <div class="team r"><span class="crest"><img src="../assets/img/teams/banger-gang.png" alt=""></span><div><b>Banger<br>Gang</b><span class="nat"><i class="flag tr"></i>Turkey</span></div></div>
+  </section>
+  <footer>
+    <div class="when"><small>Thursday 10 December</small><strong>21:00<em>CET</em></strong></div>
+    <div><small>Total prize pool</small><strong>$5,000</strong></div>
+    <div class="watch"><small>Watch live</small><strong>twitch.tv/prime_community_a</strong><span>@MASQ_CS2 · masqgaming.com</span></div>
+  </footer>
+</div></body></html>
