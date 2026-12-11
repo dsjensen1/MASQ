@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Check that GitHub Pages is enabled
         id: pages
@@ -63,6 +63,14 @@ jobs:
         with:
           path: _site
 
+      # GitHub sometimes can't find the just-uploaded files for a few seconds; try again before failing
       - id: deployment
         if: steps.pages.outputs.enabled == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before retry
+        if: steps.pages.outputs.enabled == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment_retry
+        if: steps.pages.outputs.enabled == 'true' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
