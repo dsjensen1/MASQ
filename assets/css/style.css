@@ -1026,3 +1026,23 @@ body.is-live .tw-link { color: var(--white); }
 .vrs { color: #fff; }
 .ev__vrs { display: inline-flex; margin-left: 12px; padding: 3px 8px; border: 1px solid var(--line-2); font: 700 11px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; color: #fff; }
 @media (max-width: 900px) { .nm__top > div:first-child { align-items: center; } .nm__spon { margin-top: 10px; } }
+
+/* roster: open spot */
+.card--tba { cursor: default; }
+.card--tba .card__mask { left: 50%; bottom: auto; top: 26%; width: 34%; transform: translateX(-50%); filter: grayscale(1) brightness(.5); opacity: .55; -webkit-mask-image: none; mask-image: none; }
+.card--tba:hover .card__mask { transform: translateX(-50%); filter: grayscale(1) brightness(.5); }
+.card--tba:hover { border-color: var(--line); }
+.card--tba:hover::after { width: 0; }
+.card--tba .card__name { color: var(--grey-1); }
+
+/* news */
+.news { padding-bottom: clamp(40px, 5vw, 70px); }
+.news__list { display: grid; gap: 16px; }
+.post { position: relative; padding: 30px 34px 30px 38px; border: 1px solid var(--line); background: var(--bg-2); }
+.post::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+.post__meta { margin: 0; display: flex; gap: 14px; align-items: center; font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
+.post__meta span { color: var(--red-2); }
+.post__title { margin: 10px 0 12px; font: 400 clamp(30px, 3.4vw, 46px)/1 var(--f-title); text-transform: uppercase; }
+.post__body { margin: 0; max-width: 70ch; color: var(--grey-1); font-size: 17px; line-height: 1.6; }
+.post__more { margin: 12px 0 0; font-weight: 700; color: var(--white); }
+@media (max-width: 560px) { .post { padding: 24px 22px 24px 26px; } }

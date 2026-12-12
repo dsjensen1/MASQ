@@ -40,6 +40,7 @@
         <img src="assets/img/brand/logo-white.webp" alt="MASQ Gaming" class="nav__word" width="96" height="44">
       </a>
       <nav class="nav__links" aria-label="Main">
+        <a href="#news">News</a>
         <a href="#roster">Roster</a>
         <a href="#next">Matches</a>
         <a href="#results">Results</a>
@@ -55,6 +56,7 @@
       </button>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#news">News</a>
       <a href="#roster">Roster</a>
       <a href="#next">Matches</a>
       <a href="#results">Results</a>
@@ -106,7 +108,7 @@
         <img src="assets/img/players/deeque.webp?v=dev" alt="" class="lu lu--2" width="900" height="1213">
         <img src="assets/img/players/bl4ze.webp?v=dev" alt="" class="lu lu--3" width="900" height="1213">
         <img src="assets/img/players/crax.webp?v=dev" alt="" class="lu lu--4" width="900" height="1213">
-        <img src="assets/img/players/joker.webp?v=dev" alt="" class="lu lu--5" width="900" height="1213">
+        <img src="assets/img/players/nikiodoz.webp?v=dev" alt="" class="lu lu--5" width="900" height="1213">
       </div>
 
       <div class="hero__content">
@@ -144,6 +146,25 @@
       </div>
     </div>
 
+    <!-- ============ NEWS ============ -->
+    <section class="section news" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Latest</p>
+          <h2 class="title" id="news-title">News</h2>
+          <p class="sec-head__aside">Announcements from MASQ Gaming.</p>
+        </header>
+        <div class="news__list">
+          <article class="post">
+            <p class="post__meta"><time datetime="2026-12-12">12 December 2026</time><span>Roster</span></p>
+            <h3 class="post__title">MASQ parts ways with Joker</h3>
+            <p class="post__body">MASQ Gaming and our French in-game leader, Joker, have parted ways. We thank him for leading the team and wish him all the best going forward. The in-game leader spot on our roster is to be announced.</p>
+            <p class="post__more">More information to come.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ ROSTER ============ -->
     <section class="section roster" id="roster">
       <div class="wrap">
@@ -162,14 +183,14 @@
               <span class="card__flag" aria-label="Denmark"><i class="flag flag--dk"></i>Denmark</span>
             </span>
           </button>
-          <button class="card" data-player="joker">
-            <img src="assets/img/players/joker-sm.webp?v=dev" alt="" loading="lazy" width="440" height="593">
+          <div class="card card--tba" aria-label="In-game leader: to be announced">
+            <img class="card__mask" src="assets/img/brand/mask.webp" alt="" loading="lazy" width="70" height="94">
             <span class="card__info">
               <span class="card__role">In-game leader</span>
-              <span class="card__name">Joker</span>
-              <span class="card__flag" aria-label="France"><i class="flag flag--fr"></i>France</span>
+              <span class="card__name">TBA</span>
+              <span class="card__flag">To be announced</span>
             </span>
-          </button>
+          </div>
           <button class="card" data-player="crax">
             <img src="assets/img/players/crax-sm.webp?v=dev" alt="" loading="lazy" width="440" height="593">
             <span class="card__info">
@@ -435,6 +456,7 @@
       </div>
       <nav class="footer__col" aria-label="Footer">
         <h4>Explore</h4>
+        <a href="#news">News</a>
         <a href="#roster">Roster</a>
         <a href="#next">Matches</a>
         <a href="#results">Results</a>
@@ -446,7 +468,6 @@
       <div class="footer__col">
         <h4>Follow the players</h4>
         <a href="https://x.com/Bl4zE_10cs" target="_blank" rel="noopener">Bl4ze</a>
-        <a href="https://x.com/JokerMatlej" target="_blank" rel="noopener">Joker</a>
         <a href="https://x.com/craxcs2" target="_blank" rel="noopener">Crax</a>
         <a href="https://x.com/deequecs" target="_blank" rel="noopener">DeeQue</a>
         <a href="https://x.com/superflikCS2" target="_blank" rel="noopener">Superflik</a>
