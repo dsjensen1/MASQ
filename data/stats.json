@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T13:56:37.311Z",
+  "updated": "2026-12-12T22:42:25.381Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -139,16 +139,6 @@
       "kast": 68.8,
       "opening": 45.7,
       "kills": 486
-    },
-    "joker": {
-      "rating": 0.71,
-      "maps": 7,
-      "adr": 55.7,
-      "kd": 0.52,
-      "hs": 71.6,
-      "kast": 63.9,
-      "opening": 11.9,
-      "kills": 56
     },
     "crax": {
       "rating": 1.27,
