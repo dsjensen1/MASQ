@@ -85,3 +85,11 @@ section and its menu link are hidden.
 - **Roster / player links:** cards in `index.html` (`#roster`) and the `PLAYERS` object in `assets/js/main.js`.
 - **Manual results:** edit `data/stats.json` (`matches`, `next`).
 - **Sponsors:** add a logo to `assets/img/sponsors/` and an `<li>` in `#partners` plus the ticker.
+
+## Next match, tournaments and game sponsors
+
+`data/events.json` holds tournaments outside POWER Ligaen and our matches in them. Per match,
+`"sponsor"` sets the "Presented by" partner (`iam`, `vitaminwell`, `barebells` or `nocco`). A match
+without one, including POWER Ligaen fixtures from PowerStats, gets one of those four picked at
+random, seeded by the match, so every visitor sees the same sponsor for that game.
+`"vrs": true` on a tournament marks it as a Valve Regional Standings (VRS) ranked event.

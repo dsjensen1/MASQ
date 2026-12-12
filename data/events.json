@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "tournaments": [
     {
       "id": "prime-circuit-s1",
@@ -67,6 +67,71 @@
         }
       ],
       "out": "Round of 16"
+    },
+    {
+      "id": "cct-contenders-eu12",
+      "name": "CCT Contenders",
+      "edition": "Europe #12",
+      "logo": "assets/img/events/cct-logo.png",
+      "mark": "assets/img/events/cct-mark.png",
+      "start": "2026-12-13",
+      "end": "2026-12-21",
+      "region": "Europe · Online",
+      "format": "16 teams · Double elimination · All Bo3",
+      "vrs": true,
+      "prize": {
+        "total": "$2,500",
+        "split": [
+          [
+            "1st",
+            "$1,250"
+          ],
+          [
+            "2nd",
+            "$750"
+          ],
+          [
+            "3rd",
+            "$500"
+          ]
+        ]
+      },
+      "links": {
+        "x": "https://x.com/CCT_CS",
+        "stream": "https://kick.com/cct_cs3"
+      },
+      "matches": [
+        {
+          "stage": "Round of 16",
+          "bo": 3,
+          "time": "2026-12-13T20:00:00+01:00",
+          "opponent": "DNK",
+          "opponentLogo": "assets/img/teams/dnk.png",
+          "opponentFlag": "kz",
+          "opponentCountry": "Kazakhstan",
+          "stream": "https://kick.com/cct_cs3",
+          "sponsor": "vitaminwell"
+        }
+      ],
+      "next": [
+        {
+          "stage": "Quarter-final",
+          "time": "2026-12-15T22:45:00+01:00",
+          "dateText": "15 or 16 Dec · 22:45",
+          "note": "if we win"
+        },
+        {
+          "stage": "Lower bracket R1",
+          "time": "2026-12-15T20:00:00+01:00",
+          "dateText": "15 or 16 Dec · 20:00",
+          "note": "if we lose"
+        },
+        {
+          "stage": "Grand final",
+          "time": "2026-12-21T22:45:00+01:00",
+          "note": "if we go all the way"
+        }
+      ]
     }
   ]
 }

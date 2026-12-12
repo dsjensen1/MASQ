@@ -394,6 +394,7 @@ body.is-live .tw-link { color: var(--white); }
 }
 .flag--fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
 .flag--rs { background: linear-gradient(180deg, #c6363c 33.3%, #0c4076 33.3% 66.6%, #fff 66.6%); }
+.flag--kz { background: radial-gradient(circle at 50% 46%, #fec50c 0 2.3px, transparent 2.7px), linear-gradient(90deg, transparent 8%, rgba(254,197,12,.85) 8% 13%, transparent 13%), #00afca; }
 .flag--tr { background: radial-gradient(circle at 46% 50%, #e30a17 0 2.2px, transparent 2.6px), radial-gradient(circle at 38% 50%, #fff 0 3.2px, transparent 3.6px), #e30a17; }
 .card:hover, .card:focus-visible { border-color: var(--line-2); }
 .card:hover img, .card:focus-visible img { filter: grayscale(0) brightness(1); transform: scale(1.035); }
@@ -1014,3 +1015,14 @@ body.is-live .tw-link { color: var(--white); }
 .nm__evname { font: 400 32px/1 var(--f-title); text-transform: uppercase; }
 @media (max-width: 900px) { .nl__maps ol { justify-content: center; } .nl__score { margin-top: 18px; } }
 .nm-tabs[hidden] { display: none; }
+
+/* game sponsor ("Presented by") and VRS tag */
+.nm__top > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+.nm__logo { max-height: 86px; width: auto; max-width: clamp(180px, 20vw, 280px); }
+.nm__spon { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; text-decoration: none; opacity: .9; transition: opacity .2s; }
+.nm__spon:hover { opacity: 1; }
+.nm__spon small { font: 700 11px var(--f-sub); letter-spacing: .22em; text-transform: uppercase; color: var(--grey-2); }
+.nm__spon img { height: 30px; width: auto; display: block; }
+.vrs { color: #fff; }
+.ev__vrs { display: inline-flex; margin-left: 12px; padding: 3px 8px; border: 1px solid var(--line-2); font: 700 11px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+@media (max-width: 900px) { .nm__top > div:first-child { align-items: center; } .nm__spon { margin-top: 10px; } }

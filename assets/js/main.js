@@ -893,7 +893,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-10","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-12","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell"}],"next":[{"stage":"Quarter-final","time":"2026-12-15T22:45:00+01:00","dateText":"15 or 16 Dec · 22:45","note":"if we win"},{"stage":"Lower bracket R1","time":"2026-12-15T20:00:00+01:00","dateText":"15 or 16 Dec · 20:00","note":"if we lose"},{"stage":"Grand final","time":"2026-12-21T22:45:00+01:00","note":"if we go all the way"}]}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -907,6 +907,22 @@
   const prizeBlock = (t, big) => t.prize ? `<div class="prize${big ? " prize--big" : ""}"><small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>${
     ""}</div>` : "";
   let nmTimer = null;
+  // game sponsor: set per match in data/events.json ("sponsor"), otherwise picked at random from the
+  // partner pool, seeded by the match so every visitor sees the same one and it never changes on reload
+  const GAME_SPONSORS = {
+    iam: { name: "IAM Design In Progress", logo: "assets/img/sponsors/iam.png", href: "https://www.iamdip.com/" },
+    vitaminwell: { name: "Vitamin Well", logo: "assets/img/sponsors/vitaminwell.png", href: "https://www.vitaminwell.com/" },
+    barebells: { name: "Barebells", logo: "assets/img/sponsors/barebells.png", href: "https://barebells.com/" },
+    nocco: { name: "NOCCO", logo: "assets/img/sponsors/nocco.png", href: "https://nocco.com/" },
+  };
+  const sponsorFor = (m, at) => {
+    if (m && GAME_SPONSORS[m.sponsor]) return GAME_SPONSORS[m.sponsor];
+    const keys = Object.keys(GAME_SPONSORS), seed = String(at) + String((m && m.opponent) || "");
+    let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return GAME_SPONSORS[keys[h % keys.length]];
+  };
+  const sponsorTag = (sp) => sp ? `<a class="nm__spon" href="${esc(sp.href)}" target="_blank" rel="noopener" aria-label="Presented by ${esc(sp.name)} (opens their website)"><small>Presented by</small><img src="${esc(sp.logo)}" alt="${esc(sp.name)}" height="30"></a>` : "";
+  const streamName = (u) => /kick\.com/i.test(u || "") ? "Kick" : /youtu/i.test(u || "") ? "YouTube" : "Twitch";
 
   // ---- last game: newest played match, from a result in data/events.json or from PowerStats ----
   const logoFor = (name) => {
@@ -952,10 +968,10 @@
       <div class="nm__glow" aria-hidden="true"></div>
       <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
       <div class="nm__top">
-        <p class="nm__kick">Final · ${esc(m.stage)}</p>
+        <div><p class="nm__kick">Final · ${esc(m.stage)}</p>${sponsorTag(sponsorFor(m, at))}</div>
         <div class="nm__event">
           ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong class="nm__evname">${esc(t.name)}</strong>`}
-          <p>${esc(m.stage)} · Best of ${esc(m.bo || 1)}</p>
+          <p>${esc(m.stage)} · Best of ${esc(m.bo || 1)}${t.vrs ? ` · <span class="vrs" title="Valve Regional Standings ranked event">VRS</span>` : ""}</p>
         </div>
       </div>
       <div class="nm__vs">
@@ -1025,12 +1041,12 @@
         <div class="nm__glow" aria-hidden="true"></div>
         <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
         <div class="nm__top">
-          ${live && stream
+          <div>${live && stream
             ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener"><span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>${esc(kickText)}</a>`
-            : `<p class="nm__kick">${esc(kickText)}</p>`}
+            : `<p class="nm__kick">${esc(kickText)}</p>`}${sponsorTag(sponsorFor(m, at))}</div>
           <div class="nm__event">
             ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
-            <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}</p>
+            <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}${t.vrs ? ` · <span class="vrs" title="Valve Regional Standings ranked event">VRS</span>` : ""}</p>
           </div>
         </div>
         <div class="nm__vs">
@@ -1049,7 +1065,7 @@
           <div class="nm__watch">
             <small>${live ? "Watch live" : "Watch"}</small>
             <div class="nm__btns">
-              ${stream ? `<a class="btn btn--red${live ? " btn--live" : ""}" href="${esc(stream)}" target="_blank" rel="noopener">${live ? `<span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>Watch live` : "Stream ↗"}</a>` : ""}
+              ${stream ? `<a class="btn btn--red${live ? " btn--live" : ""}" href="${esc(stream)}" target="_blank" rel="noopener">${live && streamName(stream) === "Twitch" ? `<span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>Watch live` : live ? "Watch live ↗" : `${streamName(stream)} ↗`}</a>` : ""}
               ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
             </div>
           </div>
@@ -1091,16 +1107,16 @@
       return `<article class="ev${on ? " is-on" : ""}">
         <div class="ev__brand">${t.mark ? `<img src="${esc(t.mark)}" alt="" width="112" height="92">` : ""}</div>
         <div class="ev__main">
-          <span class="ev__tag">${on ? "<i></i>Ongoing" : "Upcoming"}</span>
+          <span class="ev__tag">${on ? "<i></i>Ongoing" : "Upcoming"}</span>${t.vrs ? `<span class="ev__vrs" title="Valve Regional Standings ranked event">VRS ranked</span>` : ""}
           <h3>${esc(t.name)}${t.edition ? ` <span>${esc(t.edition)}</span>` : ""}</h3>
           <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
           <p class="ev__meta">${esc(t.format || "")}</p>
           ${ms.length ? `<ol class="ev__path">${ms.map((m) => {
             const d = new Date(m.time), done = d.getTime() + matchLen(m) < now;
-            return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>if we advance</em>`}</li>`;
+            return `<li class="${done ? "done" : ""}"><span>${esc(m.stage)}</span><b>${m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>${esc(m.note || "if we advance")}</em>`}</li>`;
           }).join("")}</ol>` : ""}
           <div class="ev__links">
-            ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">Twitch ↗</a>` : ""}
+            ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">${streamName(t.links.stream)} ↗</a>` : ""}
             ${t.links && t.links.x ? `<a href="${esc(t.links.x)}" target="_blank" rel="noopener">X ↗</a>` : ""}
           </div>
         </div>
