@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 900px; background: #050505; overflow: hidden; font-family: Jost, sans-serif; color: #f3f3f2; }
+  .g { position: relative; width: 1600px; height: 900px; overflow: hidden;
+    background: radial-gradient(60% 85% at 72% 46%, rgba(225,10,10,.22), transparent 62%), linear-gradient(180deg, #121214, #050505); }
+  .grain { position: absolute; inset: 0; opacity: .5; background: repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px); }
+  .bigmask { position: absolute; right: -120px; top: 50%; width: 820px; transform: translateY(-50%); opacity: .05; filter: grayscale(1); }
+  .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #e10a0a; }
+  .frame { position: absolute; inset: 34px 34px 34px 62px; border: 1px solid rgba(255,255,255,.1); }
+  .halo { position: absolute; left: 1080px; top: 120px; width: 820px; height: 680px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(225,10,10,.32), rgba(225,10,10,.10) 55%, transparent 100%); }
+  .player { position: absolute; left: 1080px; bottom: 35px; height: 800px; transform: translateX(-50%);
+    filter: grayscale(1) contrast(1.08) brightness(.95);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 99%); mask-image: linear-gradient(180deg, #000 72%, transparent 99%); }
+  .copy { position: absolute; left: 120px; top: 50%; transform: translateY(-50%); width: 640px; z-index: 2; }
+  .copy small { display: block; font: 700 24px Jost; letter-spacing: .34em; color: #ff2a1f; text-transform: uppercase; }
+  .copy h1 { margin-top: 22px; font: 400 150px/.88 Anton; text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 0%, #c9cbcd 60%, #8b8e91 100%); -webkit-background-clip: text; color: transparent; }
+  .copy .who { margin-top: 34px; display: flex; align-items: center; gap: 16px; font: 700 24px Jost; letter-spacing: .2em; text-transform: uppercase; color: #b7babd; }
+  .copy .who b { color: #fff; font-weight: 800; }
+  .flag { width: 40px; height: 27px; display: inline-block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.15); background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
+  .copy p { margin-top: 28px; max-width: 560px; font: 400 28px/1.45 Jost; color: #c9cbcd; }
+  .brand { position: absolute; right: 90px; top: 80px; flex-direction: row-reverse; display: flex; align-items: center; gap: 28px; z-index: 2; }
+  .brand img { height: 64px; }
+  .brand span { font: 500 30px Teko; letter-spacing: .08em; color: #8d9093; }
+</style></head>
+<body><div class="g">
+  <div class="grain"></div>
+  <img class="bigmask" src="../assets/img/brand/mask.webp" alt="">
+  <div class="edge"></div><div class="frame"></div>
+  <div class="halo"></div>
+  <img class="player" src="../assets/img/players/joker.webp" alt="">
+  <div class="copy">
+    <small>Roster update</small>
+    <h1>Thank you,<br>Joker</h1>
+    <div class="who"><i class="flag"></i><b>Joker</b> · In-game leader</div>
+    <p>MASQ Gaming and Joker have parted ways. We wish him all the best going forward.</p>
+  </div>
+  <div class="brand"><img src="../assets/img/brand/logo-white.webp" alt=""><span>#MASQon</span></div>
+</div></body></html>
