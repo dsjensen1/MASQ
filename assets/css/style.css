@@ -1076,3 +1076,7 @@ body.is-live .tw-link { color: var(--white); }
 @media (min-width: 981px) {
   .modal__img img { top: 31px; bottom: auto; height: 489px; }
 }
+
+/* player pop-up: age after the country */
+.modal__age { display: inline-flex; align-items: center; gap: 8px; }
+.modal__age::before { content: "·"; color: var(--grey-3); }
