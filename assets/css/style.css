@@ -1060,3 +1060,7 @@ body.is-live .tw-link { color: var(--white); }
   .nl .nm__team b { font-size: 21px; }
   .nl .nm__crest { width: 64px; }
 }
+
+/* Last game: dash centred on the score digits */
+.nl__num { align-items: center; }
+.nl__num i { display: block; flex: none; width: .26em; height: .075em; font-size: inherit; background: currentColor; overflow: hidden; text-indent: -9999px; transform: translateY(-.012em); }
