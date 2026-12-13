@@ -156,10 +156,23 @@
           "time": "2026-12-15T20:00:00+01:00",
           "dateText": "Tue 15 or Wed 16 December",
           "dateTBC": true,
-          "opponent": "TBD",
-          "opponentNote": "Loser of yngods vs 1wing lab",
+          "opponent": "yngods / 1wing lab",
           "stream": "https://kick.com/cct_cs3",
-          "sponsor": "barebells"
+          "sponsor": "barebells",
+          "opponentNote": "Loser of Round of 16",
+          "opponents": [
+            {
+              "name": "yngods",
+              "logo": "assets/img/teams/yngods.png",
+              "flag": "ru",
+              "country": "Russia"
+            },
+            {
+              "name": "1wing lab",
+              "flag": "by",
+              "country": "Belarus"
+            }
+          ]
         }
       ],
       "next": [

@@ -1136,3 +1136,22 @@ body.is-live .tw-link { color: var(--white); }
 .nm__bar .mp__pick { font: 500 12px var(--f-body); color: var(--grey-2); letter-spacing: 0; text-transform: none; }
 .nm__bar .mp__score { color: var(--grey-1); }
 .nm__bar .mp__map--w .mp__score { color: #fff; }
+
+/* two possible opponents */
+.flag--ru { background: linear-gradient(180deg, #fff 33.3%, #0039a6 33.3% 66.6%, #d52b1e 66.6%); }
+.flag--by { background: linear-gradient(90deg, #fff 0 14%, transparent 14%), linear-gradient(180deg, #c8313e 66.6%, #4aa657 66.6%); }
+.nm__team--duo > div { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.nm__duo-crests { display: grid; gap: 8px; flex: none; }
+.nm__crest--sm { width: clamp(60px, 5.6vw, 82px) !important; }
+.nm__crest--sm b { font-size: 34px !important; }
+.nm__duo-name { display: inline-flex; align-items: center; gap: 10px; }
+.nm__duo-name b { font: 400 clamp(32px, 3.4vw, 52px)/1 var(--f-title) !important; text-transform: uppercase; }
+.nm__duo-name .flag { flex: none; }
+.nm__duo-or { font: 700 11px var(--f-sub); letter-spacing: .26em; text-transform: uppercase; color: var(--red-2); margin: 2px 0; }
+.nm__team--duo .nm__nat { margin-top: 8px; }
+@media (max-width: 900px) {
+  .nm__team--duo > div { align-items: center; }
+  .nm__duo-crests { grid-template-columns: 1fr 1fr; }
+  .nm__duo-name b { font-size: 24px !important; }
+  .nm__crest--sm { width: 58px !important; }
+}
