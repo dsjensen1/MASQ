@@ -895,7 +895,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-12","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell"}],"next":[{"stage":"Quarter-final","time":"2026-12-15T22:45:00+01:00","dateText":"15 or 16 Dec · 22:45","note":"if we win"},{"stage":"Lower bracket R1","time":"2026-12-15T20:00:00+01:00","dateText":"15 or 16 Dec · 20:00","note":"if we lose"},{"stage":"Grand final","time":"2026-12-21T22:45:00+01:00","note":"if we go all the way"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-13","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider"}]}],"next":[{"stage":"Quarter-final","time":"2026-12-15T22:45:00+01:00","dateText":"15 or 16 Dec · 22:45","note":"if we win"},{"stage":"Lower bracket R1","time":"2026-12-15T20:00:00+01:00","dateText":"15 or 16 Dec · 20:00","note":"if we lose"},{"stage":"Grand final","time":"2026-12-21T22:45:00+01:00","note":"if we go all the way"}]}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -924,6 +924,20 @@
     return GAME_SPONSORS[keys[h % keys.length]];
   };
   const sponsorTag = (sp) => sp ? `<a class="nm__spon" href="${esc(sp.href)}" target="_blank" rel="noopener" aria-label="Presented by ${esc(sp.name)} (opens their website)"><small>Presented by</small><img src="${esc(sp.logo)}" alt="${esc(sp.name)}" height="30"></a>` : "";
+  // map-by-map strip: [{ name, pick, us, them }]; a map without a score is the one being played (or still to come)
+  const mapStrip = (maps, live) => {
+    let cur = false;
+    return `<ol class="mp">${maps.map((x) => {
+      const done = x.us != null && x.them != null;
+      const state = done ? (+x.us > +x.them ? "w" : "l") : (live && !cur ? (cur = true, "live") : "tbd");
+      const pick = x.pick ? (/^decider$/i.test(x.pick) ? "Decider" : `${esc(x.pick)} pick`) : "";
+      return `<li class="mp__map mp__map--${state}"><span class="mp__name">${esc(x.name || "TBA")}</span>${pick ? `<span class="mp__pick">${pick}</span>` : ""}<b class="mp__score">${done ? `${esc(x.us)}<i>–</i>${esc(x.them)}` : state === "live" ? `<span class="mp__live"><i></i>Live</span>` : "–"}</b></li>`;
+    }).join("")}</ol>`;
+  };
+  const seriesOf = (maps) => maps.reduce((s, x) => (x.us != null && x.them != null ? (+x.us > +x.them ? s[0]++ : s[1]++, s) : s), [0, 0]);
+  const TW_ICON = `<span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>`;
+  const KICK_ICON = `<span class="nm__tw nm__tw--kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6.5v5H12V5.5h2.5V3H21v6.5h-2.5V12h-2.5v0h2.5v2.5H21V21h-6.5v-2.5H12V16H9.5v5H3z"/></svg></span>`;
+  const streamIcon = (u) => /kick\.com/i.test(u || "") ? KICK_ICON : /twitch\.tv/i.test(u || "") ? TW_ICON : "";
   const streamName = (u) => /kick\.com/i.test(u || "") ? "Kick" : /youtu/i.test(u || "") ? "YouTube" : "Twitch";
 
   // ---- last game: newest played match, from a result in data/events.json or from PowerStats ----
@@ -948,7 +962,7 @@
   });
   function renderLast(list, now, hasNext) {
     const games = [];
-    list.forEach((t) => (t.matches || []).forEach((m) => { if (m.result) games.push({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [] }); }));
+    list.forEach((t) => (t.matches || []).forEach((m) => { if (m.result) games.push({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null }); }));
     ((STATS && STATS.matches) || []).forEach((p) => games.push({
       t: { name: "POWER Ligaen", links: { x: "https://liga.dust2.dk" } },
       m: { stage: p.stage === "Playoff" ? "POWER Ligaen · Playoffs" : "POWER Ligaen", opponent: p.opponent, bo: p.bo3 ? 3 : 1, opponentLogo: logoFor(p.opponent) },
@@ -984,7 +998,7 @@
       <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
       <div class="nm__bar">
         <div class="nm__when nl__when"><small>Played</small><strong>${esc(fmtDay(d))}</strong></div>
-        <div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>
+        ${g.named ? `<div class="nl__maps"><small>Maps</small>${mapStrip(g.named, false)}</div>` : `<div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>`}
         <div class="nm__watch"><small>${t.out ? `Out in the ${esc(t.out)}` : "More"}</small>
           <div class="nm__btns">${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">${t.id ? "Tournament" : "League"} ↗</a>` : ""}</div></div>
       </div>
@@ -1044,7 +1058,7 @@
         <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
         <div class="nm__top">
           <div>${live && stream
-            ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener"><span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>${esc(kickText)}</a>`
+            ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener">${streamIcon(stream)}${esc(kickText)}</a>`
             : `<p class="nm__kick">${esc(kickText)}</p>`}${sponsorTag(sponsorFor(m, at))}</div>
           <div class="nm__event">
             ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
@@ -1053,10 +1067,11 @@
         </div>
         <div class="nm__vs">
           <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
-          <span class="nm__x">VS</span>
+          ${m.maps && m.maps.length ? `<span class="nm__x nm__x--score" aria-label="Series ${seriesOf(m.maps).join(" to ")}">${seriesOf(m.maps)[0]}<i></i>${seriesOf(m.maps)[1]}</span>` : `<span class="nm__x">VS</span>`}
           <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
         </div>
         <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
+        ${m.maps && m.maps.length ? `<div class="nm__maps"><small>Maps</small>${mapStrip(m.maps, live)}</div>` : ""}
         <div class="nm__bar">
           <div class="nm__when">
             <small>${esc(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(d))}</small>
@@ -1067,7 +1082,7 @@
           <div class="nm__watch">
             <small>${live ? "Watch live" : "Watch"}</small>
             <div class="nm__btns">
-              ${stream ? `<a class="btn btn--red${live ? " btn--live" : ""}" href="${esc(stream)}" target="_blank" rel="noopener">${live && streamName(stream) === "Twitch" ? `<span class="nm__tw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3 3 6.4v13.2h4.6V22h2.6l2.4-2.4h3.7L21 14.9V3H4.3zm15 11.1-2.9 2.9h-4.6l-2.4 2.4V17H5.6V4.7h13.7v9.4zM16.4 8v4.9h-1.7V8h1.7zm-4.6 0v4.9h-1.7V8h1.7z"/></svg></span>Watch live` : live ? "Watch live ↗" : `${streamName(stream)} ↗`}</a>` : ""}
+              ${stream ? `<a class="btn btn--red${live ? " btn--live" : ""}" href="${esc(stream)}" target="_blank" rel="noopener">${live ? `${streamIcon(stream)}Watch live` : `${streamName(stream)} ↗`}</a>` : ""}
               ${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">Tournament ↗</a>` : ""}
             </div>
           </div>

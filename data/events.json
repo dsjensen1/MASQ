@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "tournaments": [
     {
       "id": "prime-circuit-s1",
@@ -110,7 +110,25 @@
           "opponentFlag": "kz",
           "opponentCountry": "Kazakhstan",
           "stream": "https://kick.com/cct_cs3",
-          "sponsor": "vitaminwell"
+          "sponsor": "vitaminwell",
+          "maps": [
+            {
+              "name": "Cache",
+              "pick": "DNK",
+              "us": 4,
+              "them": 13
+            },
+            {
+              "name": "Ancient",
+              "pick": "MASQ",
+              "us": 13,
+              "them": 11
+            },
+            {
+              "name": "Anubis",
+              "pick": "Decider"
+            }
+          ]
         }
       ],
       "next": [
