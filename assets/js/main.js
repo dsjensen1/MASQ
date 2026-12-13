@@ -1053,7 +1053,8 @@
       const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
       const when = dayKey(d) === dayKey(new Date()) ? "Today" : dayKey(d) === dayKey(tmr) ? "Tomorrow" : "";
       const kickText = live ? `Live now · ${m.stage}` : when ? `${when} · ${m.stage}` : m.stage;
-      nm.innerHTML = `<article class="nm${live ? " is-live" : ""}">
+      const series = m.maps && m.maps.length ? seriesOf(m.maps) : null;
+      nm.innerHTML = `<article class="nm${live ? " is-live" : ""}${series ? " nm--series" : ""}">
         <div class="nm__glow" aria-hidden="true"></div>
         <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
         <div class="nm__top">
@@ -1067,18 +1068,17 @@
         </div>
         <div class="nm__vs">
           <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
-          ${m.maps && m.maps.length ? `<span class="nm__x nm__x--score" aria-label="Series ${seriesOf(m.maps).join(" to ")}">${seriesOf(m.maps)[0]}<i></i>${seriesOf(m.maps)[1]}</span>` : `<span class="nm__x">VS</span>`}
+          ${series ? `<div class="nl__score"><span class="nl__num" aria-label="Series ${series[0]} to ${series[1]}"><b class="${series[0] >= series[1] ? "w" : ""}">${series[0]}</b><i>–</i><b class="${series[1] >= series[0] ? "w" : ""}">${series[1]}</b></span></div>` : `<span class="nm__x">VS</span>`}
           <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${esc(String(m.opponent || "?").charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
         </div>
         <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
-        ${m.maps && m.maps.length ? `<div class="nm__maps"><small>Maps</small>${mapStrip(m.maps, live)}</div>` : ""}
         <div class="nm__bar">
           <div class="nm__when">
             <small>${esc(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(d))}</small>
             <strong>${esc(fmtTime(d))}<em>CET</em></strong>
             ${live ? `<span class="nm__live"><i></i>Live now</span>` : `<span class="nm__count" id="nm-count" aria-live="off"></span>`}
           </div>
-          <div class="nm__prize">${t.prize ? `<small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>` : ""}</div>
+          ${series ? `<div class="nl__maps"><small>Maps</small>${mapStrip(m.maps, live)}</div>` : `<div class="nm__prize">${t.prize ? `<small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>` : ""}</div>`}
           <div class="nm__watch">
             <small>${live ? "Watch live" : "Watch"}</small>
             <div class="nm__btns">

@@ -1010,8 +1010,8 @@ body.is-live .tw-link { color: var(--white); }
 .nl__when { background: #1b1b1d !important; } .nl.is-win .nl__when { background: var(--red) !important; }
 .nl__when strong { font-size: clamp(34px, 3vw, 44px) !important; }
 .nl__maps ol { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.nl__maps li { padding: 6px 12px; border: 1px solid var(--line-2); font: 500 24px/1 var(--f-num); letter-spacing: .03em; color: var(--grey-1); }
-.nl__maps li.w { border-color: rgba(225,10,10,.7); color: #fff; }
+.nl__maps ol:not(.mp) li { padding: 6px 12px; border: 1px solid var(--line-2); font: 500 24px/1 var(--f-num); letter-spacing: .03em; color: var(--grey-1); }
+.nl__maps ol:not(.mp) li.w { border-color: rgba(225,10,10,.7); color: #fff; }
 .nm__evname { font: 400 32px/1 var(--f-title); text-transform: uppercase; }
 @media (max-width: 900px) { .nl__maps ol { justify-content: center; } .nl__score { margin-top: 18px; } }
 .nm-tabs[hidden] { display: none; }
@@ -1049,16 +1049,16 @@ body.is-live .tw-link { color: var(--white); }
 
 /* Last game on phones: give the score its own column so it never runs into a team name */
 @media (max-width: 900px) {
-  .nl .nm__vs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 12px; padding: 0 16px; }
-  .nl .nl__score { margin-top: 0; align-self: start; padding-top: 14px; }
-  .nl .nl__num { font-size: 56px; gap: 8px; }
-  .nl .nm__team b { font-size: 24px; overflow-wrap: anywhere; }
-  .nl .nm__crest { width: 76px; }
+  .nl .nm__vs, .nm--series .nm__vs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 12px; padding: 0 16px; }
+  .nl .nl__score, .nm--series .nl__score { margin-top: 0; align-self: start; padding-top: 14px; }
+  .nl .nl__num, .nm--series .nl__num { font-size: 56px; gap: 8px; }
+  .nl .nm__team b, .nm--series .nm__team b { font-size: 24px; overflow-wrap: anywhere; }
+  .nl .nm__crest, .nm--series .nm__crest { width: 76px; }
 }
 @media (max-width: 360px) {
-  .nl .nl__num { font-size: 46px; }
-  .nl .nm__team b { font-size: 21px; }
-  .nl .nm__crest { width: 64px; }
+  .nl .nl__num, .nm--series .nl__num { font-size: 46px; }
+  .nl .nm__team b, .nm--series .nm__team b { font-size: 21px; }
+  .nl .nm__crest, .nm--series .nm__crest { width: 64px; }
 }
 
 /* Last game: dash centred on the score digits */
@@ -1115,3 +1115,23 @@ body.is-live .tw-link { color: var(--white); }
   .mp__pick { white-space: nowrap; }
 }
 .nm__tw--kick::after { background: #53fc18 !important; }
+
+/* maps in the bottom bar (live next match and last game): compact tiles */
+.nm--series .nm__bar, .nl .nm__bar { grid-template-columns: 1fr 1.7fr 1fr; }
+.nm__bar .mp { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; margin-top: 10px; }
+.nm__bar .mp__map { min-width: 0; flex: 1 1 0; max-width: 170px; grid-template-columns: 1fr; grid-template-areas: "name" "score" "pick"; row-gap: 6px; padding: 10px 12px; background: rgba(255,255,255,.03); }
+.nm__bar .mp__score { justify-self: start; font-size: 30px; }
+.nm__bar .mp__name { letter-spacing: .14em; }
+@media (max-width: 900px) {
+  .nm--series .nm__bar, .nl .nm__bar { grid-template-columns: 1fr; }
+  .nm__bar .mp { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .nm__bar .mp { flex-direction: row; }
+  .nm__bar .mp__map { max-width: none; padding: 9px 10px; }
+  .nm__bar .mp__score { font-size: 26px; }
+  .nm__bar .mp__name { font-size: 11px; letter-spacing: .1em; }
+}
+.nm__bar .mp__pick { font: 500 12px var(--f-body); color: var(--grey-2); letter-spacing: 0; text-transform: none; }
+.nm__bar .mp__score { color: var(--grey-1); }
+.nm__bar .mp__map--w .mp__score { color: #fff; }
