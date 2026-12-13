@@ -1080,3 +1080,4 @@ body.is-live .tw-link { color: var(--white); }
 /* player pop-up: age after the country */
 .modal__age { display: inline-flex; align-items: center; gap: 8px; }
 .modal__age::before { content: "·"; color: var(--grey-3); }
+.modal__age small { font: 700 11px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }

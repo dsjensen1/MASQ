@@ -634,7 +634,7 @@
     img.alt = p.name;
     $("#pm-role").textContent = p.role;
     $("#pm-name").textContent = p.name;
-    $("#pm-flag").innerHTML = `<i class="flag flag--${esc(p.flag)}"></i>${esc(p.country)}${p.born ? `<span class="modal__age">${ageOf(p.born)} years</span>` : ""}`;
+    $("#pm-flag").innerHTML = `<i class="flag flag--${esc(p.flag)}"></i>${esc(p.country)}${p.born ? `<span class="modal__age"><small>Age</small>${ageOf(p.born)}</span>` : ""}`;
     $("#pm-bio").textContent = p.bio;
     const ps = (STATS.players || {})[id] || {};
     const fmt = (k, v) => (k === "rating" || k === "kd" ? Number(v).toFixed(2) : k === "maps" || k === "kills" ? v : Number(v).toFixed(1));
