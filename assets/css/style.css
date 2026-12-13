@@ -1070,5 +1070,4 @@ body.is-live .tw-link { color: var(--white); }
 .post--media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 34px; align-items: center; }
 .post__img { display: block; border: 1px solid var(--line-2); overflow: hidden; }
 .post__img img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
-.post__img:hover img { transform: scale(1.02); }
 @media (max-width: 900px) { .post--media { grid-template-columns: 1fr; gap: 22px; } .post--media .post__img { order: -1; } }
