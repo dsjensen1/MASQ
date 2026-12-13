@@ -1046,3 +1046,17 @@ body.is-live .tw-link { color: var(--white); }
 .post__body { margin: 0; max-width: 70ch; color: var(--grey-1); font-size: 17px; line-height: 1.6; }
 .post__more { margin: 12px 0 0; font-weight: 700; color: var(--white); }
 @media (max-width: 560px) { .post { padding: 24px 22px 24px 26px; } }
+
+/* Last game on phones: give the score its own column so it never runs into a team name */
+@media (max-width: 900px) {
+  .nl .nm__vs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 12px; padding: 0 16px; }
+  .nl .nl__score { margin-top: 0; align-self: start; padding-top: 14px; }
+  .nl .nl__num { font-size: 56px; gap: 8px; }
+  .nl .nm__team b { font-size: 24px; overflow-wrap: anywhere; }
+  .nl .nm__crest { width: 76px; }
+}
+@media (max-width: 360px) {
+  .nl .nl__num { font-size: 46px; }
+  .nl .nm__team b { font-size: 21px; }
+  .nl .nm__crest { width: 64px; }
+}
