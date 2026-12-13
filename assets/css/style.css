@@ -931,8 +931,9 @@ body.is-live .tw-link { color: var(--white); }
 .ev__path li span { font: 600 11px var(--f-sub); letter-spacing: .14em; text-transform: uppercase; color: var(--grey-2); }
 .ev__path li b { font: 500 18px/1.1 var(--f-num); letter-spacing: .03em; }
 .ev__path li em { font-style: normal; font-size: 12px; color: var(--grey-3); }
-.ev__path li:first-child { border-color: rgba(225,10,10,.55); }
-.ev__path li:first-child em { color: var(--grey-1); }
+.ev__path li.up { border-color: rgba(225,10,10,.55); }
+.ev__path li.up em { color: var(--grey-1); }
+.ev__path li em.ev__res { color: var(--grey-1); font-weight: 600; }
 .ev__path li.done { opacity: .45; }
 .ev__links { display: flex; gap: 18px; margin-top: 16px; font-size: 14px; font-weight: 600; }
 .ev__links a { color: var(--grey-1); } .ev__links a:hover { color: var(--white); }

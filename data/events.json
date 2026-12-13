@@ -126,28 +126,48 @@
             },
             {
               "name": "Anubis",
-              "pick": "Decider"
+              "pick": "Decider",
+              "us": 4,
+              "them": 13
             }
-          ]
+          ],
+          "result": {
+            "us": 1,
+            "them": 2,
+            "maps": [
+              {
+                "us": 4,
+                "them": 13
+              },
+              {
+                "us": 13,
+                "them": 11
+              },
+              {
+                "us": 4,
+                "them": 13
+              }
+            ]
+          }
+        },
+        {
+          "stage": "Lower bracket R1",
+          "bo": 3,
+          "time": "2026-12-15T20:00:00+01:00",
+          "dateText": "Tue 15 or Wed 16 December",
+          "dateTBC": true,
+          "opponent": "TBD",
+          "opponentNote": "Loser of yngods vs 1wing lab",
+          "stream": "https://kick.com/cct_cs3",
+          "sponsor": "barebells"
         }
       ],
       "next": [
         {
-          "stage": "Quarter-final",
-          "time": "2026-12-15T22:45:00+01:00",
-          "dateText": "15 or 16 Dec · 22:45",
+          "stage": "Lower bracket R2",
+          "time": "2026-12-17T20:00:00+01:00",
+          "dateText": "Thu 17 Dec",
           "note": "if we win"
-        },
-        {
-          "stage": "Lower bracket R1",
-          "time": "2026-12-15T20:00:00+01:00",
-          "dateText": "15 or 16 Dec · 20:00",
-          "note": "if we lose"
-        },
-        {
-          "stage": "Grand final",
-          "time": "2026-12-21T22:45:00+01:00",
-          "note": "if we go all the way"
         }
       ]
     }
