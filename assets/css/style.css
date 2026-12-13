@@ -1071,3 +1071,8 @@ body.is-live .tw-link { color: var(--white); }
 .post__img { display: block; border: 1px solid var(--line-2); overflow: hidden; }
 .post__img img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 @media (max-width: 900px) { .post--media { grid-template-columns: 1fr; gap: 22px; } .post--media .post__img { order: -1; } }
+
+/* pop-up photo: same size and position for every player, however tall the stats column gets */
+@media (min-width: 981px) {
+  .modal__img img { top: 31px; bottom: auto; height: 489px; }
+}
