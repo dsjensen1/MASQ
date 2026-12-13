@@ -378,7 +378,7 @@
   /* ---------- player profiles ---------- */
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
   const PLAYERS = {
-    bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP · Stand-in", flag: "dk", country: "Denmark",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
+    bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP · Stand-in", flag: "dk", country: "Denmark", born: "2013-06-18",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
                  clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
                  bio: "Starting five AWP." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark", born: "2007-08-12",     links: [X("craxcs2"), { label: "HLTV", href: "https://www.hltv.org/player/25951/crax" }],
