@@ -1176,7 +1176,7 @@ body.is-live .tw-link { color: var(--white); }
 /* partners: photo of the team using partner products */
 .fuel { margin: 0 0 clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .fuel__img { position: relative; overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 4 / 5; background: var(--bg-2); }
-.fuel__img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.92) contrast(1.04); transition: transform 1.2s var(--ease); }
+.fuel__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
 .fuel__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(7,7,7,.55)); pointer-events: none; }
 .fuel:hover .fuel__img img { transform: scale(1.03); }
 .fuel__img::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--red); z-index: 1; }
