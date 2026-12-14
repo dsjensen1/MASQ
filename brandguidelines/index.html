@@ -82,7 +82,13 @@
     figure { margin: 0; }
     .stage { height: 260px; display: grid; place-items: center; padding: 34px;
       background: radial-gradient(60% 70% at 50% 45%, rgba(255,255,255,.06), transparent 70%), #0a0a0b; }
-    .stage img { max-height: 100%; width: auto; }
+    .stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+    .stage img { max-width: 100%; max-height: 100%; width: auto; min-width: 0; min-height: 0; }
+    .stage .img-word { width: 230px; height: auto; }
+    .stage .img-mask { height: 190px; }
+    .stage--lockup { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 3vw, 18px); }
+    .stage--lockup .img-mask { height: clamp(64px, 24vw, 120px); flex: none; }
+    .stage--lockup .img-word { width: clamp(120px, 42vw, 210px); flex: 0 1 auto; }
     .stage--red { background: var(--red); }
     figcaption { padding: 16px 20px 18px; border-top: 1px solid var(--line); }
     figcaption b { display: block; font: 700 13px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; }
@@ -180,7 +186,9 @@
       .notice { grid-template-columns: 1fr; padding: 24px 22px 24px 26px; gap: 12px; }
       .swatches { grid-template-columns: 1fr 1fr; }
       .sw--wide { grid-column: span 2; }
-      .stage { height: 210px; }
+      .stage { height: 210px; padding: 24px; }
+      .stage .img-mask { height: 100%; }
+      .stage--lockup .img-mask { height: clamp(64px, 24vw, 120px); }
     }
   </style>
 </head>
@@ -229,22 +237,22 @@
         </div>
         <div class="grid g3">
           <figure class="tile">
-            <div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming wordmark in white" style="width:230px"></div>
+            <div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming wordmark in white" class="img-word"></div>
             <figcaption><b>MASQ GAMING wordmark</b><span>White on black or dark backgrounds. For official announcements.</span></figcaption>
           </figure>
           <figure class="tile">
-            <div class="stage"><img src="../assets/img/brand/logo-grey.webp" alt="MASQ Gaming wordmark in steel grey" style="width:230px"></div>
+            <div class="stage"><img src="../assets/img/brand/logo-grey.webp" alt="MASQ Gaming wordmark in steel grey" class="img-word"></div>
             <figcaption><b>Steel wordmark</b><span>The MASQ GAMING wordmark in steel grey, for secondary placements on dark backgrounds.</span></figcaption>
           </figure>
           <figure class="tile">
-            <div class="stage"><img src="../assets/img/brand/mask.webp?v=3" alt="The MASQ logo" style="height:190px"></div>
+            <div class="stage"><img src="../assets/img/brand/mask.webp?v=3" alt="The MASQ logo" class="img-mask"></div>
             <figcaption><b>MASQ logo</b><span>Our symbol. For gameday graphics, overlays, avatars and icons.</span></figcaption>
           </figure>
         </div>
         <div class="grid g2" style="margin-top:16px">
           <figure class="tile">
-            <div class="stage" style="gap:18px;display:flex;justify-content:center;align-items:center">
-              <img src="../assets/img/brand/mask.webp?v=3" alt="" style="height:120px"><img src="../assets/img/brand/logo-white.webp" alt="MASQ logo and MASQ GAMING wordmark lock-up" style="width:210px">
+            <div class="stage stage--lockup">
+              <img src="../assets/img/brand/mask.webp?v=3" alt="" class="img-mask"><img src="../assets/img/brand/logo-white.webp" alt="MASQ logo and MASQ GAMING wordmark lock-up" class="img-word">
             </div>
             <figcaption><b>Lock-up</b><span>The MASQ logo to the left of the MASQ GAMING wordmark. Keep the spacing and proportions as shown.</span></figcaption>
           </figure>
