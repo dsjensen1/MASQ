@@ -1172,17 +1172,3 @@ body.is-live .tw-link { color: var(--white); }
   opacity: .16; filter: grayscale(1) contrast(1.05);
   -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 92%); mask-image: linear-gradient(180deg, #000 40%, transparent 92%); }
 @media (max-width: 640px) { .hero__word--logo { height: 56vh; top: 30%; } }
-
-/* partners: photo of the team using partner products */
-.fuel { margin: 0 0 clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.fuel__img { position: relative; overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 4 / 5; background: var(--bg-2); }
-.fuel__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
-.fuel__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(7,7,7,.55)); pointer-events: none; }
-.fuel:hover .fuel__img img { transform: scale(1.03); }
-.fuel__img::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--red); z-index: 1; }
-.fuel__title { margin: 14px 0 18px; font: 400 clamp(44px, 5.4vw, 84px)/.92 var(--f-title); text-transform: uppercase;
-  background: linear-gradient(180deg, #fff 0%, #cfd1d3 60%, #8b8e91 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.fuel__body { margin: 0; max-width: 46ch; color: var(--grey-1); font-size: 18px; line-height: 1.6; }
-.fuel__who { margin: 22px 0 0; font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
-.fuel__who b { color: #fff; }
-@media (max-width: 900px) { .fuel { grid-template-columns: 1fr; } .fuel__img { max-width: 520px; } }
