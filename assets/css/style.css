@@ -214,7 +214,7 @@ body.is-live .tw-link { color: var(--white); }
   background: rgba(0,0,0,.55); border: 1px solid var(--line-2); font-size: 20px; line-height: 1; cursor: pointer;
 }
 .live__close:hover { border-color: var(--white); }
-.live__player { aspect-ratio: 16 / 9; background: #000 url("../img/brand/mask.webp") center / 22% no-repeat; }
+.live__player { aspect-ratio: 16 / 9; background: #000 url("../img/brand/mask.webp?v=3") center / 22% no-repeat; }
 .live__player:empty { aspect-ratio: auto; height: 6px; background: linear-gradient(90deg, var(--red), transparent); }
 .live__player iframe { width: 100%; height: 100%; border: 0; display: block; }
 .live__body { padding: 16px 18px 18px; display: grid; gap: 4px; }
@@ -1166,3 +1166,9 @@ body.is-live .tw-link { color: var(--white); }
   .nav__links, .nav__cta, .nav__socials { display: none; }
   .nav__toggle { display: block; }
 }
+
+/* hero background: the MASQ logo instead of the MASQ lettering */
+.hero__word--logo { width: auto; height: min(88vh, 900px); max-width: none; padding: 0; background: none; top: 50%;
+  opacity: .16; filter: grayscale(1) contrast(1.05);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 92%); mask-image: linear-gradient(180deg, #000 40%, transparent 92%); }
+@media (max-width: 640px) { .hero__word--logo { height: 56vh; top: 30%; } }

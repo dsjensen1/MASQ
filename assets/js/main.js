@@ -480,7 +480,7 @@
   // Team logos come from liga.dust2.dk (the same images PowerStats links to) and are copied into assets/img/teams
   // by scripts/update-logos.mjs, so the page makes no requests to Dust2. No logo, or a missing file: the team's initial.
   function teamMark(r, us) {
-    if (us) return '<span class="st__logo st__logo--us"><img src="assets/img/brand/mask.webp" alt="" width="18" height="24"></span>';
+    if (us) return '<span class="st__logo st__logo--us"><img src="assets/img/brand/mask.webp?v=3" alt="" width="18" height="24"></span>';
     const id = String(r.logo || "").replace(/[^a-z0-9]/gi, "");
     const initial = `<b aria-hidden="true">${esc(String(r.team).trim().charAt(0).toUpperCase())}</b>`;
     return `<span class="st__logo">${initial}${id ? `<img src="assets/img/teams/${id}.png" alt="" width="26" height="26" loading="lazy" onerror="this.remove()">` : ""}</span>`;
@@ -998,7 +998,7 @@
         </div>
       </div>
       <div class="nm__vs">
-        <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
+        <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
         <div class="nl__score"><span class="nl__num" aria-label="${win ? "Win" : "Loss"} ${esc(g.us)} to ${esc(g.them)}"><b class="${win ? "w" : ""}">${esc(g.us)}</b><i>–</i><b class="${win ? "" : "w"}">${esc(g.them)}</b></span></div>
         <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${!m.opponent || /^tb[ad]$/i.test(m.opponent) ? "?" : esc(String(m.opponent).charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
       </div>
@@ -1074,7 +1074,7 @@
           </div>
         </div>
         <div class="nm__vs">
-          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
+          <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
           ${series ? `<div class="nl__score"><span class="nl__num" aria-label="Series ${series[0]} to ${series[1]}"><b class="${series[0] >= series[1] ? "w" : ""}">${series[0]}</b><i>–</i><b class="${series[1] >= series[0] ? "w" : ""}">${series[1]}</b></span></div>` : `<span class="nm__x">VS</span>`}
           ${m.opponents && m.opponents.length > 1 ? duoTeam(m) : `<div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${!m.opponent || /^tb[ad]$/i.test(m.opponent) ? "?" : esc(String(m.opponent).charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentNote ? `<span class="nm__nat">${esc(m.opponentNote)}</span>` : ""}${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>`}
         </div>

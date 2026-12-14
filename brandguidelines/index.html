@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brand guidelines — MASQ Gaming</title>
-  <meta name="description" content="How to use the MASQ Gaming name, logo, mask, colours and typography. Any use of the MASQ brand requires approval from MASQ Gaming.">
+  <meta name="description" content="How to use the MASQ Gaming name, the MASQ logo, the MASQ GAMING wordmark and our colours. Any use of the MASQ brand requires approval from MASQ Gaming.">
   <meta name="theme-color" content="#070707">
   <link rel="canonical" href="https://masqgaming.com/brandguidelines/">
   <meta property="og:site_name" content="MASQ Gaming">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://masqgaming.com/brandguidelines/">
   <meta property="og:image" content="https://masqgaming.com/assets/img/brand/og.jpg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-192.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-192.png?v=3">
   <link rel="apple-touch-icon" href="../assets/img/brand/icon-180.png">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <style>
@@ -52,7 +52,7 @@
     /* hero */
     .hero { padding: clamp(70px, 10vw, 130px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
     .hero::after { content: ""; position: absolute; right: -6%; top: 50%; width: min(46vw, 560px); aspect-ratio: 748 / 1000; transform: translateY(-50%);
-      background: url("../assets/img/brand/mask.webp") center / contain no-repeat; opacity: .07; filter: grayscale(1); pointer-events: none; }
+      background: url("../assets/img/brand/mask.webp?v=3") center / contain no-repeat; opacity: .07; filter: grayscale(1); pointer-events: none; }
     .eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 12px var(--f-sub); letter-spacing: .28em; text-transform: uppercase; color: var(--grey-1); }
     .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
     h1 { margin: 18px 0 20px; font: 400 clamp(64px, 11vw, 150px)/.92 var(--f-title); text-transform: uppercase;
@@ -94,6 +94,12 @@
     .rule p { margin: 0; color: var(--grey-1); font-size: 15px; }
     .rule strong { font: 400 34px/1 var(--f-num); color: #fff; display: block; margin-bottom: 6px; }
 
+    .which { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .which__item { display: flex; align-items: center; gap: 24px; padding: 24px 26px; border: 1px solid var(--line); border-top: 3px solid var(--red); background: var(--bg-2); }
+    .which__logo { height: 70px; width: auto; flex: none; }
+    .which__word { width: 110px; flex: none; }
+    .which h3 { margin: 0 0 6px; font: 700 13px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; }
+    .which__use { margin: 0; color: var(--grey-1); font-size: 15px; }
     .space { position: relative; display: grid; place-items: center; height: 260px; background: #0a0a0b; }
     .space .box { position: relative; padding: 34px; border: 1px dashed rgba(255,42,31,.7); }
     .space .box img { width: 170px; }
@@ -168,7 +174,7 @@
       .g3, .steps, .voice { grid-template-columns: 1fr; }
       .swatches, .misuse { grid-template-columns: repeat(2, 1fr); }
       .face { grid-template-columns: 1fr; gap: 12px; }
-      .dd, .rules, .g2 { grid-template-columns: 1fr; }
+      .dd, .rules, .g2, .which { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .notice { grid-template-columns: 1fr; padding: 24px 22px 24px 26px; gap: 12px; }
@@ -182,7 +188,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../" aria-label="MASQ Gaming home">
-        <img src="../assets/img/brand/mask.webp" alt="" width="26" height="35">
+        <img src="../assets/img/brand/mask.webp?v=3" alt="" width="26" height="35">
         <img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming" width="86" height="45">
       </a>
       <nav aria-label="On this page">
@@ -200,13 +206,13 @@
       <div class="wrap">
         <p class="eyebrow">MASQ Gaming · Brand</p>
         <h1>Brand<br>guidelines</h1>
-        <p class="lede">How the MASQ Gaming name, logo, mask and colours are used, so the brand looks the same wherever it appears.</p>
+        <p class="lede">How the MASQ Gaming name, the MASQ logo, the MASQ GAMING wordmark and our colours are used, so the brand looks the same wherever it appears.</p>
 
         <div class="notice" role="note" id="approval-required">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm0 4.6L19.5 19h-15L12 6.6zM11 10v4.5h2V10h-2zm0 6v2h2v-2h-2z"/></svg>
           <div>
             <h2>Any use of our brand requires approval</h2>
-            <p><b>The MASQ Gaming name, logo, mask, player images and other brand assets may only be used with written approval from MASQ Gaming.</b> This applies to partners, sponsors, media, tournament organisers, content creators and fans alike. Send your request to us before anything is published. See <a href="#approval">how to request approval</a>.</p>
+            <p><b>The MASQ Gaming name, the MASQ logo, the MASQ GAMING wordmark, player images and other brand assets may only be used with written approval from MASQ Gaming.</b> This applies to partners, sponsors, media, tournament organisers, content creators and fans alike. Send your request to us before anything is published. See <a href="#approval">how to request approval</a>.</p>
           </div>
         </div>
       </div>
@@ -218,38 +224,48 @@
         <div class="head">
           <div>
             <h2>Logo</h2>
-            <p>The MASQ identity has three parts: the wordmark, the mask and the two together. Use them as supplied. Never redraw, rebuild or recreate them.</p>
+            <p>The MASQ identity has three parts: the MASQ logo, the MASQ GAMING wordmark and the two together. Use them as supplied. Never redraw, rebuild or recreate them.</p>
           </div>
         </div>
         <div class="grid g3">
           <figure class="tile">
             <div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming wordmark in white" style="width:230px"></div>
-            <figcaption><b>Primary wordmark</b><span>White on black or dark backgrounds. The default choice.</span></figcaption>
+            <figcaption><b>MASQ GAMING wordmark</b><span>White on black or dark backgrounds. For official announcements.</span></figcaption>
           </figure>
           <figure class="tile">
             <div class="stage"><img src="../assets/img/brand/logo-grey.webp" alt="MASQ Gaming wordmark in steel grey" style="width:230px"></div>
-            <figcaption><b>Steel wordmark</b><span>Steel grey for secondary placements on dark backgrounds.</span></figcaption>
+            <figcaption><b>Steel wordmark</b><span>The MASQ GAMING wordmark in steel grey, for secondary placements on dark backgrounds.</span></figcaption>
           </figure>
           <figure class="tile">
-            <div class="stage"><img src="../assets/img/brand/mask.webp" alt="The MASQ mask" style="height:190px"></div>
-            <figcaption><b>The mask</b><span>Our symbol. For avatars, icons and small spaces where the wordmark won't read.</span></figcaption>
+            <div class="stage"><img src="../assets/img/brand/mask.webp?v=3" alt="The MASQ logo" style="height:190px"></div>
+            <figcaption><b>MASQ logo</b><span>Our symbol. For gameday graphics, overlays, avatars and icons.</span></figcaption>
           </figure>
         </div>
         <div class="grid g2" style="margin-top:16px">
           <figure class="tile">
             <div class="stage" style="gap:18px;display:flex;justify-content:center;align-items:center">
-              <img src="../assets/img/brand/mask.webp" alt="" style="height:120px"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming mask and wordmark lock-up" style="width:210px">
+              <img src="../assets/img/brand/mask.webp?v=3" alt="" style="height:120px"><img src="../assets/img/brand/logo-white.webp" alt="MASQ logo and MASQ GAMING wordmark lock-up" style="width:210px">
             </div>
-            <figcaption><b>Lock-up</b><span>Mask to the left of the wordmark. Keep the spacing and proportions as shown.</span></figcaption>
+            <figcaption><b>Lock-up</b><span>The MASQ logo to the left of the MASQ GAMING wordmark. Keep the spacing and proportions as shown.</span></figcaption>
           </figure>
           <figure class="tile">
             <div class="space"><div class="box"><i class="t">X</i><i class="l">X</i><img src="../assets/img/brand/logo-white.webp" alt="Clear space around the wordmark"></div></div>
             <figcaption><b>Clear space</b><span>Keep free space around the logo of at least X, the height of the letter M in MASQ. No text, graphics or edges inside it.</span></figcaption>
           </figure>
         </div>
+        <div class="which">
+          <div class="which__item">
+            <img src="../assets/img/brand/mask.webp?v=3" alt="" class="which__logo">
+            <div><h3>MASQ logo</h3><p class="which__use">Gameday graphics, stream overlays, match and score graphics, and social posts around our games.</p></div>
+          </div>
+          <div class="which__item">
+            <img src="../assets/img/brand/logo-white.webp" alt="" class="which__word">
+            <div><h3>MASQ GAMING wordmark</h3><p class="which__use">Official announcements: roster news, partnerships and sponsors, statements and press releases.</p></div>
+          </div>
+        </div>
         <div class="rules">
           <div class="rule"><strong>120 px</strong><h3>Minimum wordmark width</h3><p>On screen. In print, no smaller than 30 mm wide.</p></div>
-          <div class="rule"><strong>24 px</strong><h3>Minimum mask height</h3><p>On screen. In print, no smaller than 8 mm high.</p></div>
+          <div class="rule"><strong>24 px</strong><h3>Minimum MASQ logo height</h3><p>On screen. In print, no smaller than 8 mm high.</p></div>
         </div>
       </div>
     </section>
@@ -266,7 +282,7 @@
         <div class="swatches">
           <div class="sw"><div class="chip" style="background:#070707"></div><div class="meta"><b>MASQ Black</b><code>#070707</code><span>Main background</span></div></div>
           <div class="sw"><div class="chip" style="background:#151517"></div><div class="meta"><b>Graphite</b><code>#151517</code><span>Panels and cards</span></div></div>
-          <div class="sw"><div class="chip" style="background:#f3f3f2"></div><div class="meta"><b>Mask White</b><code>#F3F3F2</code><span>Logo, headlines, text</span></div></div>
+          <div class="sw"><div class="chip" style="background:#f3f3f2"></div><div class="meta"><b>MASQ White</b><code>#F3F3F2</code><span>Logo, headlines, text</span></div></div>
           <div class="sw"><div class="chip" style="background:#e10a0a"></div><div class="meta"><b>MASQ Red</b><code>#E10A0A</code><span>Accent and calls to action</span></div></div>
           <div class="sw"><div class="chip" style="background:#b7babd"></div><div class="meta"><b>Steel Light</b><code>#B7BABD</code><span>Body text on black</span></div></div>
           <div class="sw"><div class="chip" style="background:#8d9093"></div><div class="meta"><b>Steel</b><code>#8D9093</code><span>Labels, secondary text</span></div></div>
@@ -287,6 +303,7 @@
         <div class="dd">
           <div class="do"><h3><i>✓</i>Do</h3><ul>
             <li>Use the official files supplied by MASQ Gaming</li>
+            <li>Use the MASQ logo for gameday graphics and overlays, and the MASQ GAMING wordmark for official announcements</li>
             <li>Place the logo on black or dark, calm backgrounds</li>
             <li>Keep the clear space and minimum sizes</li>
             <li>Write the name as MASQ or MASQ Gaming, with MASQ in capitals</li>
@@ -294,12 +311,12 @@
           </ul></div>
           <div class="dont"><h3><i>✕</i>Don't</h3><ul>
             <li>Use any part of the brand without written approval</li>
-            <li>Stretch, squash, rotate or crop the logo or mask</li>
+            <li>Stretch, squash, rotate or crop the MASQ logo or the wordmark</li>
             <li>Recolour it, add shadows, glows, outlines or other effects</li>
             <li>Place it on busy photos or backgrounds with poor contrast</li>
             <li>Combine it with other logos, or imply a partnership or endorsement, without approval</li>
             <li>Use it on merchandise, in ads or for anything sold or monetised without approval</li>
-            <li>Alter the mask, its crack or the player images</li>
+            <li>Alter the MASQ logo, its crack or the player images</li>
           </ul></div>
         </div>
         <div class="misuse" aria-label="Examples of incorrect logo use">
