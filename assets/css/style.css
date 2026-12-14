@@ -1155,3 +1155,14 @@ body.is-live .tw-link { color: var(--white); }
   .nm__duo-name b { font-size: 24px !important; }
   .nm__crest--sm { width: 58px !important; }
 }
+
+/* nav: keep every link on one line; switch to the menu button before the links run out of room */
+.nav__links { gap: 20px; }
+.nav__links a { white-space: nowrap; flex: none; letter-spacing: .13em; }
+.nav__cta { white-space: nowrap; flex: none; }
+.nav__brand, .nav__brand img { flex: none; }
+@media (max-width: 1500px) { .nav__socials { display: none; } }
+@media (max-width: 1340px) {
+  .nav__links, .nav__cta, .nav__socials { display: none; }
+  .nav__toggle { display: block; }
+}

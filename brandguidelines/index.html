@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand guidelines — MASQ Gaming</title>
+  <meta name="description" content="How to use the MASQ Gaming name, logo, mask, colours and typography. Any use of the MASQ brand requires approval from MASQ Gaming.">
+  <meta name="theme-color" content="#070707">
+  <link rel="canonical" href="https://masqgaming.com/brandguidelines/">
+  <meta property="og:site_name" content="MASQ Gaming">
+  <meta property="og:title" content="MASQ Gaming — Brand guidelines">
+  <meta property="og:description" content="Logo, colours, typography and usage rules for the MASQ Gaming brand. Any use requires approval.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://masqgaming.com/brandguidelines/">
+  <meta property="og:image" content="https://masqgaming.com/assets/img/brand/og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="../assets/img/brand/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #070707; --bg-2: #0e0e0f; --bg-3: #151517;
+      --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+      --grey-1: #b7babd; --grey-2: #8d9093; --grey-3: #5f6265; --white: #f3f3f2;
+      --red: #e10a0a; --red-2: #ff2a1f;
+      --f-title: "Anton", Impact, "Arial Narrow", sans-serif;
+      --f-sub: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+      --f-h2: "Russo One", "Jost", system-ui, sans-serif;
+      --f-num: "Teko", "Anton", sans-serif;
+      --steel: linear-gradient(180deg, #b4b7ba 0%, #8b8e91 55%, #6c6f72 100%);
+      --wrap: 1180px; --pad: clamp(20px, 4vw, 48px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--white); font: 400 17px/1.6 var(--f-sub); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img:first-child { width: 26px; }
+    .brand img:last-child { width: 86px; }
+    .top nav { display: flex; gap: 26px; margin-left: auto; }
+    .top nav a { font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-1); text-decoration: none; }
+    .top nav a:hover { color: #fff; }
+    .back { font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 11px 18px; border: 1px solid var(--line-2); }
+    .back:hover { border-color: var(--red); }
+
+    /* hero */
+    .hero { padding: clamp(70px, 10vw, 130px) 0 clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -6%; top: 50%; width: min(46vw, 560px); aspect-ratio: 748 / 1000; transform: translateY(-50%);
+      background: url("../assets/img/brand/mask.webp") center / contain no-repeat; opacity: .07; filter: grayscale(1); pointer-events: none; }
+    .eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 12px var(--f-sub); letter-spacing: .28em; text-transform: uppercase; color: var(--grey-1); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    h1 { margin: 18px 0 20px; font: 400 clamp(64px, 11vw, 150px)/.92 var(--f-title); text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 0%, #cfd1d3 60%, #8b8e91 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { max-width: 60ch; margin: 0; color: var(--grey-1); font-size: 19px; }
+
+    /* approval notice */
+    .notice { position: relative; margin-top: 40px; padding: 28px 32px 28px 36px; background: linear-gradient(90deg, rgba(225,10,10,.16), rgba(225,10,10,.04) 60%, transparent), var(--bg-2);
+      border: 1px solid rgba(225,10,10,.55); display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
+    .notice::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--red); }
+    .notice svg { width: 34px; height: 34px; fill: var(--red-2); margin-top: 4px; }
+    .notice h2 { margin: 0 0 6px; font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--f-title); text-transform: uppercase; letter-spacing: .01em; }
+    .notice p { margin: 0; color: var(--grey-1); max-width: 72ch; }
+    .notice p b { color: #fff; }
+
+    /* sections */
+    section.block { padding: clamp(56px, 7vw, 96px) 0; border-top: 1px solid var(--line); }
+    .head { display: grid; grid-template-columns: 220px 1fr; gap: 30px; margin-bottom: 40px; }
+    .head .num { font: 400 64px/1 var(--f-num); color: var(--grey-3); }
+    .head h2 { margin: 0 0 10px; font: 400 clamp(38px, 4.4vw, 60px)/.95 var(--f-title); text-transform: uppercase; }
+    .head p { margin: 0; color: var(--grey-1); max-width: 64ch; }
+
+    .grid { display: grid; gap: 16px; }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .tile { border: 1px solid var(--line); background: var(--bg-2); }
+    figure { margin: 0; }
+    .stage { height: 260px; display: grid; place-items: center; padding: 34px;
+      background: radial-gradient(60% 70% at 50% 45%, rgba(255,255,255,.06), transparent 70%), #0a0a0b; }
+    .stage img { max-height: 100%; width: auto; }
+    .stage--red { background: var(--red); }
+    figcaption { padding: 16px 20px 18px; border-top: 1px solid var(--line); }
+    figcaption b { display: block; font: 700 13px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; }
+    figcaption span { font-size: 14px; color: var(--grey-2); }
+
+    .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .rule { padding: 22px 24px; border: 1px solid var(--line); background: var(--bg-2); }
+    .rule h3 { margin: 0 0 6px; font: 700 13px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-1); }
+    .rule p { margin: 0; color: var(--grey-1); font-size: 15px; }
+    .rule strong { font: 400 34px/1 var(--f-num); color: #fff; display: block; margin-bottom: 6px; }
+
+    .space { position: relative; display: grid; place-items: center; height: 260px; background: #0a0a0b; }
+    .space .box { position: relative; padding: 34px; border: 1px dashed rgba(255,42,31,.7); }
+    .space .box img { width: 170px; }
+    .space .box i { position: absolute; font: 700 11px var(--f-sub); font-style: normal; letter-spacing: .1em; color: var(--red-2); }
+    .space .box i.t { top: 8px; left: 50%; transform: translateX(-50%); }
+    .space .box i.l { left: 8px; top: 50%; transform: translateY(-50%); }
+
+    /* colours */
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .sw { border: 1px solid var(--line); background: var(--bg-2); }
+    .sw .chip { height: 130px; border-bottom: 1px solid var(--line); }
+    .sw .meta { padding: 14px 18px 16px; }
+    .sw b { display: block; font: 700 13px var(--f-sub); letter-spacing: .16em; text-transform: uppercase; }
+    .sw code { font: 500 14px ui-monospace, "SF Mono", Menlo, monospace; color: var(--grey-1); }
+    .sw span { display: block; margin-top: 4px; font-size: 13px; color: var(--grey-2); }
+    .sw--wide { grid-column: span 2; }
+
+    /* type */
+    .type { display: grid; gap: 16px; }
+    .face { display: grid; grid-template-columns: 240px 1fr; gap: 30px; align-items: center; padding: 26px 28px; border: 1px solid var(--line); background: var(--bg-2); }
+    .face b { display: block; font: 700 13px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; }
+    .face span { font-size: 14px; color: var(--grey-2); }
+    .face .sample { font-size: clamp(30px, 4vw, 54px); line-height: 1; color: #fff; overflow-wrap: anywhere; }
+
+    /* do / don't */
+    .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .dd > div { padding: 26px 28px; border: 1px solid var(--line); background: var(--bg-2); }
+    .dd ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+    .dd h3 { margin: 0 0 6px; font: 400 28px/1 var(--f-title); text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+    .dd h3 i { width: 26px; height: 26px; display: grid; place-items: center; font: 700 15px var(--f-sub); font-style: normal; border-radius: 50%; }
+    .dd .do h3 i { background: #f3f3f2; color: #070707; }
+    .dd .dont h3 i { background: var(--red); color: #fff; }
+    .dd .dont { border-color: rgba(225,10,10,.35); }
+    .dd li { color: var(--grey-1); padding-left: 18px; position: relative; }
+    .dd li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 2px; background: var(--grey-3); }
+    .dd .dont li::before { background: var(--red); }
+    .misuse { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .misuse figure { margin: 0; border: 1px solid var(--line); background: var(--bg-2); }
+    .misuse .stage { height: 160px; padding: 26px; position: relative; overflow: hidden; }
+    .misuse .stage::after { content: ""; position: absolute; inset: 0; background:
+      linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(225,10,10,.85) 50%, transparent calc(50% + 1.5px)); }
+    .misuse img { width: 150px; }
+
+    /* voice */
+    .voice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .voice div { padding: 24px 26px; border: 1px solid var(--line); background: var(--bg-2); }
+    .voice h3 { margin: 0 0 8px; font: 700 13px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-1); }
+    .voice p { margin: 0; font: 400 30px/1.1 var(--f-num); letter-spacing: .02em; }
+    .voice small { display: block; margin-top: 6px; color: var(--grey-2); font-size: 14px; }
+
+    /* approval process */
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .steps li { list-style: none; counter-increment: s; padding: 26px 28px; border: 1px solid var(--line); background: var(--bg-2); }
+    .steps li::before { content: counter(s, decimal-leading-zero); display: block; font: 400 46px/1 var(--f-num); color: var(--red-2); margin-bottom: 10px; }
+    .steps b { display: block; font: 700 14px var(--f-sub); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+    .steps p { margin: 0; color: var(--grey-1); font-size: 15px; }
+    .steps { padding: 0; margin: 0; }
+    .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; font: 700 13px var(--f-sub); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--line-2); }
+    .btn--red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn--red:hover { background: var(--red-2); }
+    .btn:not(.btn--red):hover { border-color: #fff; }
+
+    footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--grey-2); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+    @media (max-width: 980px) {
+      .top nav { display: none; }
+      .back { margin-left: auto; }
+      .head { grid-template-columns: 1fr; gap: 8px; }
+      .head .num { font-size: 44px; }
+      .g3, .steps, .voice { grid-template-columns: 1fr; }
+      .swatches, .misuse { grid-template-columns: repeat(2, 1fr); }
+      .face { grid-template-columns: 1fr; gap: 12px; }
+      .dd, .rules, .g2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .notice { grid-template-columns: 1fr; padding: 24px 22px 24px 26px; gap: 12px; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+      .sw--wide { grid-column: span 2; }
+      .stage { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="MASQ Gaming home">
+        <img src="../assets/img/brand/mask.webp" alt="" width="26" height="35">
+        <img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming" width="86" height="45">
+      </a>
+      <nav aria-label="On this page">
+        <a href="#logo">Logo</a>
+        <a href="#colour">Colour</a>
+        <a href="#type">Typography</a>
+        <a href="#usage">Usage</a>
+        <a href="#approval">Approval</a>
+      </nav>
+      <a class="back" href="../">Back to site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">MASQ Gaming · Brand</p>
+        <h1>Brand<br>guidelines</h1>
+        <p class="lede">How the MASQ Gaming name, logo, mask, colours and type are used, so the brand looks the same wherever it appears.</p>
+
+        <div class="notice" role="note" id="approval-required">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm0 4.6L19.5 19h-15L12 6.6zM11 10v4.5h2V10h-2zm0 6v2h2v-2h-2z"/></svg>
+          <div>
+            <h2>Any use of our brand requires approval</h2>
+            <p><b>The MASQ Gaming name, logo, mask, player images and other brand assets may only be used with written approval from MASQ Gaming.</b> This applies to partners, sponsors, media, tournament organisers, content creators and fans alike. Send your request to us before anything is published. See <a href="#approval">how to request approval</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 LOGO -->
+    <section class="block" id="logo">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">01</div>
+          <div>
+            <h2>Logo</h2>
+            <p>The MASQ identity has three parts: the wordmark, the mask and the two together. Use them as supplied. Never redraw, rebuild or recreate them.</p>
+          </div>
+        </div>
+        <div class="grid g3">
+          <figure class="tile">
+            <div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming wordmark in white" style="width:230px"></div>
+            <figcaption><b>Primary wordmark</b><span>White on black or dark backgrounds. The default choice.</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="stage"><img src="../assets/img/brand/logo-grey.webp" alt="MASQ Gaming wordmark in steel grey" style="width:230px"></div>
+            <figcaption><b>Steel wordmark</b><span>Steel grey for secondary placements on dark backgrounds.</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="stage"><img src="../assets/img/brand/mask.webp" alt="The MASQ mask" style="height:190px"></div>
+            <figcaption><b>The mask</b><span>Our symbol. For avatars, icons and small spaces where the wordmark won't read.</span></figcaption>
+          </figure>
+        </div>
+        <div class="grid g2" style="margin-top:16px">
+          <figure class="tile">
+            <div class="stage" style="gap:18px;display:flex;justify-content:center;align-items:center">
+              <img src="../assets/img/brand/mask.webp" alt="" style="height:120px"><img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming mask and wordmark lock-up" style="width:210px">
+            </div>
+            <figcaption><b>Lock-up</b><span>Mask to the left of the wordmark. Keep the spacing and proportions as shown.</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="space"><div class="box"><i class="t">X</i><i class="l">X</i><img src="../assets/img/brand/logo-white.webp" alt="Clear space around the wordmark"></div></div>
+            <figcaption><b>Clear space</b><span>Keep free space around the logo of at least X, the height of the letter M in MASQ. No text, graphics or edges inside it.</span></figcaption>
+          </figure>
+        </div>
+        <div class="rules">
+          <div class="rule"><strong>120 px</strong><h3>Minimum wordmark width</h3><p>On screen. In print, no smaller than 30 mm wide.</p></div>
+          <div class="rule"><strong>24 px</strong><h3>Minimum mask height</h3><p>On screen. In print, no smaller than 8 mm high.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 COLOUR -->
+    <section class="block" id="colour">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">02</div>
+          <div>
+            <h2>Colour</h2>
+            <p>MASQ is black and steel first. Red is the accent, used sparingly for emphasis, live moments and calls to action.</p>
+          </div>
+        </div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#070707"></div><div class="meta"><b>MASQ Black</b><code>#070707</code><span>Main background</span></div></div>
+          <div class="sw"><div class="chip" style="background:#151517"></div><div class="meta"><b>Graphite</b><code>#151517</code><span>Panels and cards</span></div></div>
+          <div class="sw"><div class="chip" style="background:#f3f3f2"></div><div class="meta"><b>Mask White</b><code>#F3F3F2</code><span>Logo, headlines, text</span></div></div>
+          <div class="sw"><div class="chip" style="background:#e10a0a"></div><div class="meta"><b>MASQ Red</b><code>#E10A0A</code><span>Accent and calls to action</span></div></div>
+          <div class="sw"><div class="chip" style="background:#b7babd"></div><div class="meta"><b>Steel Light</b><code>#B7BABD</code><span>Body text on black</span></div></div>
+          <div class="sw"><div class="chip" style="background:#8d9093"></div><div class="meta"><b>Steel</b><code>#8D9093</code><span>Labels, secondary text</span></div></div>
+          <div class="sw sw--wide"><div class="chip" style="background:linear-gradient(180deg,#b4b7ba 0%,#8b8e91 55%,#6c6f72 100%)"></div><div class="meta"><b>Steel gradient</b><code>#B4B7BA → #8B8E91 → #6C6F72</code><span>Large headlines only, top to bottom</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 TYPE -->
+    <section class="block" id="type">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">03</div>
+          <div>
+            <h2>Typography</h2>
+            <p>Four typefaces, each with one job. All are free Google Fonts.</p>
+          </div>
+        </div>
+        <div class="type">
+          <div class="face"><div><b>Anton</b><span>Headlines. Always uppercase, tight leading.</span></div><div class="sample" style="font-family:var(--f-title);text-transform:uppercase">Behind the MASQ.</div></div>
+          <div class="face"><div><b>Russo One</b><span>Section titles and short display lines.</span></div><div class="sample" style="font-family:var(--f-h2);font-size:clamp(26px,3.2vw,42px)">The organisation</div></div>
+          <div class="face"><div><b>Jost</b><span>Body text, labels and buttons. Labels in bold uppercase with wide letter spacing.</span></div><div class="sample" style="font-family:var(--f-sub);font-size:clamp(20px,2.2vw,28px);line-height:1.3">A Danish CS2 organisation built on the discipline of traditional professional sport.<br><span style="font:700 13px var(--f-sub);letter-spacing:.24em;text-transform:uppercase;color:var(--grey-1)">Next match · Best of 3</span></div></div>
+          <div class="face"><div><b>Teko</b><span>Numbers: scores, stats, times and prize money.</span></div><div class="sample" style="font-family:var(--f-num)">13 – 11 · 20:00 CET · $2,500</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 USAGE -->
+    <section class="block" id="usage">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">04</div>
+          <div>
+            <h2>Usage</h2>
+            <p>Approved uses still follow these rules.</p>
+          </div>
+        </div>
+        <div class="dd">
+          <div class="do"><h3><i>✓</i>Do</h3><ul>
+            <li>Use the official files supplied by MASQ Gaming</li>
+            <li>Place the logo on black or dark, calm backgrounds</li>
+            <li>Keep the clear space and minimum sizes</li>
+            <li>Write the name as MASQ or MASQ Gaming, with MASQ in capitals</li>
+            <li>Tag @MASQ_CS2 and use #MASQon when posting about us</li>
+          </ul></div>
+          <div class="dont"><h3><i>✕</i>Don't</h3><ul>
+            <li>Use any part of the brand without written approval</li>
+            <li>Stretch, squash, rotate or crop the logo or mask</li>
+            <li>Recolour it, add shadows, glows, outlines or other effects</li>
+            <li>Place it on busy photos or backgrounds with poor contrast</li>
+            <li>Combine it with other logos, or imply a partnership or endorsement, without approval</li>
+            <li>Use it on merchandise, in ads or for anything sold or monetised without approval</li>
+            <li>Alter the mask, its crack or the player images</li>
+          </ul></div>
+        </div>
+        <div class="misuse" aria-label="Examples of incorrect logo use">
+          <figure><div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="Stretched logo" style="transform:scaleX(1.5)"></div><figcaption><b>No stretching</b></figcaption></figure>
+          <figure><div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="Rotated logo" style="transform:rotate(-14deg)"></div><figcaption><b>No rotating</b></figcaption></figure>
+          <figure><div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="Recoloured logo" style="filter:sepia(1) saturate(6) hue-rotate(160deg)"></div><figcaption><b>No recolouring</b></figcaption></figure>
+          <figure><div class="stage"><img src="../assets/img/brand/logo-white.webp" alt="Logo with a glow effect" style="filter:drop-shadow(0 0 10px #e10a0a) drop-shadow(0 0 4px #e10a0a)"></div><figcaption><b>No effects</b></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 VOICE -->
+    <section class="block" id="voice">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">05</div>
+          <div>
+            <h2>Name and handles</h2>
+            <p>How to refer to us.</p>
+          </div>
+        </div>
+        <div class="voice">
+          <div><h3>Name</h3><p>MASQ Gaming</p><small>MASQ for short. Never "Masq" or "Mask Gaming".</small></div>
+          <div><h3>Handle</h3><p>@MASQ_CS2</p><small>On X and Instagram</small></div>
+          <div><h3>Hashtag</h3><p>#MASQon</p><small>Use on all posts about the team</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 APPROVAL -->
+    <section class="block" id="approval">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">06</div>
+          <div>
+            <h2>Requesting approval</h2>
+            <p>Any use of the MASQ Gaming brand requires our approval before it is published. Approval covers the specific use you describe. A new use needs a new approval.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><b>Contact us</b><p>Message MASQ Gaming on X or reach our CCO or CEO directly.</p></li>
+          <li><b>Describe the use</b><p>Tell us who you are, where and how the brand will appear, for how long, and send a draft or mock-up.</p></li>
+          <li><b>Wait for written approval</b><p>Publish only once you have our written approval. We will supply the official files.</p></li>
+        </ol>
+        <div class="cta">
+          <a class="btn btn--red" href="https://x.com/MASQ_CS2" target="_blank" rel="noopener">Message @MASQ_CS2</a>
+          <a class="btn" href="https://x.com/knumcs" target="_blank" rel="noopener">Contact our CCO</a>
+          <a class="btn" href="https://x.com/daniel_schouw" target="_blank" rel="noopener">Contact our CEO</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© MASQ Gaming. All brand assets belong to MASQ Gaming. Any use requires approval.</span>
+      <a href="../">masqgaming.com</a>
+    </div>
+  </footer>
+</body>
+</html>
