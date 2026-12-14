@@ -960,7 +960,7 @@
     const next = v === "next";
     $("#nm").hidden = !next; $("#nl").hidden = next;
     [["#tab-next", next], ["#tab-last", !next]].forEach(([sel, on]) => { const b = $(sel); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    $("#next-title").textContent = next ? "Game day" : "Last game";
+    $("#next-title").textContent = next ? "Next game" : "Last game";
   }
   $("#tab-next") && $("#tab-next").addEventListener("click", () => setMatchView("next"));
   $("#tab-last") && $("#tab-last").addEventListener("click", () => setMatchView("last"));
