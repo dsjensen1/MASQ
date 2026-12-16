@@ -940,7 +940,7 @@
   const streamIcon = (u) => /kick\.com/i.test(u || "") ? KICK_ICON : /twitch\.tv/i.test(u || "") ? TW_ICON : "";
   // two possible opponents (e.g. "loser of" a match still to be played): both crests, both names
   const duoTeam = (m) => {
-    const crest = (o) => `<span class="nm__crest nm__crest--sm">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="110" height="104">` : `<b>${esc(String(o.name).charAt(0).toUpperCase())}</b>`}</span>`;
+    const crest = (o) => `<span class="nm__crest nm__crest--sm">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="110" height="104">` : `<b>?</b>`}</span>`;
     const line = (o) => `<span class="nm__duo-name"><b>${esc(o.name)}</b>${o.flag ? `<i class="flag flag--${esc(o.flag)}" title="${esc(o.country || "")}"></i>` : ""}</span>`;
     const [a, b] = m.opponents;
     return `<div class="nm__team nm__team--r nm__team--duo"><span class="nm__duo-crests">${crest(a)}${crest(b)}</span><div>${line(a)}<span class="nm__duo-or">or</span>${line(b)}${m.opponentNote ? `<span class="nm__nat">${esc(m.opponentNote)}</span>` : ""}</div></div>`;
@@ -1000,7 +1000,7 @@
       <div class="nm__vs">
         <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
         <div class="nl__score"><span class="nl__num" aria-label="${win ? "Win" : "Loss"} ${esc(g.us)} to ${esc(g.them)}"><b class="${win ? "w" : ""}">${esc(g.us)}</b><i>–</i><b class="${win ? "" : "w"}">${esc(g.them)}</b></span></div>
-        <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${!m.opponent || /^tb[ad]$/i.test(m.opponent) ? "?" : esc(String(m.opponent).charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
+        <div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>?</b>`}</span><div><b>${esc(m.opponent || "")}</b>${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>
       </div>
       <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
       <div class="nm__bar">
@@ -1091,7 +1091,7 @@
         <div class="nm__vs">
           <div class="nm__team"><span class="nm__crest nm__crest--us"><img src="assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></span><div><b>MASQ</b><span class="nm__nat"><i class="flag flag--dk"></i>Denmark</span></div></div>
           ${series ? `<div class="nl__score"><span class="nl__num" aria-label="Series ${series[0]} to ${series[1]}"><b class="${series[0] >= series[1] ? "w" : ""}">${series[0]}</b><i>–</i><b class="${series[1] >= series[0] ? "w" : ""}">${series[1]}</b></span></div>` : `<span class="nm__x">VS</span>`}
-          ${m.opponents && m.opponents.length > 1 ? duoTeam(m) : `<div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>${!m.opponent || /^tb[ad]$/i.test(m.opponent) ? "?" : esc(String(m.opponent).charAt(0))}</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentNote ? `<span class="nm__nat">${esc(m.opponentNote)}</span>` : ""}${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>`}
+          ${m.opponents && m.opponents.length > 1 ? duoTeam(m) : `<div class="nm__team nm__team--r"><span class="nm__crest">${m.opponentLogo ? `<img src="${esc(m.opponentLogo)}" alt="" width="110" height="83">` : `<b>?</b>`}</span><div><b>${esc(m.opponent || "TBD")}</b>${m.opponentNote ? `<span class="nm__nat">${esc(m.opponentNote)}</span>` : ""}${m.opponentCountry ? `<span class="nm__nat">${m.opponentFlag ? `<i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}${esc(m.opponentCountry)}</span>` : ""}</div></div>`}
         </div>
         <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
         <div class="nm__bar">
