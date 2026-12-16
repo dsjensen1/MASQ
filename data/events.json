@@ -158,7 +158,21 @@
           "stream": "https://kick.com/cct_cs3",
           "sponsor": "barebells",
           "opponentFlag": "by",
-          "opponentCountry": "Belarus"
+          "opponentCountry": "Belarus",
+          "maps": [
+            {
+              "name": "Anubis",
+              "pick": "1wing lab"
+            },
+            {
+              "name": "Nuke",
+              "pick": "MASQ"
+            },
+            {
+              "name": "Inferno",
+              "pick": "Decider"
+            }
+          ]
         }
       ],
       "next": [
