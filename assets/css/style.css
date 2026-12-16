@@ -912,7 +912,7 @@ body.is-live .tw-link { color: var(--white); }
 .prize--big ul { display: grid; grid-template-columns: auto auto; gap: 4px 18px; font-size: 17px; }
 
 /* ---------- tournaments ---------- */
-.events { padding-top: clamp(70px, 8vw, 110px); padding-bottom: 0; }
+.events { padding-top: clamp(70px, 8vw, 110px); padding-bottom: clamp(28px, 3vw, 40px); }
 .ev-list { display: grid; gap: 16px; }
 .ev {
   display: grid; grid-template-columns: 130px 1fr minmax(220px, 300px); gap: 28px; align-items: center;
