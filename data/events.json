@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "tournaments": [
     {
       "id": "prime-circuit-s1",
@@ -165,10 +165,48 @@
         {
           "stage": "Lower bracket R2",
           "time": "2026-12-17T20:00:00+01:00",
-          "dateText": "Thu 17 Dec",
+          "dateText": "Thu 17 Dec · 20:00 or 22:45",
+          "vs": "TravaMonaco",
           "note": "if we win"
+        },
+        {
+          "stage": "Lower bracket R3",
+          "time": "2026-12-18T20:00:00+01:00",
+          "dateText": "Fri 18 Dec · 20:00",
+          "vs": "Borealis, BoysBand or a quarter-final loser",
+          "note": "if we win"
+        },
+        {
+          "stage": "Lower bracket R4",
+          "time": "2026-12-19T20:00:00+01:00",
+          "dateText": "Sat 19 Dec · 20:00 or 22:45",
+          "vs": "a winners' semi-final loser",
+          "note": "if we win"
+        },
+        {
+          "stage": "Lower bracket semi-final",
+          "time": "2026-12-20T22:45:00+01:00",
+          "dateText": "Sun 20 Dec · 22:45",
+          "vs": "the winner of the other lower bracket R4",
+          "note": "if we win"
+        },
+        {
+          "stage": "Lower bracket final",
+          "time": "2026-12-21T20:00:00+01:00",
+          "dateText": "Mon 21 Dec · 20:00",
+          "vs": "the loser of the winners' final",
+          "note": "if we win"
+        },
+        {
+          "stage": "Grand final",
+          "time": "2026-12-21T22:45:00+01:00",
+          "dateText": "Mon 21 Dec · 22:45",
+          "vs": "the winner of the winners' final",
+          "note": "if we win",
+          "final": true
         }
-      ]
+      ],
+      "road": true
     }
   ]
 }

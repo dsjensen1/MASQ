@@ -895,7 +895,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-15","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus"}],"next":[{"stage":"Lower bracket R2","time":"2026-12-17T20:00:00+01:00","dateText":"Thu 17 Dec","note":"if we win"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-16","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus"}],"next":[{"stage":"Lower bracket R2","time":"2026-12-17T20:00:00+01:00","dateText":"Thu 17 Dec · 20:00 or 22:45","vs":"TravaMonaco","note":"if we win"},{"stage":"Lower bracket R3","time":"2026-12-18T20:00:00+01:00","dateText":"Fri 18 Dec · 20:00","vs":"Borealis, BoysBand or a quarter-final loser","note":"if we win"},{"stage":"Lower bracket R4","time":"2026-12-19T20:00:00+01:00","dateText":"Sat 19 Dec · 20:00 or 22:45","vs":"a winners' semi-final loser","note":"if we win"},{"stage":"Lower bracket semi-final","time":"2026-12-20T22:45:00+01:00","dateText":"Sun 20 Dec · 22:45","vs":"the winner of the other lower bracket R4","note":"if we win"},{"stage":"Lower bracket final","time":"2026-12-21T20:00:00+01:00","dateText":"Mon 21 Dec · 20:00","vs":"the loser of the winners' final","note":"if we win"},{"stage":"Grand final","time":"2026-12-21T22:45:00+01:00","dateText":"Mon 21 Dec · 22:45","vs":"the winner of the winners' final","note":"if we win","final":true}],"road":true}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -1017,6 +1017,21 @@
     else setMatchView(nmView);
   }
 
+  // full road through a tournament: played games, the next one, and every round still possible
+  const roadBlock = (t, ms, now) => {
+    let up = false;
+    const steps = ms.map((m) => {
+      const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
+      const cls = done ? "done" : (!up && (up = true)) ? "up" : "";
+      const when = m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`;
+      const opp = m.opponent ? `vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}` : m.vs ? `vs ${esc(m.vs)}` : "";
+      const badge = m.result ? `<i class="road__res road__res--${+m.result.us > +m.result.them ? "w" : "l"}">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</i>`
+        : cls === "up" ? `<i class="road__res road__res--next">Next game</i>` : `<i class="road__res">${esc(m.note || "if we advance")}</i>`;
+      return `<li class="road__step ${cls}${m.final ? " road__step--final" : ""}"><span class="road__dot"></span><small>${esc(m.stage)}</small><b>${when}</b><em>${opp}</em>${badge}</li>`;
+    }).join("");
+    return `<div class="road"><p class="road__title">Road to the grand final</p><ol class="road__list" style="--n:${ms.length}">${steps}</ol></div>`;
+  };
+
   function renderEvents() {
     const now = Date.now(), list = (EVENTS && EVENTS.tournaments) || [];
     // next match: first match not finished yet (start + 3 h) across all tournaments
@@ -1135,7 +1150,7 @@
           <h3>${esc(t.name)}${t.edition ? ` <span>${esc(t.edition)}</span>` : ""}</h3>
           <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
           <p class="ev__meta">${esc(t.format || "")}</p>
-          ${ms.length ? `<ol class="ev__path">${(() => { let up = false; return ms.map((m) => {
+          ${ms.length && !t.road ? `<ol class="ev__path">${(() => { let up = false; return ms.map((m) => {
             const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
             const cls = done ? "done" : (!up && (up = true)) ? "up" : "";
             return `<li class="${cls}"><span>${esc(m.stage)}</span><b>${m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>${esc(m.note || "if we advance")}</em>`}${m.result ? `<em class="ev__res">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</em>` : ""}</li>`;
@@ -1146,6 +1161,7 @@
           </div>
         </div>
         ${prizeBlock(t, true)}
+        ${t.road && ms.length ? roadBlock(t, ms, now) : ""}
       </article>`;
     }).join("");
     evSec.hidden = false;
