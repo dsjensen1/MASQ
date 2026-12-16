@@ -162,7 +162,9 @@
           "maps": [
             {
               "name": "Anubis",
-              "pick": "1wing lab"
+              "pick": "1wing lab",
+              "us": 8,
+              "them": 13
             },
             {
               "name": "Nuke",
