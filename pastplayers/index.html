@@ -79,6 +79,7 @@
     .flag--dk { background: linear-gradient(90deg, transparent 30%, #fff 30%, #fff 42%, transparent 42%), linear-gradient(0deg, transparent 42%, #fff 42%, #fff 58%, transparent 58%), #c8102e; }
     .flag--no { background: linear-gradient(90deg, transparent 27%, #00205b 27%, #00205b 36%, transparent 36%), linear-gradient(0deg, transparent 44%, #00205b 44%, #00205b 56%, transparent 56%), linear-gradient(90deg, transparent 24%, #fff 24%, #fff 39%, transparent 39%), linear-gradient(0deg, transparent 38%, #fff 38%, #fff 62%, transparent 62%), #ba0c2f; }
     .flag--fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
+    .flag--rs { background: linear-gradient(180deg, #c6363c 33.3%, #0c4076 33.3% 66.6%, #fff 66.6%); }
     .flag--gb { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2030%22%3E%3CclipPath%20id%3D%22t%22%3E%3Cpath%20d%3D%22M30%2C15h30v15zv15h-30zh-30v-15zv-15h30z%22/%3E%3C/clipPath%3E%3Cpath%20d%3D%22M0%2C0v30h60v-30z%22%20fill%3D%22%23012169%22/%3E%3Cpath%20d%3D%22M0%2C0%2060%2C30M60%2C0%200%2C30%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M0%2C0%2060%2C30M60%2C0%200%2C30%22%20clip-path%3D%22url%28%23t%29%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M30%2C0v30M0%2C15h60%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22/%3E%3Cpath%20d%3D%22M30%2C0v30M0%2C15h60%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%226%22/%3E%3C/svg%3E") center / cover no-repeat; }
 
     .tables { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -152,14 +153,14 @@
     // who they are and when they were with MASQ (HLTV); stats come from data/former.json (PowerStats), matched by nickname
     const PLAYERS = [
       { id: "joker",   name: "Joker",   flag: "fr", country: "France",  role: "In-game leader", period: "Left Dec 2026", hltv: "https://www.hltv.org/player/25015/joker", photo: "joker" },
-      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud", photo: "davud" },
-      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
-      { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
-      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
-      { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
-      { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
-      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
-      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui", photo: "finui" },
+      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", role: "AWP", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud", photo: "davud" },
+      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", role: "Anchor", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
+      { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  role: "In-game leader", period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
+      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", role: "AWP", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
+      { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", role: "Anchor", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
+      { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", role: "In-game leader", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
+      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", role: "Rifler", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
+      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", role: "In-game leader / AWP", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui", photo: "finui" },
     ];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const num = (v, d) => (v == null || v === 0 || isNaN(+v) ? "–" : (+v).toFixed(d));
@@ -168,7 +169,7 @@
     const card = (p, st) => {
       const masq = (st && st.masq) || [], other = (st && st.other) || [];
       const img = p.photo
-        ? `<img src="../assets/img/former/${p.photo}-sm.webp?v=2" srcset="../assets/img/former/${p.photo}-sm.webp?v=2 440w, ../assets/img/former/${p.photo}.webp?v=2 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
+        ? `<img src="../assets/img/former/${p.photo}-sm.webp?v=3" srcset="../assets/img/former/${p.photo}-sm.webp?v=3 440w, ../assets/img/former/${p.photo}.webp?v=3 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
         : `<div class="ph"><img src="../assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></div>`;
       const rows = [...masq.map((x) => ({ ...x, team: "MASQ" })), ...other]
         .sort((a, b) => parseInt(String(b.season).slice(1)) - parseInt(String(a.season).slice(1)) || (a.team === "MASQ" ? -1 : 1));
