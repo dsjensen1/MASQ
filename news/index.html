@@ -49,6 +49,8 @@
     h1 { margin: 16px 0 18px; font: 400 clamp(64px, 11vw, 150px)/.92 var(--f-title); text-transform: uppercase;
       background: linear-gradient(180deg, #fff 0%, #cfd1d3 60%, #8b8e91 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lede { max-width: 62ch; margin: 0; color: var(--grey-1); font-size: 19px; }
+    .hero__row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .hero__row .back { margin-left: 0; background: rgba(7,7,7,.6); }
     .list { display: grid; gap: 18px; padding-bottom: clamp(60px, 8vw, 110px); }
     .post { position: relative; padding: 30px 34px 30px 38px; border: 1px solid var(--line); background: var(--bg-2); scroll-margin-top: 96px; }
     .post::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
@@ -73,7 +75,6 @@
         <img src="../assets/img/brand/mask.webp?v=3" alt="" width="26" height="35">
         <img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming" width="86" height="45">
       </a>
-      <a class="back" href="../">Back to site</a>
     </div>
   </header>
 
@@ -81,7 +82,7 @@
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">MASQ Gaming · Counter-Strike 2</p>
-        <h1>News</h1>
+        <div class="hero__row"><h1>News</h1><a class="back" href="../">Back to site</a></div>
         <p class="lede">Every announcement from MASQ Gaming, newest first.</p>
       </div>
     </section>
