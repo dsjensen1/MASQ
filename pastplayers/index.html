@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past players — MASQ Gaming</title>
+  <meta name="description" content="Everyone who has played for MASQ Gaming, with their POWER Ligaen stats with MASQ and in other top-tier seasons.">
+  <meta name="theme-color" content="#070707">
+  <link rel="canonical" href="https://masqgaming.com/pastplayers/">
+  <meta property="og:site_name" content="MASQ Gaming">
+  <meta property="og:title" content="MASQ Gaming — Past players">
+  <meta property="og:description" content="Everyone who has worn the MASQ jersey, with their POWER Ligaen stats.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://masqgaming.com/pastplayers/">
+  <meta property="og:image" content="https://masqgaming.com/assets/img/brand/og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/img/brand/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #070707; --bg-2: #0e0e0f; --bg-3: #151517;
+      --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+      --grey-1: #b7babd; --grey-2: #8d9093; --grey-3: #5f6265; --white: #f3f3f2;
+      --red: #e10a0a; --red-2: #ff2a1f;
+      --f-title: "Anton", Impact, "Arial Narrow", sans-serif;
+      --f-sub: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+      --f-num: "Teko", "Anton", sans-serif;
+      --wrap: 1180px; --pad: clamp(20px, 4vw, 48px);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--white); font: 400 17px/1.6 var(--f-sub); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img:first-child { width: 26px; }
+    .brand img:last-child { width: 86px; }
+    .back { margin-left: auto; font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 11px 18px; border: 1px solid var(--line-2); }
+    .back:hover { border-color: var(--red); }
+
+    .hero { padding: clamp(64px, 9vw, 120px) 0 clamp(36px, 5vw, 60px); position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -6%; top: 50%; width: min(42vw, 520px); aspect-ratio: 748 / 1000; transform: translateY(-50%);
+      background: url("../assets/img/brand/mask.webp?v=3") center / contain no-repeat; opacity: .07; filter: grayscale(1); pointer-events: none; }
+    .eyebrow { margin: 0; font: 700 12px var(--f-sub); letter-spacing: .28em; text-transform: uppercase; color: var(--grey-1); }
+    h1 { margin: 16px 0 18px; font: 400 clamp(64px, 11vw, 150px)/.92 var(--f-title); text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 0%, #cfd1d3 60%, #8b8e91 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { max-width: 62ch; margin: 0; color: var(--grey-1); font-size: 19px; }
+
+    .list { display: grid; gap: 18px; padding-bottom: clamp(60px, 8vw, 110px); }
+    .pp { display: grid; grid-template-columns: 260px 1fr; border: 1px solid var(--line); background: var(--bg-2); overflow: hidden; position: relative; }
+    .pp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grey-3); z-index: 2; }
+    .pp__img { position: relative; min-height: 300px; background: radial-gradient(70% 60% at 50% 40%, rgba(255,255,255,.06), transparent 70%), #0a0a0b; border-right: 1px solid var(--line); overflow: hidden; }
+    .pp__img img { position: absolute; left: 50%; top: 0; height: 320px; width: auto; max-width: none; transform: translateX(-50%); filter: grayscale(1) contrast(1.05);
+      -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+    .pp__img .ph { position: absolute; inset: 0; display: grid; place-items: center; }
+    .pp__img .ph img { position: static; transform: none; height: auto; width: 34%; opacity: .5; filter: grayscale(1) brightness(.6); -webkit-mask-image: none; mask-image: none; }
+    .pp__body { padding: 28px 32px 30px; min-width: 0; }
+    .pp__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+    .pp__name { margin: 0; font: 400 clamp(40px, 4.4vw, 60px)/.95 var(--f-title); text-transform: uppercase; }
+    .pp__real { color: var(--grey-1); font-size: 16px; }
+    .pp__meta { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font: 700 12px var(--f-sub); letter-spacing: .16em; text-transform: uppercase; color: var(--grey-2); }
+    .pp__meta .c { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .04em; text-transform: none; font: 500 14px var(--f-sub); color: var(--grey-1); }
+    .pp__meta .now { color: var(--white); }
+    .pp__meta a { color: var(--white); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+    .pp__meta a:hover { border-color: var(--red); }
+    .flag { width: 20px; height: 14px; display: inline-block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+    .flag--dk { background: linear-gradient(90deg, transparent 30%, #fff 30%, #fff 42%, transparent 42%), linear-gradient(0deg, transparent 42%, #fff 42%, #fff 58%, transparent 58%), #c8102e; }
+    .flag--no { background: linear-gradient(90deg, transparent 27%, #00205b 27%, #00205b 36%, transparent 36%), linear-gradient(0deg, transparent 44%, #00205b 44%, #00205b 56%, transparent 56%), linear-gradient(90deg, transparent 24%, #fff 24%, #fff 39%, transparent 39%), linear-gradient(0deg, transparent 38%, #fff 38%, #fff 62%, transparent 62%), #ba0c2f; }
+    .flag--fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
+    .flag--gb { background: linear-gradient(0deg, transparent 42%, #c8102e 42%, #c8102e 58%, transparent 58%), linear-gradient(90deg, transparent 44%, #c8102e 44%, #c8102e 56%, transparent 56%), linear-gradient(0deg, transparent 36%, #fff 36%, #fff 64%, transparent 64%), linear-gradient(90deg, transparent 40%, #fff 40%, #fff 60%, transparent 60%), #012169; }
+
+    .tables { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .tbl h3 { margin: 0 0 8px; font: 700 11px var(--f-sub); letter-spacing: .22em; text-transform: uppercase; color: var(--grey-1); }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+    th { text-align: left; padding: 8px 10px; font: 700 10px var(--f-sub); letter-spacing: .16em; text-transform: uppercase; color: var(--grey-3); border-bottom: 1px solid var(--line); }
+    td:first-child, th:first-child { white-space: nowrap; }
+    td { padding: 9px 10px; font-size: 14px; color: var(--grey-1); border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    td.n, th.n { text-align: right; }
+    td.n { font: 500 19px/1 var(--f-num); color: #fff; }
+    td small { color: var(--grey-3); font-size: 12px; }
+    .none { margin: 0; padding: 12px 14px; border: 1px dashed var(--line-2); color: var(--grey-2); font-size: 14px; }
+    .note { margin: 6px 0 0; font-size: 13px; color: var(--grey-3); }
+    .src { margin: 0 0 18px; font-size: 13px; color: var(--grey-2); }
+    .src a { color: var(--grey-1); }
+
+    footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--grey-2); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+    @media (max-width: 980px) { .tables { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .pp { grid-template-columns: 1fr; }
+      .pp__img { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .pp__body { padding: 22px 20px 24px; }
+      th, td { padding: 8px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="MASQ Gaming home">
+        <img src="../assets/img/brand/mask.webp?v=3" alt="" width="26" height="35">
+        <img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming" width="86" height="45">
+      </a>
+      <a class="back" href="../#roster">Current roster</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">MASQ Gaming · Counter-Strike 2</p>
+        <h1>Past<br>players</h1>
+        <p class="lede">Everyone who has worn the MASQ jersey, with their POWER Ligaen numbers for MASQ and for other teams in the top tier.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="src" id="src">Stats from <a href="https://powerstats.dk/" target="_blank" rel="noopener">PowerStats.dk</a>. Player history from <a href="https://www.hltv.org/team/13763/masq" target="_blank" rel="noopener">HLTV</a>.</p>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© MASQ Gaming</span>
+      <a href="../">masqgaming.com</a>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+    // who they are and when they were with MASQ (HLTV); stats come from data/former.json (PowerStats), matched by nickname
+    const PLAYERS = [
+      { id: "joker",   name: "Joker",   flag: "fr", country: "France",  role: "In-game leader", period: "Left Dec 2026", hltv: "https://www.hltv.org/player/25015/joker", photo: "joker" },
+      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud" },
+      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", now: "SANCTUM", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
+      { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
+      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", now: "ECSTATIC", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
+      { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
+      { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
+      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei" },
+      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", now: "CTRL", hltv: "https://www.hltv.org/player/18253/finui" },
+    ];
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const num = (v, d) => (v == null || v === 0 || isNaN(+v) ? "–" : (+v).toFixed(d));
+    const season = (s) => `S${esc(String(s).replace(/^S/, ""))}`;
+
+    const card = (p, st) => {
+      const masq = (st && st.masq) || [], other = (st && st.other) || [];
+      const img = p.photo
+        ? `<img src="../assets/img/former/${p.photo}-sm.webp" srcset="../assets/img/former/${p.photo}-sm.webp 440w, ../assets/img/former/${p.photo}.webp 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
+        : `<div class="ph"><img src="../assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></div>`;
+      const masqT = masq.length ? `<table><thead><tr><th>Season</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">ADR</th><th class="n">K/D</th></tr></thead><tbody>${
+        masq.map((s) => `<tr><td>${season(s.season)}</td><td class="n">${s.maps ?? "–"}</td><td class="n">${num(s.rating, 2)}</td><td class="n">${num(s.adr, 1)}</td><td class="n">${num(s.kd, 2)}</td></tr>`).join("")
+      }</tbody></table><p class="note">All POWER Ligaen matches for MASQ, qualifiers included.</p>` : `<p class="none">No POWER Ligaen maps for MASQ on PowerStats.</p>`;
+      const otherT = other.length ? `<table><thead><tr><th>Season</th><th>Team</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">K/D</th></tr></thead><tbody>${
+        other.map((s) => `<tr><td>${season(s.season)}</td><td>${esc(s.team)}</td><td class="n">${s.maps}${s.playoffMaps ? ` <small>(${s.playoffMaps} playoff)</small>` : ""}</td><td class="n">${num(s.rating, 2)}</td><td class="n">${num(s.kd, 2)}</td></tr>`).join("")
+      }</tbody></table><p class="note">Top-tier POWER Ligaen only, league and playoffs.</p>` : `<p class="none">No other top-tier POWER Ligaen seasons on PowerStats.</p>`;
+      return `<article class="pp" id="${p.id}">
+        <div class="pp__img">${img}</div>
+        <div class="pp__body">
+          <div class="pp__head"><h2 class="pp__name">${esc(p.name)}</h2>${p.real ? `<span class="pp__real">${esc(p.real)}</span>` : ""}</div>
+          <p class="pp__meta"><span class="c"><i class="flag flag--${p.flag}"></i>${esc(p.country)}</span>${p.role ? `<span>${esc(p.role)}</span>` : ""}<span>${esc(p.period)}</span>${p.now ? `<span class="now">Now: ${esc(p.now)}</span>` : ""}<a href="${esc(p.hltv)}" target="_blank" rel="noopener">HLTV ↗</a></p>
+          <div class="tables">
+            <div class="tbl"><h3>With MASQ</h3>${masqT}</div>
+            <div class="tbl"><h3>Other top-tier seasons</h3>${otherT}</div>
+          </div>
+        </div>
+      </article>`;
+    };
+
+    const list = document.getElementById("list");
+    const render = (data) => { const s = (data && data.players) || {}; list.innerHTML = PLAYERS.map((p) => card(p, s[p.id])).join(""); };
+    render(null);
+    fetch("../data/former.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d) return;
+      render(d);
+      if (d.updated) document.getElementById("src").insertAdjacentHTML("beforeend", ` Updated ${new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}.`);
+    }).catch(() => {});
+  })();
+  </script>
+</body>
+</html>
