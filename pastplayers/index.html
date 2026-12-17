@@ -53,9 +53,10 @@
     .list { display: grid; gap: 18px; padding-bottom: clamp(60px, 8vw, 110px); }
     .pp { display: grid; grid-template-columns: 260px 1fr; border: 1px solid var(--line); background: var(--bg-2); overflow: hidden; position: relative; }
     .pp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grey-3); z-index: 2; }
-    .pp__img { position: relative; min-height: 300px; background: radial-gradient(70% 60% at 50% 40%, rgba(255,255,255,.06), transparent 70%), #0a0a0b; border-right: 1px solid var(--line); overflow: hidden; }
-    .pp__img img { position: absolute; left: 50%; top: 0; height: 320px; width: auto; max-width: none; transform: translateX(-50%); filter: grayscale(1) contrast(1.05);
+    .pp__img { position: relative; min-height: 360px; padding-top: 36px; display: flex; align-items: center; justify-content: center; background: radial-gradient(70% 60% at 50% 40%, rgba(255,255,255,.06), transparent 70%), #0a0a0b; border-right: 1px solid var(--line); overflow: hidden; }
+    .pp__img img { position: relative; flex: none; height: 320px; width: auto; max-width: none; filter: grayscale(1) contrast(1.05);
       -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+    td.n { white-space: nowrap; }
     .pp__img .ph { position: absolute; inset: 0; display: grid; place-items: center; }
     .pp__img .ph img { position: static; transform: none; height: auto; width: 34%; opacity: .5; filter: grayscale(1) brightness(.6); -webkit-mask-image: none; mask-image: none; }
     .pp__body { padding: 28px 32px 30px; min-width: 0; }
@@ -96,7 +97,9 @@
     @media (max-width: 980px) { .tables { grid-template-columns: 1fr; } }
     @media (max-width: 720px) {
       .pp { grid-template-columns: 1fr; }
-      .pp__img { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .pp__img { min-height: 340px; padding-top: 28px; border-right: 0; }
+      td.n small { display: none; }
+      .pp__img { border-right: 0; border-bottom: 1px solid var(--line); }
       .pp__body { padding: 22px 20px 24px; }
       th, td { padding: 8px 8px; }
     }
@@ -162,7 +165,7 @@
       const rows = [...masq.map((x) => ({ ...x, team: "MASQ" })), ...other]
         .sort((a, b) => parseInt(String(b.season).slice(1)) - parseInt(String(a.season).slice(1)) || (a.team === "MASQ" ? -1 : 1));
       const table = rows.length ? `<table><thead><tr><th>Season</th><th>Team</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">K/D</th></tr></thead><tbody>${
-        rows.map((r) => `<tr${r.team === "MASQ" ? ' class="us"' : ""}><td>${season(r.season)}</td><td>${esc(r.team)}</td><td class="n">${r.maps ?? "–"}${r.playoffMaps ? ` <small>(${r.playoffMaps} playoff)</small>` : ""}</td><td class="n">${num(r.rating, 2)}</td><td class="n">${num(r.kd, 2)}</td></tr>`).join("")
+        rows.map((r) => `<tr${r.team === "MASQ" ? ' class="us"' : ""}><td>${season(r.season)}</td><td>${esc(r.team)}</td><td class="n">${r.playoffMaps ? `<small>(${r.playoffMaps} playoff)</small> ` : ""}${r.maps ?? "–"}</td><td class="n">${num(r.rating, 2)}</td><td class="n">${num(r.kd, 2)}</td></tr>`).join("")
       }</tbody></table>` : `<p class="none">No POWER Ligaen stats on PowerStats.</p>`;
       return `<article class="pp" id="${p.id}">
         <div class="pp__img">${img}</div>
