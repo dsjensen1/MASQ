@@ -141,13 +141,13 @@
     // who they are and when they were with MASQ (HLTV); stats come from data/former.json (PowerStats), matched by nickname
     const PLAYERS = [
       { id: "joker",   name: "Joker",   flag: "fr", country: "France",  role: "In-game leader", period: "Left Dec 2026", hltv: "https://www.hltv.org/player/25015/joker", photo: "joker" },
-      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud" },
+      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud", photo: "davud" },
       { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
       { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
       { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
       { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
       { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
-      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei" },
+      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
       { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui" },
     ];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -157,7 +157,7 @@
     const card = (p, st) => {
       const masq = (st && st.masq) || [], other = (st && st.other) || [];
       const img = p.photo
-        ? `<img src="../assets/img/former/${p.photo}-sm.webp" srcset="../assets/img/former/${p.photo}-sm.webp 440w, ../assets/img/former/${p.photo}.webp 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
+        ? `<img src="../assets/img/former/${p.photo}-sm.webp?v=2" srcset="../assets/img/former/${p.photo}-sm.webp?v=2 440w, ../assets/img/former/${p.photo}.webp?v=2 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
         : `<div class="ph"><img src="../assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></div>`;
       const rows = [...masq.map((x) => ({ ...x, team: "MASQ" })), ...other]
         .sort((a, b) => parseInt(String(b.season).slice(1)) - parseInt(String(a.season).slice(1)) || (a.team === "MASQ" ? -1 : 1));
