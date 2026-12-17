@@ -20,7 +20,7 @@ const KEY = process.env.POWERSTATS_API_KEY || "";
 const OUT = "data/former.json";
 
 // current roster (left out of the former list), by Steam ID
-const CURRENT = new Set(["76561199223906381", "76561198838416894", "76561198094184035", "76561198259435197"]);
+const CURRENT = new Set(["76561199223906381", "76561198838416894", "76561198094184035"]);
 
 const round = (v, d) => (v == null || isNaN(+v) ? null : Math.round(+v * 10 ** d) / 10 ** d);
 const redact = (s) => (KEY ? String(s).split(KEY).join("***") : String(s));
