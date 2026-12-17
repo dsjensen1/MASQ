@@ -60,7 +60,7 @@
     .post__body { margin: 0; max-width: 70ch; color: var(--grey-1); font-size: 17px; line-height: 1.6; }
     .post__body + .post__body { margin-top: 12px; }
     .post--media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 34px; align-items: center; }
-    .post__img { border: 1px solid var(--line-2); overflow: hidden; }
+    .post__img { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
     .post__img img { width: 100%; height: auto; }
     footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--grey-2); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
@@ -97,7 +97,7 @@
             <p class="post__body">Our roster now has two open spots, an in-game leader and a rifler. We will announce the new players when they are ready, and head coach nikiodoz continues to stand in as our in-game leader in the meantime.</p>
           </div>
           <div class="post__img">
-            <img src="../assets/img/news/superflik-farewell-sm.webp" srcset="../assets/img/news/superflik-farewell-sm.webp 800w, ../assets/img/news/superflik-farewell.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Superflik. Roster update: Superflik, rifler, Serbia. MASQ Gaming and Superflik have parted ways." width="800" height="450">
+            <img src="../assets/img/news/superflik-farewell-sm.webp?v=2" srcset="../assets/img/news/superflik-farewell-sm.webp?v=2 800w, ../assets/img/news/superflik-farewell.webp?v=2 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Superflik. Roster update: Superflik, rifler, Serbia. MASQ Gaming and Superflik have parted ways." width="800" height="450">
           </div>
         </article>
         <article class="post post--media" id="joker">
@@ -108,7 +108,7 @@
             <p class="post__body">While we explore the market, head coach nikiodoz will stand in as our in-game leader.</p>
           </div>
           <div class="post__img">
-            <img src="../assets/img/news/joker-farewell-sm.webp" srcset="../assets/img/news/joker-farewell-sm.webp 800w, ../assets/img/news/joker-farewell.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Joker. Roster update: Joker, in-game leader, France. MASQ Gaming and Joker have parted ways." width="800" height="450" loading="lazy">
+            <img src="../assets/img/news/joker-farewell-sm.webp?v=2" srcset="../assets/img/news/joker-farewell-sm.webp?v=2 800w, ../assets/img/news/joker-farewell.webp?v=2 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Joker. Roster update: Joker, in-game leader, France. MASQ Gaming and Joker have parted ways." width="800" height="450" loading="lazy">
           </div>
         </article>
       </div>

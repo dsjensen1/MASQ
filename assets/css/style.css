@@ -1206,3 +1206,6 @@ body.is-live .tw-link { color: var(--white); }
 /* news archive link, second TBA card */
 .news__more { margin: 22px 0 0; }
 .card--tba-2 img { transform: scaleX(-1); }
+
+/* news graphics blend into the post card */
+.post--media .post__img { border: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
