@@ -74,6 +74,8 @@
     .flag--gb { background: linear-gradient(0deg, transparent 42%, #c8102e 42%, #c8102e 58%, transparent 58%), linear-gradient(90deg, transparent 44%, #c8102e 44%, #c8102e 56%, transparent 56%), linear-gradient(0deg, transparent 36%, #fff 36%, #fff 64%, transparent 64%), linear-gradient(90deg, transparent 40%, #fff 40%, #fff 60%, transparent 60%), #012169; }
 
     .tables { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .tbl { margin-top: 22px; max-width: 640px; }
+    tr.us td:nth-child(2) { color: #fff; font-weight: 600; }
     .tbl h3 { margin: 0 0 8px; font: 700 11px var(--f-sub); letter-spacing: .22em; text-transform: uppercase; color: var(--grey-1); }
     table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
     th { text-align: left; padding: 8px 10px; font: 700 10px var(--f-sub); letter-spacing: .16em; text-transform: uppercase; color: var(--grey-3); border-bottom: 1px solid var(--line); }
@@ -116,7 +118,7 @@
       <div class="wrap">
         <p class="eyebrow">MASQ Gaming · Counter-Strike 2</p>
         <h1>Past<br>players</h1>
-        <p class="lede">Everyone who has worn the MASQ jersey, with their POWER Ligaen numbers for MASQ and for other teams in the top tier.</p>
+        <p class="lede">Everyone who has worn the MASQ jersey, with their POWER Ligaen seasons for MASQ and for other teams.</p>
       </div>
     </section>
 
@@ -140,38 +142,34 @@
     const PLAYERS = [
       { id: "joker",   name: "Joker",   flag: "fr", country: "France",  role: "In-game leader", period: "Left Dec 2026", hltv: "https://www.hltv.org/player/25015/joker", photo: "joker" },
       { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud" },
-      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", now: "SANCTUM", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
+      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
       { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
-      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", now: "ECSTATIC", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
+      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
       { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
       { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
       { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei" },
-      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", now: "CTRL", hltv: "https://www.hltv.org/player/18253/finui" },
+      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui" },
     ];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const num = (v, d) => (v == null || v === 0 || isNaN(+v) ? "–" : (+v).toFixed(d));
-    const season = (s) => `S${esc(String(s).replace(/^S/, ""))}`;
+    const season = (s) => `Season ${esc(String(s).replace(/^S/, ""))}`;
 
     const card = (p, st) => {
       const masq = (st && st.masq) || [], other = (st && st.other) || [];
       const img = p.photo
         ? `<img src="../assets/img/former/${p.photo}-sm.webp" srcset="../assets/img/former/${p.photo}-sm.webp 440w, ../assets/img/former/${p.photo}.webp 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
         : `<div class="ph"><img src="../assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></div>`;
-      const masqT = masq.length ? `<table><thead><tr><th>Season</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">ADR</th><th class="n">K/D</th></tr></thead><tbody>${
-        masq.map((s) => `<tr><td>${season(s.season)}</td><td class="n">${s.maps ?? "–"}</td><td class="n">${num(s.rating, 2)}</td><td class="n">${num(s.adr, 1)}</td><td class="n">${num(s.kd, 2)}</td></tr>`).join("")
-      }</tbody></table><p class="note">All POWER Ligaen matches for MASQ, qualifiers included.</p>` : `<p class="none">No POWER Ligaen maps for MASQ on PowerStats.</p>`;
-      const otherT = other.length ? `<table><thead><tr><th>Season</th><th>Team</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">K/D</th></tr></thead><tbody>${
-        other.map((s) => `<tr><td>${season(s.season)}</td><td>${esc(s.team)}</td><td class="n">${s.maps}${s.playoffMaps ? ` <small>(${s.playoffMaps} playoff)</small>` : ""}</td><td class="n">${num(s.rating, 2)}</td><td class="n">${num(s.kd, 2)}</td></tr>`).join("")
-      }</tbody></table><p class="note">Top-tier POWER Ligaen only, league and playoffs.</p>` : `<p class="none">No other top-tier POWER Ligaen seasons on PowerStats.</p>`;
+      const rows = [...masq.map((x) => ({ ...x, team: "MASQ" })), ...other]
+        .sort((a, b) => parseInt(String(b.season).slice(1)) - parseInt(String(a.season).slice(1)) || (a.team === "MASQ" ? -1 : 1));
+      const table = rows.length ? `<table><thead><tr><th>Season</th><th>Team</th><th class="n">Maps</th><th class="n">Rating</th><th class="n">K/D</th></tr></thead><tbody>${
+        rows.map((r) => `<tr${r.team === "MASQ" ? ' class="us"' : ""}><td>${season(r.season)}</td><td>${esc(r.team)}</td><td class="n">${r.maps ?? "–"}${r.playoffMaps ? ` <small>(${r.playoffMaps} playoff)</small>` : ""}</td><td class="n">${num(r.rating, 2)}</td><td class="n">${num(r.kd, 2)}</td></tr>`).join("")
+      }</tbody></table>` : `<p class="none">No POWER Ligaen stats on PowerStats.</p>`;
       return `<article class="pp" id="${p.id}">
         <div class="pp__img">${img}</div>
         <div class="pp__body">
           <div class="pp__head"><h2 class="pp__name">${esc(p.name)}</h2>${p.real ? `<span class="pp__real">${esc(p.real)}</span>` : ""}</div>
-          <p class="pp__meta"><span class="c"><i class="flag flag--${p.flag}"></i>${esc(p.country)}</span>${p.role ? `<span>${esc(p.role)}</span>` : ""}<span>${esc(p.period)}</span>${p.now ? `<span class="now">Now: ${esc(p.now)}</span>` : ""}<a href="${esc(p.hltv)}" target="_blank" rel="noopener">HLTV ↗</a></p>
-          <div class="tables">
-            <div class="tbl"><h3>With MASQ</h3>${masqT}</div>
-            <div class="tbl"><h3>Other top-tier seasons</h3>${otherT}</div>
-          </div>
+          <p class="pp__meta"><span class="c"><i class="flag flag--${p.flag}"></i>${esc(p.country)}</span>${p.role ? `<span>${esc(p.role)}</span>` : ""}<span>${esc(p.period)}</span><a href="${esc(p.hltv)}" target="_blank" rel="noopener">HLTV ↗</a></p>
+          <div class="tbl"><h3>POWER Ligaen seasons</h3>${table}</div>
         </div>
       </article>`;
     };
