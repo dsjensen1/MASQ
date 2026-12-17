@@ -154,14 +154,14 @@
     const PLAYERS = [
       { id: "superflik", name: "Superflik", flag: "rs", country: "Serbia", role: "Rifler", period: "Benched Dec 2026", hltv: "https://www.hltv.org/player/22872/superflik", photo: "superflik" },
       { id: "joker",   name: "Joker",   flag: "fr", country: "France",  role: "In-game leader", period: "Left Dec 2026", hltv: "https://www.hltv.org/player/25015/joker", photo: "joker" },
-      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud", photo: "davud" },
-      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
-      { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
-      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
-      { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
-      { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
-      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
-      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui", photo: "finui" },
+      { id: "davud",   name: "Davud",   real: "Davud Eren Korkmaz",     flag: "dk", country: "Denmark", role: "AWP", period: "Aug 2026 – Nov 2026", hltv: "https://www.hltv.org/player/20942/davud", photo: "davud" },
+      { id: "bloch",   name: "BlocH",   real: "Oliver Bloch Eriksen",   flag: "dk", country: "Denmark", role: "Anchor", period: "Mar 2026 – Oct 2026", hltv: "https://www.hltv.org/player/25930/bloch", photo: "bloch" },
+      { id: "toby",    name: "ToBy",    real: "Tobias Nordahl",         flag: "no", country: "Norway",  role: "In-game leader", period: "Jun 2026 – benched Oct 2026", hltv: "https://www.hltv.org/player/25086/toby", photo: "toby" },
+      { id: "z1noz",   name: "Z1noz",   real: "Luca Stibolt Jensen",    flag: "dk", country: "Denmark", role: "AWP", period: "Mar 2026 – Sep 2026", hltv: "https://www.hltv.org/player/25931/z1noz", photo: "z1noz" },
+      { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", role: "Anchor", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
+      { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", role: "In-game leader", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
+      { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", role: "Rifler", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
+      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", role: "In-game leader / AWP", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui", photo: "finui" },
     ];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const num = (v, d) => (v == null || v === 0 || isNaN(+v) ? "–" : (+v).toFixed(d));
