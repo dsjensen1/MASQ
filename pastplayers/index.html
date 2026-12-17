@@ -170,7 +170,7 @@
     const card = (p, st) => {
       const masq = (st && st.masq) || [], other = (st && st.other) || [];
       const img = p.photo
-        ? `<img src="../assets/img/former/${p.photo}-sm.webp?v=2" srcset="../assets/img/former/${p.photo}-sm.webp?v=2 440w, ../assets/img/former/${p.photo}.webp?v=2 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
+        ? `<img src="../assets/img/former/${p.photo}-sm.webp?v=3" srcset="../assets/img/former/${p.photo}-sm.webp?v=3 440w, ../assets/img/former/${p.photo}.webp?v=3 900w" sizes="260px" alt="" loading="lazy" width="440" height="593">`
         : `<div class="ph"><img src="../assets/img/brand/mask.webp?v=3" alt="" width="70" height="94"></div>`;
       const rows = [...masq.map((x) => ({ ...x, team: "MASQ" })), ...other]
         .sort((a, b) => parseInt(String(b.season).slice(1)) - parseInt(String(a.season).slice(1)) || (a.team === "MASQ" ? -1 : 1));
