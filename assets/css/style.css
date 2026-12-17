@@ -493,7 +493,7 @@ body.is-live .tw-link { color: var(--white); }
 .st__logo:has(img) b { visibility: hidden; } /* the initial shows only if the logo fails to load */
 .st__logo img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
 .st__logo--us { } /* same tile as every other team */
-.st__logo--us img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
+.st__logo--us img { position: static; inset: auto; width: auto; height: 74%; max-width: 74%; object-fit: contain; }
 .st__table tr.zone td.c { box-shadow: inset 3px 0 0 var(--white); color: var(--white); }
 .st__table tr.zone-end td { border-bottom: 1px dashed var(--line-2); }
 .st__table tr.us { background: linear-gradient(90deg, rgba(225,10,10,.22), rgba(225,10,10,.04) 70%); }
