@@ -1211,30 +1211,14 @@ body.is-live .tw-link { color: var(--white); }
 .post--media { align-items: stretch; }
 .post--media .post__text { align-self: center; position: relative; z-index: 1; }
 .post--media .post__img { border: 0; margin: -30px -34px -30px -60px; min-height: 100%; position: relative;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 78%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 78%, transparent); mask-composite: intersect; }
-.post--media .post__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, transparent, #000 8%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, transparent, #000 8%, #000 84%, transparent); mask-composite: intersect; }
+.post--media .post__img img { position: absolute; right: 7%; top: -4%; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
 @media (max-width: 1180px) {
   .post--media { grid-template-columns: 1fr; gap: 22px; } .post--media .post__img { order: -1; }
   .post--media .post__img { margin: -24px -22px 0 -26px; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
   .post--media .post__img { height: min(78vw, 440px); }
+  .post--media .post__img img { right: auto; left: 50%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 }
 .post__heart { display: inline-block; font-size: .56em; line-height: 1; vertical-align: baseline; position: relative; top: -.43em; }
 
-/* ============ MASQ RACING ============ */
-.racing__cars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.car { position: relative; margin: 0; padding: 34px 26px 22px; border: 1px solid var(--line); overflow: hidden;
-  background: radial-gradient(70% 60% at 50% 55%, rgba(225,10,10,.16), transparent 70%), linear-gradient(180deg, var(--bg-2), #070707); }
-.car::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
-.car img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(0,0,0,.6)); transition: transform .6s var(--ease); }
-.car:hover img { transform: translateX(6px) scale(1.02); }
-.car figcaption { margin-top: 18px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.car__class { font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--red-2); }
-.car__name { font: 400 clamp(24px, 2.4vw, 32px)/1 var(--f-title); text-transform: uppercase; }
-.car__num { margin-left: auto; font: 500 28px/1 var(--f-num); color: var(--grey-1); }
-.racing__drivers { margin-top: 18px; display: flex; align-items: center; gap: 22px 34px; flex-wrap: wrap; padding: 22px 26px; border: 1px solid var(--line); background: var(--bg-2); }
-.racing__label { margin: 0; font: 700 12px var(--f-sub); letter-spacing: .28em; text-transform: uppercase; color: var(--grey-2); }
-.racing__drivers ul { margin: 0; padding: 0; list-style: none; display: flex; gap: 14px 40px; flex-wrap: wrap; }
-.racing__drivers li { display: flex; align-items: baseline; gap: 12px; }
-.drv__num { font: 500 22px/1 var(--f-num); color: var(--red-2); }
-.drv__name { font: 400 clamp(26px, 2.6vw, 36px)/1 var(--f-title); text-transform: uppercase; }
-@media (max-width: 860px) { .racing__cars { grid-template-columns: 1fr; } }
+
