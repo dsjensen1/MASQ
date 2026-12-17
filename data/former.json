@@ -1,0 +1,310 @@
+{
+  "updated": "2026-12-17T13:01:58.958Z",
+  "source": "PowerStats.dk",
+  "players": {
+    "bloch": {
+      "name": "BlocH",
+      "steam": "76561198104431191",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 3,
+          "rating": 0.87,
+          "adr": 55.4,
+          "kd": 0.7,
+          "hs": 58.9,
+          "kast": 71.9,
+          "kills": 30
+        },
+        {
+          "season": "S32",
+          "maps": 7,
+          "rating": 1.09,
+          "adr": 77.3,
+          "kd": 1.03,
+          "hs": 57.1,
+          "kast": 79.5,
+          "kills": 99
+        }
+      ],
+      "other": []
+    },
+    "davud": {
+      "name": "Davud",
+      "steam": "76561198192433606",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 33,
+          "rating": 0.97,
+          "adr": 63.4,
+          "kd": 0.9,
+          "hs": 36.8,
+          "kast": 71.4,
+          "kills": 449
+        }
+      ],
+      "other": []
+    },
+    "pihlzinh0": {
+      "name": "PihLziNh0",
+      "steam": "76561198277353799",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 1,
+          "rating": 1.06,
+          "adr": 69,
+          "kd": 0.85,
+          "hs": 54.5,
+          "kast": 65,
+          "kills": 11
+        }
+      ],
+      "other": [
+        {
+          "season": "S32",
+          "team": "Team Eclipse",
+          "maps": 12,
+          "playoffMaps": 0,
+          "rating": 0.92,
+          "kd": 0.82,
+          "kills": 157
+        }
+      ]
+    },
+    "joker": {
+      "name": "Joker",
+      "steam": "76561198348870506",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 7,
+          "rating": 0.71,
+          "adr": 55.7,
+          "kd": 0.52,
+          "hs": 71.6,
+          "kast": 63.9,
+          "kills": 56
+        }
+      ],
+      "other": []
+    },
+    "toby": {
+      "name": "toby",
+      "steam": "76561198398435803",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 23,
+          "rating": 0.94,
+          "adr": 65.3,
+          "kd": 0.83,
+          "hs": 60.1,
+          "kast": 71.3,
+          "kills": 311
+        },
+        {
+          "season": "S32",
+          "maps": 15,
+          "rating": 1.03,
+          "adr": 69.2,
+          "kd": 0.89,
+          "hs": 59.2,
+          "kast": 71.4,
+          "kills": 207
+        }
+      ],
+      "other": []
+    },
+    "redeye": {
+      "name": "redeye",
+      "steam": "76561197995185323",
+      "masq": [
+        {
+          "season": "S32",
+          "maps": 24,
+          "rating": 1.09,
+          "adr": 79.3,
+          "kd": 1.01,
+          "hs": 53.2,
+          "kast": 70.4,
+          "kills": 375
+        }
+      ],
+      "other": [
+        {
+          "season": "S31",
+          "team": "WAZABI",
+          "maps": 7,
+          "playoffMaps": 0,
+          "rating": 0.95,
+          "kd": 0.88,
+          "kills": 101
+        }
+      ]
+    },
+    "inspire": {
+      "name": "Inspire",
+      "steam": "76561198116363570",
+      "masq": [
+        {
+          "season": "S32",
+          "maps": 17,
+          "rating": 1.16,
+          "adr": 79.1,
+          "kd": 1.03,
+          "hs": 56.8,
+          "kast": 72.2,
+          "kills": 287
+        }
+      ],
+      "other": [
+        {
+          "season": "S33",
+          "team": "ECSTATIC",
+          "maps": 14,
+          "playoffMaps": 0,
+          "rating": 0.99,
+          "kd": 0.86,
+          "kills": 184
+        },
+        {
+          "season": "S29",
+          "team": "HyperioN",
+          "maps": 17,
+          "playoffMaps": 3,
+          "rating": 0.97,
+          "kd": 0.83,
+          "kills": 214
+        },
+        {
+          "season": "S27",
+          "team": "XI Esport",
+          "maps": 14,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 0.85,
+          "kills": 178
+        },
+        {
+          "season": "S25",
+          "team": "Atlantic",
+          "maps": 14,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 1.04,
+          "kills": 209
+        },
+        {
+          "season": "S24",
+          "team": "Atlantic",
+          "maps": 9,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 0.92,
+          "kills": 151
+        },
+        {
+          "season": "S22",
+          "team": "Flames Ascent",
+          "maps": 13,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 0.97,
+          "kills": 255
+        },
+        {
+          "season": "S21",
+          "team": "Flames Ascent",
+          "maps": 24,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 1.1,
+          "kills": 447
+        },
+        {
+          "season": "S20",
+          "team": "Linx Legacy",
+          "maps": 21,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 1.06,
+          "kills": 408
+        },
+        {
+          "season": "S19",
+          "team": "HeroC1ty",
+          "maps": 21,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 1,
+          "kills": 382
+        }
+      ]
+    },
+    "z1noz": {
+      "name": "Z1noz",
+      "steam": "76561198271748971",
+      "masq": [
+        {
+          "season": "S32",
+          "maps": 24,
+          "rating": 1.09,
+          "adr": 73.8,
+          "kd": 1.11,
+          "hs": 37,
+          "kast": 74.5,
+          "kills": 389
+        }
+      ],
+      "other": [
+        {
+          "season": "S33",
+          "team": "ECSTATIC",
+          "maps": 14,
+          "playoffMaps": 0,
+          "rating": 1.18,
+          "kd": 1.23,
+          "kills": 226
+        }
+      ]
+    },
+    "koei": {
+      "name": "koei",
+      "steam": "76561198398247902",
+      "masq": [
+        {
+          "season": "S32",
+          "maps": 9,
+          "rating": 1.1,
+          "adr": 82.9,
+          "kd": 1.04,
+          "hs": 65.4,
+          "kast": 66.2,
+          "kills": 142
+        }
+      ],
+      "other": [
+        {
+          "season": "S31",
+          "team": "WAZABI",
+          "maps": 12,
+          "playoffMaps": 0,
+          "rating": 1.09,
+          "kd": 1,
+          "kills": 232
+        },
+        {
+          "season": "S24",
+          "team": "MASONIC Academy",
+          "maps": 14,
+          "playoffMaps": 0,
+          "rating": 0,
+          "kd": 0.77,
+          "kills": 227
+        }
+      ]
+    }
+  }
+}
