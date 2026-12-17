@@ -35,6 +35,12 @@ jobs:
           POWERSTATS_API_BASE: ${{ vars.POWERSTATS_API_BASE }}
           POWERSTATS_AUTH: ${{ vars.POWERSTATS_AUTH }}
         run: node scripts/update-stats.mjs
+      - name: Fetch former players
+        if: steps.gate.outputs.run == 'true'
+        env:
+          POWERSTATS_API_KEY: ${{ secrets.POWERSTATS_API_KEY }}
+          POWERSTATS_API_BASE: ${{ vars.POWERSTATS_API_BASE }}
+        run: node scripts/update-former.mjs
       - name: Fetch Instagram posts
         if: steps.gate.outputs.run == 'true'
         env:
