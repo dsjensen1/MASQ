@@ -72,7 +72,7 @@
     .flag--dk { background: linear-gradient(90deg, transparent 30%, #fff 30%, #fff 42%, transparent 42%), linear-gradient(0deg, transparent 42%, #fff 42%, #fff 58%, transparent 58%), #c8102e; }
     .flag--no { background: linear-gradient(90deg, transparent 27%, #00205b 27%, #00205b 36%, transparent 36%), linear-gradient(0deg, transparent 44%, #00205b 44%, #00205b 56%, transparent 56%), linear-gradient(90deg, transparent 24%, #fff 24%, #fff 39%, transparent 39%), linear-gradient(0deg, transparent 38%, #fff 38%, #fff 62%, transparent 62%), #ba0c2f; }
     .flag--fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
-    .flag--gb { background: linear-gradient(0deg, transparent 42%, #c8102e 42%, #c8102e 58%, transparent 58%), linear-gradient(90deg, transparent 44%, #c8102e 44%, #c8102e 56%, transparent 56%), linear-gradient(0deg, transparent 36%, #fff 36%, #fff 64%, transparent 64%), linear-gradient(90deg, transparent 40%, #fff 40%, #fff 60%, transparent 60%), #012169; }
+    .flag--gb { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2030%22%3E%3CclipPath%20id%3D%22t%22%3E%3Cpath%20d%3D%22M30%2C15h30v15zv15h-30zh-30v-15zv-15h30z%22/%3E%3C/clipPath%3E%3Cpath%20d%3D%22M0%2C0v30h60v-30z%22%20fill%3D%22%23012169%22/%3E%3Cpath%20d%3D%22M0%2C0%2060%2C30M60%2C0%200%2C30%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M0%2C0%2060%2C30M60%2C0%200%2C30%22%20clip-path%3D%22url%28%23t%29%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M30%2C0v30M0%2C15h60%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22/%3E%3Cpath%20d%3D%22M30%2C0v30M0%2C15h60%22%20stroke%3D%22%23C8102E%22%20stroke-width%3D%226%22/%3E%3C/svg%3E") center / cover no-repeat; }
 
     .tables { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .tbl { margin-top: 22px; max-width: 640px; }
@@ -151,7 +151,7 @@
       { id: "inspire", name: "Inspire", real: "David Rasmussen",        flag: "dk", country: "Denmark", period: "May 2026 – Jul 2026", hltv: "https://www.hltv.org/player/21774/inspire", photo: "inspire" },
       { id: "redeye",  name: "redeye",  real: "Simon Niebe",            flag: "dk", country: "Denmark", period: "Apr 2026 – Jul 2026", hltv: "https://www.hltv.org/player/25239/redeye", photo: "redeye" },
       { id: "koei",    name: "koei",    real: "Christian Basse Larsen", flag: "dk", country: "Denmark", period: "Mar 2026 – May 2026", hltv: "https://www.hltv.org/player/23563/koei", photo: "koei" },
-      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui" },
+      { id: "finui",   name: "Finui",   real: "Connor Finucane",        flag: "gb", country: "United Kingdom", period: "Mar 2026 – Apr 2026", hltv: "https://www.hltv.org/player/18253/finui", photo: "finui" },
     ];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const num = (v, d) => (v == null || v === 0 || isNaN(+v) ? "–" : (+v).toFixed(d));
