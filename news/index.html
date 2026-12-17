@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News — MASQ Gaming</title>
+  <meta name="description" content="News and announcements from MASQ Gaming.">
+  <meta name="theme-color" content="#070707">
+  <link rel="canonical" href="https://masqgaming.com/news/">
+  <meta property="og:site_name" content="MASQ Gaming">
+  <meta property="og:title" content="MASQ Gaming — News">
+  <meta property="og:description" content="News and announcements from MASQ Gaming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://masqgaming.com/news/">
+  <meta property="og:image" content="https://masqgaming.com/assets/img/brand/og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/img/brand/icon-180.png">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #070707; --bg-2: #0e0e0f; --bg-3: #151517;
+      --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+      --grey-1: #b7babd; --grey-2: #8d9093; --grey-3: #5f6265; --white: #f3f3f2;
+      --red: #e10a0a; --red-2: #ff2a1f;
+      --f-title: "Anton", Impact, "Arial Narrow", sans-serif;
+      --f-sub: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+      --f-num: "Teko", "Anton", sans-serif;
+      --wrap: 1180px; --pad: clamp(20px, 4vw, 48px);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--white); font: 400 17px/1.6 var(--f-sub); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img:first-child { width: 26px; }
+    .brand img:last-child { width: 86px; }
+    .back { margin-left: auto; font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 11px 18px; border: 1px solid var(--line-2); }
+    .back:hover { border-color: var(--red); }
+
+    .hero { padding: clamp(64px, 9vw, 120px) 0 clamp(36px, 5vw, 60px); position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -6%; top: 50%; width: min(42vw, 520px); aspect-ratio: 748 / 1000; transform: translateY(-50%);
+      background: url("../assets/img/brand/mask.webp?v=3") center / contain no-repeat; opacity: .07; filter: grayscale(1); pointer-events: none; }
+    .eyebrow { margin: 0; font: 700 12px var(--f-sub); letter-spacing: .28em; text-transform: uppercase; color: var(--grey-1); }
+    h1 { margin: 16px 0 18px; font: 400 clamp(64px, 11vw, 150px)/.92 var(--f-title); text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 0%, #cfd1d3 60%, #8b8e91 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { max-width: 62ch; margin: 0; color: var(--grey-1); font-size: 19px; }
+    .list { display: grid; gap: 18px; padding-bottom: clamp(60px, 8vw, 110px); }
+    .post { position: relative; padding: 30px 34px 30px 38px; border: 1px solid var(--line); background: var(--bg-2); scroll-margin-top: 96px; }
+    .post::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+    .post__meta { margin: 0; display: flex; gap: 14px; align-items: center; font: 700 12px var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
+    .post__meta span { color: var(--red-2); }
+    .post__title { margin: 10px 0 12px; font: 400 clamp(30px, 3.4vw, 46px)/1 var(--f-title); text-transform: uppercase; }
+    .post__body { margin: 0; max-width: 70ch; color: var(--grey-1); font-size: 17px; line-height: 1.6; }
+    .post__body + .post__body { margin-top: 12px; }
+    .post--media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 34px; align-items: center; }
+    .post__img { border: 1px solid var(--line-2); overflow: hidden; }
+    .post__img img { width: 100%; height: auto; }
+    footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--grey-2); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    @media (max-width: 900px) { .post--media { grid-template-columns: 1fr; gap: 22px; } .post--media .post__img { order: -1; } }
+    @media (max-width: 560px) { .post { padding: 24px 22px 24px 26px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="MASQ Gaming home">
+        <img src="../assets/img/brand/mask.webp?v=3" alt="" width="26" height="35">
+        <img src="../assets/img/brand/logo-white.webp" alt="MASQ Gaming" width="86" height="45">
+      </a>
+      <a class="back" href="../">Back to site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">MASQ Gaming · Counter-Strike 2</p>
+        <h1>News</h1>
+        <p class="lede">Every announcement from MASQ Gaming, newest first.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="list">
+        <article class="post post--media" id="superflik">
+          <div class="post__text">
+            <p class="post__meta"><time datetime="2026-12-17">17 December 2026</time><span>Roster</span></p>
+            <h2 class="post__title">MASQ parts ways with Superflik</h2>
+            <p class="post__body">MASQ Gaming and Superflik have parted ways. We thank him for his time in the MASQ jersey and wish him all the best going forward.</p>
+            <p class="post__body">Our roster now has two open spots, an in-game leader and a rifler. We will announce the new players when they are ready, and head coach nikiodoz continues to stand in as our in-game leader in the meantime.</p>
+          </div>
+          <div class="post__img">
+            <img src="../assets/img/news/superflik-farewell-sm.webp" srcset="../assets/img/news/superflik-farewell-sm.webp 800w, ../assets/img/news/superflik-farewell.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Superflik. Roster update: Superflik, rifler, Serbia. MASQ Gaming and Superflik have parted ways." width="800" height="450">
+          </div>
+        </article>
+        <article class="post post--media" id="joker">
+          <div class="post__text">
+            <p class="post__meta"><time datetime="2026-12-12">12 December 2026</time><span>Roster</span></p>
+            <h2 class="post__title">MASQ parts ways with Joker</h2>
+            <p class="post__body">MASQ Gaming and our French in-game leader, Joker, have parted ways. We thank him for leading the team and wish him all the best going forward. The in-game leader spot on our roster is to be announced.</p>
+            <p class="post__body">While we explore the market, head coach nikiodoz will stand in as our in-game leader.</p>
+          </div>
+          <div class="post__img">
+            <img src="../assets/img/news/joker-farewell-sm.webp" srcset="../assets/img/news/joker-farewell-sm.webp 800w, ../assets/img/news/joker-farewell.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="Thank you, Joker. Roster update: Joker, in-game leader, France. MASQ Gaming and Joker have parted ways." width="800" height="450" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© MASQ Gaming</span>
+      <a href="../">masqgaming.com</a>
+    </div>
+  </footer>
+</body>
+</html>

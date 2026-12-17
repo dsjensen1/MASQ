@@ -1202,3 +1202,7 @@ body.is-live .tw-link { color: var(--white); }
 
 .sec-head__link { display: inline-block; margin-left: 6px; color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--red); white-space: nowrap; }
 .sec-head__link:hover { color: var(--red-2); }
+
+/* news archive link, second TBA card */
+.news__more { margin: 22px 0 0; }
+.card--tba-2 img { transform: scaleX(-1); }
