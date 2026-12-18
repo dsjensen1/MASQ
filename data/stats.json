@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T22:42:25.381Z",
+  "updated": "2026-12-18T18:14:45.506Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -158,7 +158,7 @@
         "team": "Sashi Academy",
         "maps": 14,
         "playoffMaps": 5,
-        "rating": 1.2,
+        "rating": 1.19,
         "kd": 1.23,
         "kills": 239
       }
@@ -180,7 +180,7 @@
         "team": "MASQ",
         "maps": 20,
         "playoffMaps": 9,
-        "rating": 1.02,
+        "rating": 0.99,
         "kd": 0.9,
         "kills": 300
       }

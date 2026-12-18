@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:03:44.455Z",
+  "updated": "2026-12-18T18:15:01.718Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -19,7 +19,7 @@
         {
           "season": "S32",
           "maps": 7,
-          "rating": 1.09,
+          "rating": 1.11,
           "adr": 77.3,
           "kd": 1.03,
           "hs": 57.1,
@@ -63,7 +63,7 @@
         {
           "season": "S32",
           "maps": 24,
-          "rating": 1.03,
+          "rating": 1,
           "adr": 74,
           "kd": 0.92,
           "hs": 47.8,
@@ -134,7 +134,7 @@
         {
           "season": "S32",
           "maps": 15,
-          "rating": 1.03,
+          "rating": 1.04,
           "adr": 69.2,
           "kd": 0.89,
           "hs": 59.2,
@@ -151,7 +151,7 @@
         {
           "season": "S32",
           "maps": 24,
-          "rating": 1.09,
+          "rating": 1.13,
           "adr": 79.3,
           "kd": 1.01,
           "hs": 53.2,
@@ -178,7 +178,7 @@
         {
           "season": "S32",
           "maps": 17,
-          "rating": 1.16,
+          "rating": 1.17,
           "adr": 79.1,
           "kd": 1.03,
           "hs": 56.8,
@@ -277,7 +277,7 @@
         {
           "season": "S32",
           "maps": 24,
-          "rating": 1.09,
+          "rating": 1.07,
           "adr": 73.8,
           "kd": 1.11,
           "hs": 37,
@@ -304,7 +304,7 @@
         {
           "season": "S32",
           "maps": 9,
-          "rating": 1.1,
+          "rating": 1.09,
           "adr": 82.9,
           "kd": 1.04,
           "hs": 65.4,
