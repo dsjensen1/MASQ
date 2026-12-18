@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:01:58.958Z",
+  "updated": "2026-12-18T16:03:44.455Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -42,6 +42,33 @@
           "hs": 36.8,
           "kast": 71.4,
           "kills": 449
+        }
+      ],
+      "other": []
+    },
+    "superflik": {
+      "name": "superflik",
+      "steam": "76561198259435197",
+      "masq": [
+        {
+          "season": "S33",
+          "maps": 32,
+          "rating": 0.97,
+          "adr": 75.2,
+          "kd": 0.87,
+          "hs": 51,
+          "kast": 68.8,
+          "kills": 486
+        },
+        {
+          "season": "S32",
+          "maps": 24,
+          "rating": 1.03,
+          "adr": 74,
+          "kd": 0.92,
+          "hs": 47.8,
+          "kast": 71.6,
+          "kills": 360
         }
       ],
       "other": []
