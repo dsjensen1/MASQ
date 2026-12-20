@@ -286,7 +286,10 @@
           "opponentFlag": "dk",
           "opponentCountry": "Denmark"
         }
-      ]
+      ],
+      "prize": {
+        "total": "95K DKK"
+      }
     },
     {
       "id": "power-ligaen-s33",
@@ -331,7 +334,10 @@
         }
       ],
       "logo": "assets/img/events/power-ligaen.png",
-      "mark": "assets/img/events/power-ligaen.png"
+      "mark": "assets/img/events/power-ligaen.png",
+      "prize": {
+        "total": "95K DKK"
+      }
     },
     {
       "id": "power-ligaen-s32",
