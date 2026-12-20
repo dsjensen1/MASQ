@@ -270,7 +270,9 @@
           "dateText": "14–15 Jan",
           "note": "Sign-up opens 10 Jan"
         }
-      ]
+      ],
+      "logo": "assets/img/events/power-ligaen.png",
+      "mark": "assets/img/events/power-ligaen.png"
     },
     {
       "id": "power-ligaen-s33",
@@ -313,7 +315,9 @@
           "dateText": "20–21 Nov",
           "final": true
         }
-      ]
+      ],
+      "logo": "assets/img/events/power-ligaen.png",
+      "mark": "assets/img/events/power-ligaen.png"
     },
     {
       "id": "power-ligaen-s32",
@@ -539,7 +543,9 @@
           "dateText": "13 Jun",
           "final": true
         }
-      ]
+      ],
+      "logo": "assets/img/events/power-ligaen.png",
+      "mark": "assets/img/events/power-ligaen.png"
     }
   ]
 }
