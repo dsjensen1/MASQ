@@ -66,7 +66,23 @@
           }
         }
       ],
-      "out": "Round of 16"
+      "out": "Round of 16",
+      "road": true,
+      "next": [
+        {
+          "stage": "Quarter-final",
+          "time": "2026-12-12T12:00:00+01:00"
+        },
+        {
+          "stage": "Semi-final",
+          "time": "2026-12-13T15:00:00+01:00"
+        },
+        {
+          "stage": "Grand final",
+          "time": "2026-12-14T15:00:00+01:00",
+          "final": true
+        }
+      ]
     },
     {
       "id": "cct-contenders-eu12",
@@ -232,6 +248,189 @@
           "time": "2027-01-14T12:00:00+01:00",
           "dateText": "14–15 Jan",
           "note": "Sign-up opens 10 Jan"
+        }
+      ]
+    },
+    {
+      "id": "power-ligaen-s33",
+      "name": "POWER Ligaen",
+      "edition": "Season 33",
+      "start": "2026-09-14",
+      "end": "2026-11-09",
+      "region": "Denmark · Online",
+      "format": "8 teams · Double round-robin (Bo1) · Top 4 to the LAN finals",
+      "resultText": "Out in the group stage · 8th",
+      "links": {
+        "site": "https://liga.dust2.dk/hold/33/power-ligaen",
+        "stream": "https://www.twitch.tv/dust2dk"
+      },
+      "matches": [
+        {
+          "stage": "Qualifier",
+          "time": "2026-08-20T12:00:00+02:00",
+          "dateText": "Open Qualifier #4",
+          "badge": {
+            "text": "Qualified",
+            "kind": "w"
+          }
+        },
+        {
+          "stage": "Group stage",
+          "time": "2026-09-14T16:00:00Z",
+          "dateText": "14 Sep – 9 Nov",
+          "badge": {
+            "text": "4–10 · 8th",
+            "kind": "l"
+          },
+          "out": true
+        }
+      ],
+      "next": [
+        {
+          "stage": "LAN finals",
+          "time": "2026-11-20T12:00:00+01:00",
+          "dateText": "20–21 Nov",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "power-ligaen-s32",
+      "name": "POWER Ligaen",
+      "edition": "Season 32",
+      "start": "2026-04-20",
+      "end": "2026-06-13",
+      "region": "Denmark · Online + LAN in Odense",
+      "format": "Open qualifier · Online stage (Bo3) · 8-team LAN finals",
+      "resultText": "Finished 4th",
+      "prize": {
+        "total": "100K DKK"
+      },
+      "links": {
+        "site": "https://www.hltv.org/events/9145/power-ligaen-season-32",
+        "stream": "https://www.twitch.tv/dust2dk"
+      },
+      "matches": [
+        {
+          "stage": "Qualifier",
+          "time": "2026-04-01T12:00:00+02:00",
+          "dateText": "Open Qualifier #1",
+          "badge": {
+            "text": "Qualified",
+            "kind": "w"
+          }
+        },
+        {
+          "stage": "Online stage",
+          "time": "2026-04-27T20:00:00Z",
+          "dateText": "27 Apr – 4 Jun",
+          "badge": {
+            "text": "3–2 · to the LAN finals",
+            "kind": "w"
+          }
+        },
+        {
+          "stage": "Upper bracket R1",
+          "bo": 1,
+          "time": "2026-06-12T18:00:00Z",
+          "opponent": "XI Esport",
+          "opponentFlag": "dk",
+          "opponentCountry": "Denmark",
+          "maps": [
+            {
+              "name": "Nuke",
+              "us": 13,
+              "them": 8
+            }
+          ],
+          "result": {
+            "us": 13,
+            "them": 8,
+            "maps": [
+              {
+                "us": 13,
+                "them": 8
+              }
+            ]
+          }
+        },
+        {
+          "stage": "Upper semi-final",
+          "bo": 3,
+          "time": "2026-06-12T19:45:00Z",
+          "opponent": "MASONIC",
+          "opponentFlag": "dk",
+          "opponentCountry": "Denmark",
+          "maps": [
+            {
+              "name": "Inferno",
+              "pick": "MASQ",
+              "us": 19,
+              "them": 17
+            },
+            {
+              "name": "Overpass",
+              "pick": "MASONIC",
+              "us": 10,
+              "them": 13
+            },
+            {
+              "name": "Ancient",
+              "pick": "Decider",
+              "us": 16,
+              "them": 13
+            }
+          ],
+          "result": {
+            "us": 2,
+            "them": 1,
+            "maps": [
+              {
+                "us": 19,
+                "them": 17
+              },
+              {
+                "us": 10,
+                "them": 13
+              },
+              {
+                "us": 16,
+                "them": 13
+              }
+            ]
+          }
+        },
+        {
+          "stage": "Semi-final",
+          "bo": 3,
+          "time": "2026-06-13T14:15:00Z",
+          "opponent": "Washed",
+          "opponentFlag": "dk",
+          "opponentCountry": "Denmark",
+          "result": {
+            "us": 0,
+            "them": 2
+          }
+        },
+        {
+          "stage": "3rd place decider",
+          "bo": 3,
+          "time": "2026-06-13T18:30:00Z",
+          "opponent": "STATE",
+          "opponentFlag": "dk",
+          "opponentCountry": "Denmark",
+          "result": {
+            "us": 1,
+            "them": 2
+          }
+        }
+      ],
+      "next": [
+        {
+          "stage": "Grand final",
+          "time": "2026-06-13T21:00:00Z",
+          "dateText": "13 Jun",
+          "final": true
         }
       ]
     }

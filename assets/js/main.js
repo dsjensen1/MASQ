@@ -895,7 +895,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-20","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus","maps":[{"name":"Anubis","pick":"1wing lab","us":8,"them":13},{"name":"Nuke","pick":"MASQ","us":10,"them":13}],"result":{"us":0,"them":2,"maps":[{"us":8,"them":13},{"us":10,"them":13}]}}],"next":[],"road":true,"out":"Lower bracket R1"},{"id":"power-ligaen-s34-qual","name":"POWER Ligaen","edition":"Season 34 Qualifiers","start":"2027-01-03","end":"2027-01-15","region":"Denmark · Online","format":"4 open qualifiers · 2 POWER Ligaen spots each · Double elimination · Bo1, Bo3 deciders","links":{"stream":"https://www.twitch.tv/dust2dk"},"next":[{"stage":"Qualifier 1","bo":1,"time":"2027-01-03T12:00:00+01:00","dateText":"3 Jan","note":"Sign-up opens 27 Dec"},{"stage":"Qualifier 2","bo":1,"time":"2027-01-08T12:00:00+01:00","dateText":"8–9 Jan","note":"Sign-up opens 3 Jan"},{"stage":"Qualifier 3","bo":1,"time":"2027-01-10T12:00:00+01:00","dateText":"10 Jan","note":"Sign-up opens 8 Jan"},{"stage":"Qualifier 4","bo":1,"time":"2027-01-14T12:00:00+01:00","dateText":"14–15 Jan","note":"Sign-up opens 10 Jan"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-20","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16","road":true,"next":[{"stage":"Quarter-final","time":"2026-12-12T12:00:00+01:00"},{"stage":"Semi-final","time":"2026-12-13T15:00:00+01:00"},{"stage":"Grand final","time":"2026-12-14T15:00:00+01:00","final":true}]},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus","maps":[{"name":"Anubis","pick":"1wing lab","us":8,"them":13},{"name":"Nuke","pick":"MASQ","us":10,"them":13}],"result":{"us":0,"them":2,"maps":[{"us":8,"them":13},{"us":10,"them":13}]}}],"next":[],"road":true,"out":"Lower bracket R1"},{"id":"power-ligaen-s34-qual","name":"POWER Ligaen","edition":"Season 34 Qualifiers","start":"2027-01-03","end":"2027-01-15","region":"Denmark · Online","format":"4 open qualifiers · 2 POWER Ligaen spots each · Double elimination · Bo1, Bo3 deciders","links":{"stream":"https://www.twitch.tv/dust2dk"},"next":[{"stage":"Qualifier 1","bo":1,"time":"2027-01-03T12:00:00+01:00","dateText":"3 Jan","note":"Sign-up opens 27 Dec"},{"stage":"Qualifier 2","bo":1,"time":"2027-01-08T12:00:00+01:00","dateText":"8–9 Jan","note":"Sign-up opens 3 Jan"},{"stage":"Qualifier 3","bo":1,"time":"2027-01-10T12:00:00+01:00","dateText":"10 Jan","note":"Sign-up opens 8 Jan"},{"stage":"Qualifier 4","bo":1,"time":"2027-01-14T12:00:00+01:00","dateText":"14–15 Jan","note":"Sign-up opens 10 Jan"}]},{"id":"power-ligaen-s33","name":"POWER Ligaen","edition":"Season 33","start":"2026-09-14","end":"2026-11-09","region":"Denmark · Online","format":"8 teams · Double round-robin (Bo1) · Top 4 to the LAN finals","resultText":"Out in the group stage · 8th","links":{"site":"https://liga.dust2.dk/hold/33/power-ligaen","stream":"https://www.twitch.tv/dust2dk"},"matches":[{"stage":"Qualifier","time":"2026-08-20T12:00:00+02:00","dateText":"Open Qualifier #4","badge":{"text":"Qualified","kind":"w"}},{"stage":"Group stage","time":"2026-09-14T16:00:00Z","dateText":"14 Sep – 9 Nov","badge":{"text":"4–10 · 8th","kind":"l"},"out":true}],"next":[{"stage":"LAN finals","time":"2026-11-20T12:00:00+01:00","dateText":"20–21 Nov","final":true}]},{"id":"power-ligaen-s32","name":"POWER Ligaen","edition":"Season 32","start":"2026-04-20","end":"2026-06-13","region":"Denmark · Online + LAN in Odense","format":"Open qualifier · Online stage (Bo3) · 8-team LAN finals","resultText":"Finished 4th","prize":{"total":"100K DKK"},"links":{"site":"https://www.hltv.org/events/9145/power-ligaen-season-32","stream":"https://www.twitch.tv/dust2dk"},"matches":[{"stage":"Qualifier","time":"2026-04-01T12:00:00+02:00","dateText":"Open Qualifier #1","badge":{"text":"Qualified","kind":"w"}},{"stage":"Online stage","time":"2026-04-27T20:00:00Z","dateText":"27 Apr – 4 Jun","badge":{"text":"3–2 · to the LAN finals","kind":"w"}},{"stage":"Upper bracket R1","bo":1,"time":"2026-06-12T18:00:00Z","opponent":"XI Esport","opponentFlag":"dk","opponentCountry":"Denmark","maps":[{"name":"Nuke","us":13,"them":8}],"result":{"us":13,"them":8,"maps":[{"us":13,"them":8}]}},{"stage":"Upper semi-final","bo":3,"time":"2026-06-12T19:45:00Z","opponent":"MASONIC","opponentFlag":"dk","opponentCountry":"Denmark","maps":[{"name":"Inferno","pick":"MASQ","us":19,"them":17},{"name":"Overpass","pick":"MASONIC","us":10,"them":13},{"name":"Ancient","pick":"Decider","us":16,"them":13}],"result":{"us":2,"them":1,"maps":[{"us":19,"them":17},{"us":10,"them":13},{"us":16,"them":13}]}},{"stage":"Semi-final","bo":3,"time":"2026-06-13T14:15:00Z","opponent":"Washed","opponentFlag":"dk","opponentCountry":"Denmark","result":{"us":0,"them":2}},{"stage":"3rd place decider","bo":3,"time":"2026-06-13T18:30:00Z","opponent":"STATE","opponentFlag":"dk","opponentCountry":"Denmark","result":{"us":1,"them":2}}],"next":[{"stage":"Grand final","time":"2026-06-13T21:00:00Z","dateText":"13 Jun","final":true}]}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -904,7 +904,9 @@
   const fmtTime = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d);
   const fmtRange = (a, b) => {
     const o = { timeZone: TZ, day: "numeric", month: "short" }, A = new Date(a + "T12:00:00Z"), B = new Date(b + "T12:00:00Z");
-    return `${new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric" }).format(A)}–${new Intl.DateTimeFormat("en-GB", { ...o, year: "numeric" }).format(B)}`;
+    const f = (x, opt) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, ...opt }).format(x);
+    if (f(A, { month: "short" }) !== f(B, { month: "short" })) return `${f(A, o)} – ${f(B, { ...o, year: "numeric" })}`;
+    return `${f(A, { day: "numeric" })}–${f(B, { ...o, year: "numeric" })}`;
   };
   const prizeBlock = (t, big) => t.prize ? `<div class="prize${big ? " prize--big" : ""}"><small>Total prize pool</small><strong>${esc(t.prize.total)}</strong>${
     ""}</div>` : "";
@@ -968,7 +970,7 @@
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const v = nmView === "next" ? "last" : "next"; setMatchView(v); $(v === "next" ? "#tab-next" : "#tab-last").focus(); }
   });
   // game graphic for one played match (Last game card, and the pop-up from Past tournaments)
-  const gameOf = (t, m) => ({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null });
+  const gameOf = (t, m) => ({ t, m: m.opponentLogo ? m : { ...m, opponentLogo: logoFor(m.opponent) }, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null });
   function gameCard(g) {
     const { t, m, at } = g, d = new Date(at), win = +g.us > +g.them;
     if (!renderEvents.pick || !PLAYERS[renderEvents.pick]) {
@@ -997,9 +999,9 @@
       <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
       <div class="nm__bar">
         <div class="nm__when nl__when"><small>Played</small><strong>${esc(fmtDay(d))}</strong></div>
-        ${g.named || g.maps.length ? `<div class="nl__maps"><small>Maps</small>${mapStrip(g.named || g.maps.map((x, i) => ({ ...x, name: `Map ${i + 1}` })), false)}</div>` : `<div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>`}
-        <div class="nm__watch"><small>${t.out ? `Out in the ${esc(t.out)}` : "More"}</small>
-          <div class="nm__btns">${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">${t.id ? "Tournament" : "League"} ↗</a>` : ""}</div></div>
+        ${g.named || g.maps.length ? `<div class="nl__maps"><small>Maps</small>${mapStrip(g.named || g.maps.map((x, i) => ({ ...x, name: `Map ${i + 1}` })), false)}</div>` : (maps ? `<div class="nl__maps"><small>Map</small><ol>${maps}</ol></div>` : `<div class="nl__maps"><small>Series</small><strong>${win ? "Won" : "Lost"} ${esc(g.us)}–${esc(g.them)}</strong></div>`)}
+        <div class="nm__watch"><small>${t.resultText ? esc(t.resultText) : t.out ? `Out in the ${esc(t.out)}` : "More"}</small>
+          <div class="nm__btns">${t.links && (t.links.x || t.links.site) ? `<a class="btn btn--ghost" href="${esc(t.links.x || t.links.site)}" target="_blank" rel="noopener">${t.id ? "Tournament" : "League"} ↗</a>` : ""}</div></div>
       </div>
     </article>`;
   }
@@ -1023,20 +1025,27 @@
   }
 
   // full road through a tournament: played games, the next one, and every round still possible
-  const roadBlock = (t, ms, now, clickAttr) => {
+  // past: the step where MASQ went out gets the red dot, later rounds show "Not reached"
+  const roadBlock = (t, ms, now, clickAttr, past) => {
     let up = false;
-    const steps = ms.map((m) => {
-      const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
-      const cls = done ? "done" : (!up && (up = true)) ? "up" : "";
+    let outAt = -1;
+    if (past) ms.forEach((m, i) => { if (m.result || m.out) outAt = i; });
+    const steps = ms.map((m, i) => {
+      const d = new Date(m.time), done = !!m.result || !!m.badge || d.getTime() + matchLen(m) < now;
+      const miss = past && i > outAt;
+      const cls = miss ? "miss" : done ? "done" : (!up && (up = true)) ? "up" : "";
       const when = m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`;
       const opp = m.opponent ? `vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}` : m.vs ? `vs ${esc(m.vs)}` : "";
       const badge = m.result ? `<i class="road__res road__res--${+m.result.us > +m.result.them ? "w" : "l"}">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</i>`
+        : m.badge ? `<i class="road__res road__res--${esc(m.badge.kind || "")}">${esc(m.badge.text)}</i>`
+        : miss ? `<i class="road__res">Not reached</i>`
         : cls === "up" ? `<i class="road__res road__res--next">Next game</i>` : `<i class="road__res">${esc(m.note || "if we advance")}</i>`;
       const ca = clickAttr && m.result ? clickAttr(t, m) : "";
-      return `<li class="road__step ${cls}${m.final ? " road__step--final" : ""}${ca ? " is-click" : ""}"${ca}><span class="road__dot"></span><small>${esc(m.stage)}</small><b>${when}</b><em>${opp}</em>${badge}</li>`;
+      return `<li class="road__step ${cls}${i === outAt ? " is-out" : ""}${m.final ? " road__step--final" : ""}${ca ? " is-click" : ""}"${ca}><span class="road__dot"></span><small>${esc(m.stage)}</small><b>${when}</b><em>${opp}</em>${badge}</li>`;
     }).join("");
-    return `<div class="road"><p class="road__title">${up ? "Road to the grand final" : "Our results"}</p><ol class="road__list" style="--n:${ms.length}">${steps}</ol></div>`;
+    return `<div class="road"><p class="road__title">${past ? "Our run" : up ? "Road to the grand final" : "Our results"}</p><ol class="road__list" style="--n:${ms.length}">${steps}</ol></div>`;
   };
+
 
   // pop-up game graphic for a played match in Past tournaments
   let gmLastFocus = null;
@@ -1187,8 +1196,8 @@
     const card = (t, done) => {
       const done0 = done;
       const on = !done && new Date(t.start + "T00:00:00+01:00").getTime() <= now;
-      const ms = (t.matches || []).concat(done ? [] : t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
-      const tag = done ? (t.out ? `Out in the ${esc(t.out)}` : "Finished") : on ? "<i></i>Ongoing" : "Upcoming";
+      const ms = (t.matches || []).concat(t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
+      const tag = done ? (t.resultText ? esc(t.resultText) : t.out ? `Out in the ${esc(t.out)}` : "Finished") : on ? "<i></i>Ongoing" : "Upcoming";
       return `<article class="ev${on ? " is-on" : ""}${done ? " is-past" : ""}">
         <div class="ev__brand">${t.mark ? `<img src="${esc(t.mark)}" alt="" width="112" height="92">` : ""}</div>
         <div class="ev__main">
@@ -1196,7 +1205,7 @@
           <h3>${esc(t.name)}${t.edition ? ` <span>${esc(t.edition)}</span>` : ""}</h3>
           <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
           <p class="ev__meta">${esc(t.format || "")}</p>
-          ${ms.length && !t.road ? `<ol class="ev__path">${(() => { let up = false; return ms.map((m) => {
+          ${ms.length && !t.road && !done0 ? `<ol class="ev__path">${(() => { let up = false; return ms.map((m) => {
             const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
             const cls = done ? "done" : (!up && (up = true)) ? "up" : "";
             const ca = done0 && m.result ? gameAttr(t, m) : "";
@@ -1205,10 +1214,11 @@
           <div class="ev__links">
             ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">${streamName(t.links.stream)} ↗</a>` : ""}
             ${t.links && t.links.x ? `<a href="${esc(t.links.x)}" target="_blank" rel="noopener">X ↗</a>` : ""}
+            ${t.links && t.links.site ? `<a href="${esc(t.links.site)}" target="_blank" rel="noopener">Event page ↗</a>` : ""}
           </div>
         </div>
         ${prizeBlock(t, true)}
-        ${t.road && ms.length ? roadBlock(t, ms, now, done0 ? gameAttr : null) : ""}
+        ${(t.road || done0) && ms.length ? roadBlock(t, ms, now, done0 ? gameAttr : null, done0) : ""}
       </article>`;
     };
     box.innerHTML = up.length ? up.map((t) => card(t, false)).join("") : `<p class="ev__empty">No tournaments scheduled right now.</p>`;
