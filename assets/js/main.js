@@ -931,7 +931,7 @@
       const done = x.us != null && x.them != null;
       const state = done ? (+x.us > +x.them ? "w" : "l") : (live && !cur ? (cur = true, "live") : "tbd");
       const pick = x.pick ? (/^decider$/i.test(x.pick) ? "Decider" : `${esc(x.pick)} pick`) : "";
-      return `<li class="mp__map mp__map--${state}"><span class="mp__name">${esc(x.name || "TBA")}</span>${pick ? `<span class="mp__pick">${pick}</span>` : ""}<b class="mp__score">${done ? `${esc(x.us)}<i>–</i>${esc(x.them)}` : state === "live" ? `<span class="mp__live"><i></i>Live</span>` : "–"}</b></li>`;
+      return `<li class="mp__map mp__map--${state}"><span class="mp__name">${esc(x.name || "TBA")}</span>${pick ? `<span class="mp__pick">${pick}</span>` : ""}<b class="mp__score">${done ? `<span class="${+x.us > +x.them ? "mp__win" : "mp__lose"}">${esc(x.us)}</span><i>–</i><span class="${+x.them > +x.us ? "mp__win" : "mp__lose"}">${esc(x.them)}</span>` : state === "live" ? `<span class="mp__live"><i></i>Live</span>` : "–"}</b></li>`;
     }).join("")}</ol>`;
   };
   const seriesOf = (maps) => maps.reduce((s, x) => (x.us != null && x.them != null ? (+x.us > +x.them ? s[0]++ : s[1]++, s) : s), [0, 0]);

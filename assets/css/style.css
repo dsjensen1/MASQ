@@ -1230,8 +1230,8 @@ body.is-live .tw-link { color: var(--white); }
 .nl .nm__bar .mp__map { grid-template-columns: auto; grid-template-areas: "score" "name" "pick"; row-gap: 2px; }
 .nl .nm__bar .mp__score { justify-self: start; font-size: 46px; }
 .nl .nm__bar .mp__name { margin-top: 4px; }
-.nl .nm__bar .mp__map--w .mp__score { color: #fff; }
-.nl .nm__bar .mp__map--l .mp__score { color: var(--grey-2); }
+.nl .nm__bar .mp__score .mp__win { color: var(--red-2); }
+.nl .nm__bar .mp__score .mp__lose { color: #fff; }
 .nl .nm__bar .mp__map--w .mp__name { color: var(--red-2); }
 .nl .nm__btns { margin-top: 14px; }
 .nl .nm__btns .btn { padding: 0 0 4px; border: 0; border-bottom: 2px solid var(--red); background: none; }
