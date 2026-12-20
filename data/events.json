@@ -246,33 +246,41 @@
           "stage": "Qualifier 1",
           "bo": 1,
           "time": "2027-01-03T12:00:00+01:00",
-          "dateText": "3 Jan",
-          "note": "Sign-up opens 27 Dec"
+          "dateText": "3 Jan"
         },
         {
           "stage": "Qualifier 2",
           "bo": 1,
           "time": "2027-01-08T12:00:00+01:00",
           "dateText": "8–9 Jan",
-          "note": "Sign-up opens 3 Jan"
+          "note": "If not through yet"
         },
         {
           "stage": "Qualifier 3",
           "bo": 1,
           "time": "2027-01-10T12:00:00+01:00",
           "dateText": "10 Jan",
-          "note": "Sign-up opens 8 Jan"
+          "note": "If not through yet"
         },
         {
           "stage": "Qualifier 4",
           "bo": 1,
           "time": "2027-01-14T12:00:00+01:00",
           "dateText": "14–15 Jan",
-          "note": "Sign-up opens 10 Jan"
+          "note": "If not through yet"
+        },
+        {
+          "stage": "POWER Ligaen Season 34",
+          "time": "2027-01-18T12:00:00+01:00",
+          "dateText": "18 Jan – 20 Mar",
+          "note": "If we qualify",
+          "final": true
         }
       ],
       "logo": "assets/img/events/power-ligaen.png",
-      "mark": "assets/img/events/power-ligaen.png"
+      "mark": "assets/img/events/power-ligaen.png",
+      "road": true,
+      "roadTitle": "Road to POWER Ligaen"
     },
     {
       "id": "power-ligaen-s33",
