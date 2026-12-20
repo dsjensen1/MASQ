@@ -63,7 +63,14 @@
                 "them": 13
               }
             ]
-          }
+          },
+          "lineup": [
+            "bl4ze",
+            "crax",
+            "deeque",
+            "superflik",
+            "joker"
+          ]
         }
       ],
       "out": "Round of 16",
@@ -164,7 +171,14 @@
                 "them": 13
               }
             ]
-          }
+          },
+          "lineup": [
+            "bl4ze",
+            "crax",
+            "deeque",
+            "superflik",
+            "nikiodoz"
+          ]
         },
         {
           "stage": "Lower bracket R1",
@@ -202,7 +216,14 @@
                 "them": 13
               }
             ]
-          }
+          },
+          "lineup": [
+            "bl4ze",
+            "crax",
+            "deeque",
+            "superflik",
+            "nikiodoz"
+          ]
         }
       ],
       "next": [],
@@ -352,7 +373,14 @@
                 "them": 8
               }
             ]
-          }
+          },
+          "lineup": [
+            "inspire",
+            "superflik",
+            "redeye",
+            "z1noz",
+            "toby"
+          ]
         },
         {
           "stage": "Upper semi-final",
@@ -398,7 +426,14 @@
                 "them": 13
               }
             ]
-          }
+          },
+          "lineup": [
+            "inspire",
+            "superflik",
+            "redeye",
+            "z1noz",
+            "toby"
+          ]
         },
         {
           "stage": "Semi-final",
@@ -409,8 +444,39 @@
           "opponentCountry": "Denmark",
           "result": {
             "us": 0,
-            "them": 2
-          }
+            "them": 2,
+            "maps": [
+              {
+                "us": 7,
+                "them": 13
+              },
+              {
+                "us": 7,
+                "them": 13
+              }
+            ]
+          },
+          "lineup": [
+            "inspire",
+            "superflik",
+            "redeye",
+            "z1noz",
+            "toby"
+          ],
+          "maps": [
+            {
+              "name": "Mirage",
+              "pick": "MASQ",
+              "us": 7,
+              "them": 13
+            },
+            {
+              "name": "Nuke",
+              "pick": "Washed",
+              "us": 7,
+              "them": 13
+            }
+          ]
         },
         {
           "stage": "3rd place decider",
@@ -421,8 +487,49 @@
           "opponentCountry": "Denmark",
           "result": {
             "us": 1,
-            "them": 2
-          }
+            "them": 2,
+            "maps": [
+              {
+                "us": 4,
+                "them": 13
+              },
+              {
+                "us": 13,
+                "them": 10
+              },
+              {
+                "us": 8,
+                "them": 13
+              }
+            ]
+          },
+          "lineup": [
+            "inspire",
+            "superflik",
+            "redeye",
+            "z1noz",
+            "toby"
+          ],
+          "maps": [
+            {
+              "name": "Mirage",
+              "pick": "MASQ",
+              "us": 4,
+              "them": 13
+            },
+            {
+              "name": "Nuke",
+              "pick": "STATE",
+              "us": 13,
+              "them": 10
+            },
+            {
+              "name": "Inferno",
+              "pick": "Decider",
+              "us": 8,
+              "them": 13
+            }
+          ]
         }
       ],
       "next": [
