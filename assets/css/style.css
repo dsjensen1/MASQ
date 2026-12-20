@@ -1275,3 +1275,4 @@ body.is-live .tw-link { color: var(--white); }
 .nm:not(.nl) .nm__bar .mp__map { flex: none; max-width: none; padding: 0; border: 0; background: none; grid-template-columns: auto; grid-template-areas: "score" "name" "pick"; row-gap: 2px; }
 .nm:not(.nl) .nm__bar .mp__score { justify-self: start; font-size: 46px; }
 @media (max-width: 900px) { .nm:not(.nl) .nm__bar > .nm__watch { border-top: 0; } }
+.nm:not(.nl) .nm__bar > div + div { border-left: 0; border-top: 0; }
