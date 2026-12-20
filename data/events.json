@@ -288,7 +288,7 @@
         }
       ],
       "prize": {
-        "total": "95K DKK"
+        "total": "95.000 DKK"
       }
     },
     {
@@ -336,7 +336,7 @@
       "logo": "assets/img/events/power-ligaen.png",
       "mark": "assets/img/events/power-ligaen.png",
       "prize": {
-        "total": "95K DKK"
+        "total": "95.000 DKK"
       }
     },
     {
@@ -349,7 +349,7 @@
       "format": "Open qualifier · Online stage (Bo3) · 8-team LAN finals",
       "resultText": "Finished 4th",
       "prize": {
-        "total": "100K DKK"
+        "total": "100.000 DKK"
       },
       "links": {
         "site": "https://www.hltv.org/events/9145/power-ligaen-season-32",
