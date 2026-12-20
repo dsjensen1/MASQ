@@ -233,7 +233,7 @@
     {
       "id": "power-ligaen-s34-qual",
       "name": "POWER Ligaen",
-      "edition": "Season 34 Qualifiers",
+      "edition": "Season 34 Open Qualifiers",
       "start": "2027-01-03",
       "end": "2027-01-15",
       "region": "Denmark · Online",
@@ -243,21 +243,21 @@
       },
       "next": [
         {
-          "stage": "Qualifier 2",
+          "stage": "Open Qualifier 2",
           "bo": 1,
           "time": "2027-01-08T12:00:00+01:00",
           "dateText": "8–9 Jan",
           "note": "If not through yet"
         },
         {
-          "stage": "Qualifier 3",
+          "stage": "Open Qualifier 3",
           "bo": 1,
           "time": "2027-01-10T12:00:00+01:00",
           "dateText": "10 Jan",
           "note": "If not through yet"
         },
         {
-          "stage": "Qualifier 4",
+          "stage": "Open Qualifier 4",
           "bo": 1,
           "time": "2027-01-14T12:00:00+01:00",
           "dateText": "14–15 Jan",
@@ -277,7 +277,7 @@
       "roadTitle": "Road to POWER Ligaen",
       "matches": [
         {
-          "stage": "Qualifier 1",
+          "stage": "Open Qualifier 1",
           "bo": 1,
           "time": "2027-01-03T20:00:00+01:00",
           "dateText": "3 Jan",
@@ -306,9 +306,9 @@
       },
       "matches": [
         {
-          "stage": "Qualifier",
+          "stage": "Open Qualifier 4",
           "time": "2026-08-20T12:00:00+02:00",
-          "dateText": "Open Qualifier #4",
+          "dateText": "Online",
           "badge": {
             "text": "Qualified",
             "kind": "w"
@@ -357,9 +357,9 @@
       },
       "matches": [
         {
-          "stage": "Qualifier",
+          "stage": "Open Qualifier 1",
           "time": "2026-04-01T12:00:00+02:00",
-          "dateText": "Open Qualifier #1",
+          "dateText": "Online",
           "badge": {
             "text": "Qualified",
             "kind": "w"
