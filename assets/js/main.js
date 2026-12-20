@@ -377,6 +377,7 @@
 
   /* ---------- player profiles ---------- */
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
+  // current roster only (same as the roster section); gameday graphics pick their player from here
   const PLAYERS = {
     bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP · Stand-in", flag: "dk", country: "Denmark", born: "2013-06-18",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
                  clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
@@ -385,8 +386,6 @@
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
                  bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
     deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark", born: "2003-07-17",     links: [X("deequecs"), { label: "HLTV", href: "https://www.hltv.org/player/26397/deeque" }],
-                 bio: "Rifler in the MASQ starting five in POWER Ligaen." },
-    superflik: { num: "05", name: "Superflik", role: "Rifler", flag: "rs", country: "Serbia", born: "2003-02-04",     links: [X("superflikCS2"), { label: "HLTV", href: "https://www.hltv.org/player/22872/superflik" }],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
     nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", flag: "dk", country: "Denmark", born: "1991-06-14", links: [X("nikiodoz_")],
                  bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }

@@ -27,7 +27,6 @@ const ROSTER = {
   bl4ze:     { steam: ["76561199223906381"],  names: ["bl4ze", "blaze"] },
   crax:      { steam: ["76561198838416894"],  names: ["crax"] },
   deeque:    { steam: ["76561198094184035"],  names: ["deeque"] },
-  superflik: { steam: ["76561198259435197"],  names: ["superflik"] },
 };
 
 const MAPS = { de_dust2: "Dust 2", de_inferno: "Inferno", de_nuke: "Nuke", de_ancient: "Ancient", de_anubis: "Anubis", de_mirage: "Mirage", de_overpass: "Overpass", de_vertigo: "Vertigo", de_train: "Train", de_cache: "Cache" };
