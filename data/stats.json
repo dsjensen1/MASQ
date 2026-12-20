@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:14:45.506Z",
+  "updated": "2026-12-20T21:04:16.326Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -130,16 +130,6 @@
       "opening": 45.4,
       "kills": 473
     },
-    "superflik": {
-      "rating": 0.97,
-      "maps": 32,
-      "adr": 75.2,
-      "kd": 0.87,
-      "hs": 51,
-      "kast": 68.8,
-      "opening": 45.7,
-      "kills": 486
-    },
     "crax": {
       "rating": 1.27,
       "maps": 33,
@@ -172,17 +162,6 @@
         "rating": 1.01,
         "kd": 0.96,
         "kills": 25
-      }
-    ],
-    "superflik": [
-      {
-        "season": "S32",
-        "team": "MASQ",
-        "maps": 20,
-        "playoffMaps": 9,
-        "rating": 0.99,
-        "kd": 0.9,
-        "kills": 300
       }
     ]
   },
