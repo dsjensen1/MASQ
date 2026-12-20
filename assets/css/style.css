@@ -1236,3 +1236,6 @@ body.is-live .tw-link { color: var(--white); }
 .nl .nm__btns { margin-top: 14px; }
 .nl .nm__btns .btn { padding: 0 0 4px; border: 0; border-bottom: 2px solid var(--red); background: none; }
 @media (max-width: 900px) { .nl .nm__bar > .nm__watch { border-top: 0 !important; } .nl .nm__bar .mp { justify-content: center; } }
+.nl .nm__bar .mp__score i { color: #fff; }
+.nl__num, .nl__num i { color: #fff; }
+.nl__num b.w { color: var(--red-2); }
