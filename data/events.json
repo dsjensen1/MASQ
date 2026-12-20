@@ -243,12 +243,6 @@
       },
       "next": [
         {
-          "stage": "Qualifier 1",
-          "bo": 1,
-          "time": "2027-01-03T12:00:00+01:00",
-          "dateText": "3 Jan"
-        },
-        {
           "stage": "Qualifier 2",
           "bo": 1,
           "time": "2027-01-08T12:00:00+01:00",
@@ -280,7 +274,19 @@
       "logo": "assets/img/events/power-ligaen.png",
       "mark": "assets/img/events/power-ligaen.png",
       "road": true,
-      "roadTitle": "Road to POWER Ligaen"
+      "roadTitle": "Road to POWER Ligaen",
+      "matches": [
+        {
+          "stage": "Qualifier 1",
+          "bo": 1,
+          "time": "2027-01-03T20:00:00+01:00",
+          "dateText": "3 Jan",
+          "timeTBA": true,
+          "opponent": "TBA",
+          "opponentFlag": "dk",
+          "opponentCountry": "Denmark"
+        }
+      ]
     },
     {
       "id": "power-ligaen-s33",
