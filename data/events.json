@@ -190,7 +190,8 @@
         }
       ],
       "next": [],
-      "road": true
+      "road": true,
+      "out": "Lower bracket R1"
     },
     {
       "id": "power-ligaen-s34-qual",

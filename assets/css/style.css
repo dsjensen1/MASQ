@@ -1241,3 +1241,7 @@ body.is-live .tw-link { color: var(--white); }
 .nl__num b.w { color: var(--red-2); }
 .nl__num { text-shadow: 0 2px 14px rgba(0,0,0,.6), 0 10px 40px rgba(0,0,0,.9); }
 .nl__num i { text-shadow: 0 0 8px rgba(0,0,0,.9), 0 2px 14px rgba(0,0,0,.7); }
+/* past tournaments tab */
+.ev-list[hidden] { display: none; }
+.ev.is-past .ev__tag { color: var(--grey-2); }
+.ev__empty { margin: 0; color: var(--grey-1); }

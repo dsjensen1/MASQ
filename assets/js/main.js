@@ -895,7 +895,7 @@
   /* ---------- reveal ---------- */
 
   /* ---------- next match + upcoming tournaments (data/events.json) ---------- */
-  let EVENTS = {"updated":"2026-12-20","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus","maps":[{"name":"Anubis","pick":"1wing lab","us":8,"them":13},{"name":"Nuke","pick":"MASQ","us":10,"them":13}],"result":{"us":0,"them":2,"maps":[{"us":8,"them":13},{"us":10,"them":13}]}}],"next":[],"road":true},{"id":"power-ligaen-s34-qual","name":"POWER Ligaen","edition":"Season 34 Qualifiers","start":"2027-01-03","end":"2027-01-15","region":"Denmark · Online","format":"4 open qualifiers · 2 POWER Ligaen spots each · Double elimination · Bo1, Bo3 deciders","links":{"stream":"https://www.twitch.tv/dust2dk"},"next":[{"stage":"Qualifier 1","bo":1,"time":"2027-01-03T12:00:00+01:00","dateText":"3 Jan","note":"Sign-up opens 27 Dec"},{"stage":"Qualifier 2","bo":1,"time":"2027-01-08T12:00:00+01:00","dateText":"8–9 Jan","note":"Sign-up opens 3 Jan"},{"stage":"Qualifier 3","bo":1,"time":"2027-01-10T12:00:00+01:00","dateText":"10 Jan","note":"Sign-up opens 8 Jan"},{"stage":"Qualifier 4","bo":1,"time":"2027-01-14T12:00:00+01:00","dateText":"14–15 Jan","note":"Sign-up opens 10 Jan"}]}]}; // fallback copy of data/events.json
+  let EVENTS = {"updated":"2026-12-20","tournaments":[{"id":"prime-circuit-s1","name":"PRIME CIRCUIT","edition":"Series 1","logo":"assets/img/events/prime-circuit-series1.png","mark":"assets/img/events/prime-circuit-mark.png","start":"2026-12-10","end":"2026-12-14","region":"Europe · Online","format":"16 teams · Single elimination · All Bo3","prize":{"total":"$5,000","split":[["1st","$3,000"],["2nd","$1,000"],["3rd","$500"],["4th","$500"]]},"links":{"x":"https://x.com/prime_circuit01","stream":"https://www.twitch.tv/prime_community_a"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-10T21:00:00+01:00","opponent":"Banger Gang","opponentLogo":"assets/img/teams/banger-gang.png","stream":"https://www.twitch.tv/prime_community_a","opponentFlag":"tr","opponentCountry":"Turkey","result":{"us":1,"them":2,"maps":[{"us":8,"them":13},{"us":13,"them":9},{"us":9,"them":13}]}}],"out":"Round of 16"},{"id":"cct-contenders-eu12","name":"CCT Contenders","edition":"Europe #12","logo":"assets/img/events/cct-logo.png","mark":"assets/img/events/cct-mark.png","start":"2026-12-13","end":"2026-12-21","region":"Europe · Online","format":"16 teams · Double elimination · All Bo3","vrs":true,"prize":{"total":"$2,500","split":[["1st","$1,250"],["2nd","$750"],["3rd","$500"]]},"links":{"x":"https://x.com/CCT_CS","stream":"https://kick.com/cct_cs3"},"matches":[{"stage":"Round of 16","bo":3,"time":"2026-12-13T20:00:00+01:00","opponent":"DNK","opponentLogo":"assets/img/teams/dnk.png","opponentFlag":"kz","opponentCountry":"Kazakhstan","stream":"https://kick.com/cct_cs3","sponsor":"vitaminwell","maps":[{"name":"Cache","pick":"DNK","us":4,"them":13},{"name":"Ancient","pick":"MASQ","us":13,"them":11},{"name":"Anubis","pick":"Decider","us":4,"them":13}],"result":{"us":1,"them":2,"maps":[{"us":4,"them":13},{"us":13,"them":11},{"us":4,"them":13}]}},{"stage":"Lower bracket R1","bo":3,"time":"2026-12-16T20:00:00+01:00","opponent":"1wing lab","stream":"https://kick.com/cct_cs3","sponsor":"barebells","opponentFlag":"by","opponentCountry":"Belarus","maps":[{"name":"Anubis","pick":"1wing lab","us":8,"them":13},{"name":"Nuke","pick":"MASQ","us":10,"them":13}],"result":{"us":0,"them":2,"maps":[{"us":8,"them":13},{"us":10,"them":13}]}}],"next":[],"road":true,"out":"Lower bracket R1"},{"id":"power-ligaen-s34-qual","name":"POWER Ligaen","edition":"Season 34 Qualifiers","start":"2027-01-03","end":"2027-01-15","region":"Denmark · Online","format":"4 open qualifiers · 2 POWER Ligaen spots each · Double elimination · Bo1, Bo3 deciders","links":{"stream":"https://www.twitch.tv/dust2dk"},"next":[{"stage":"Qualifier 1","bo":1,"time":"2027-01-03T12:00:00+01:00","dateText":"3 Jan","note":"Sign-up opens 27 Dec"},{"stage":"Qualifier 2","bo":1,"time":"2027-01-08T12:00:00+01:00","dateText":"8–9 Jan","note":"Sign-up opens 3 Jan"},{"stage":"Qualifier 3","bo":1,"time":"2027-01-10T12:00:00+01:00","dateText":"10 Jan","note":"Sign-up opens 8 Jan"},{"stage":"Qualifier 4","bo":1,"time":"2027-01-14T12:00:00+01:00","dateText":"14–15 Jan","note":"Sign-up opens 10 Jan"}]}]}; // fallback copy of data/events.json
   const TZ = "Europe/Copenhagen";
   // a match counts as live for 1 hour per map in the series: Bo1 = 1 h, Bo3 = 3 h, Bo5 = 5 h
   const matchLen = (m) => (Number(m && m.bo) || 3) * 3600e3;
@@ -1032,6 +1032,17 @@
     return `<div class="road"><p class="road__title">${up ? "Road to the grand final" : "Our results"}</p><ol class="road__list" style="--n:${ms.length}">${steps}</ol></div>`;
   };
 
+  function setEvTab(v) {
+    renderEvents.evTab = v;
+    const upOn = v === "up";
+    $("#ev-list").hidden = !upOn; $("#ev-past").hidden = upOn;
+    [["#tab-evup", upOn], ["#tab-evpast", !upOn]].forEach(([sel, on]) => { const b = $(sel); if (b) { b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; } });
+    $("#ev-title").textContent = upOn ? "Tournaments" : "Past tournaments";
+    $("#ev-eyebrow").textContent = upOn ? "Upcoming" : "Results";
+    $("#ev-aside").textContent = upOn ? "Where MASQ competes next, with format and prize pool." : "Where MASQ has competed and how far we went.";
+  }
+  $("#tab-evup") && $("#tab-evup").addEventListener("click", () => setEvTab("up"));
+  $("#tab-evpast") && $("#tab-evpast").addEventListener("click", () => setEvTab("past"));
   function renderEvents() {
     const now = Date.now(), list = (EVENTS && EVENTS.tournaments) || [];
     // next match: first match not finished yet (start + 3 h) across all tournaments
@@ -1135,18 +1146,21 @@
     } else if (nm) nm.innerHTML = "";
     renderLast(list, now, !!nx);
 
-    // upcoming / ongoing tournaments (until the day after they end)
-    const up = list.filter((t) => !t.out && new Date(t.end + "T23:59:59+01:00").getTime() >= now)
-      .sort((a, b) => a.start.localeCompare(b.start));
-    const evSec = $("#tournaments"), box = $("#ev-list");
-    if (!up.length || !box) { if (evSec) evSec.hidden = true; return; }
-    box.innerHTML = up.map((t) => {
-      const on = new Date(t.start + "T00:00:00+01:00").getTime() <= now;
-      const ms = (t.matches || []).concat(t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
-      return `<article class="ev${on ? " is-on" : ""}">
+    // upcoming / ongoing tournaments stay until the day after their last scheduled day;
+    // after that, or once MASQ is out, they move to the Past tab
+    const isPast = (t) => !!t.out || new Date(t.end + "T23:59:59+01:00").getTime() < now;
+    const up = list.filter((t) => !isPast(t)).sort((a, b) => a.start.localeCompare(b.start));
+    const past = list.filter(isPast).sort((a, b) => b.end.localeCompare(a.end));
+    const evSec = $("#tournaments"), box = $("#ev-list"), pbox = $("#ev-past"), etabs = $("#ev-tabs");
+    if ((!up.length && !past.length) || !box) { if (evSec) evSec.hidden = true; return; }
+    const card = (t, done) => {
+      const on = !done && new Date(t.start + "T00:00:00+01:00").getTime() <= now;
+      const ms = (t.matches || []).concat(done ? [] : t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
+      const tag = done ? (t.out ? `Out in the ${esc(t.out)}` : "Finished") : on ? "<i></i>Ongoing" : "Upcoming";
+      return `<article class="ev${on ? " is-on" : ""}${done ? " is-past" : ""}">
         <div class="ev__brand">${t.mark ? `<img src="${esc(t.mark)}" alt="" width="112" height="92">` : ""}</div>
         <div class="ev__main">
-          <span class="ev__tag">${on ? "<i></i>Ongoing" : "Upcoming"}</span>${t.vrs ? `<span class="ev__vrs" title="Valve Regional Standings ranked event">VRS ranked</span>` : ""}
+          <span class="ev__tag">${tag}</span>${t.vrs ? `<span class="ev__vrs" title="Valve Regional Standings ranked event">VRS ranked</span>` : ""}
           <h3>${esc(t.name)}${t.edition ? ` <span>${esc(t.edition)}</span>` : ""}</h3>
           <p class="ev__meta">${esc(fmtRange(t.start, t.end))} · ${esc(t.region || "")}</p>
           <p class="ev__meta">${esc(t.format || "")}</p>
@@ -1163,7 +1177,13 @@
         ${prizeBlock(t, true)}
         ${t.road && ms.length ? roadBlock(t, ms, now) : ""}
       </article>`;
-    }).join("");
+    };
+    box.innerHTML = up.length ? up.map((t) => card(t, false)).join("") : `<p class="ev__empty">No tournaments scheduled right now.</p>`;
+    if (pbox) pbox.innerHTML = past.map((t) => card(t, true)).join("");
+    if (etabs) {
+      etabs.hidden = !past.length;
+      if (!renderEvents.evTab) setEvTab(up.length ? "up" : "past");
+    }
     evSec.hidden = false;
   }
   renderEvents();

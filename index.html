@@ -264,11 +264,16 @@
     <section class="section events" id="tournaments" aria-labelledby="ev-title" hidden>
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow">Upcoming</p>
+          <p class="eyebrow" id="ev-eyebrow">Upcoming</p>
           <h2 class="title" id="ev-title">Tournaments</h2>
-          <p class="sec-head__aside">Where MASQ competes next, with format and prize pool.</p>
+          <p class="sec-head__aside" id="ev-aside">Where MASQ competes next, with format and prize pool.</p>
         </header>
-        <div class="ev-list" id="ev-list"></div>
+        <div class="rc-view nm-tabs" id="ev-tabs" role="tablist" aria-label="Tournament view" hidden>
+          <button type="button" role="tab" id="tab-evup" aria-controls="ev-list" aria-selected="true">Upcoming</button>
+          <button type="button" role="tab" id="tab-evpast" aria-controls="ev-past" aria-selected="false" tabindex="-1">Past tournaments</button>
+        </div>
+        <div class="ev-list" id="ev-list" role="tabpanel" aria-labelledby="tab-evup"></div>
+        <div class="ev-list" id="ev-past" role="tabpanel" aria-labelledby="tab-evpast" hidden></div>
       </div>
     </section>
 
