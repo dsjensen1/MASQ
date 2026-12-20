@@ -1239,3 +1239,4 @@ body.is-live .tw-link { color: var(--white); }
 .nl .nm__bar .mp__score i { color: #fff; }
 .nl__num, .nl__num i { color: #fff; }
 .nl__num b.w { color: var(--red-2); }
+.nl__num { text-shadow: 0 2px 14px rgba(0,0,0,.6), 0 10px 40px rgba(0,0,0,.9); }
