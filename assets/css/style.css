@@ -1174,7 +1174,7 @@ body.is-live .tw-link { color: var(--white); }
 @media (max-width: 640px) { .hero__word--logo { height: 56vh; top: 30%; } }
 
 /* tournament: full road to the grand final */
-.road { grid-column: 1 / -1; margin-top: 8px; padding-top: 26px; border-top: 1px solid var(--line); }
+.road { grid-column: 1 / -1; margin-top: 8px; padding-top: 26px; }
 .road__title { margin: 0 0 18px; font: 700 12px var(--f-sub); letter-spacing: .24em; text-transform: uppercase; color: var(--grey-1); }
 .road__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 0; position: relative; }
 .road__list::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--line-2); }
