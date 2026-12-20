@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "tournaments": [
     {
       "id": "prime-circuit-s1",
@@ -191,6 +191,48 @@
       ],
       "next": [],
       "road": true
+    },
+    {
+      "id": "power-ligaen-s34-qual",
+      "name": "POWER Ligaen",
+      "edition": "Season 34 Qualifiers",
+      "start": "2027-01-03",
+      "end": "2027-01-15",
+      "region": "Denmark · Online",
+      "format": "4 open qualifiers · 2 POWER Ligaen spots each · Double elimination · Bo1, Bo3 deciders",
+      "links": {
+        "stream": "https://www.twitch.tv/dust2dk"
+      },
+      "next": [
+        {
+          "stage": "Qualifier 1",
+          "bo": 1,
+          "time": "2027-01-03T12:00:00+01:00",
+          "dateText": "3 Jan",
+          "note": "Sign-up opens 27 Dec"
+        },
+        {
+          "stage": "Qualifier 2",
+          "bo": 1,
+          "time": "2027-01-08T12:00:00+01:00",
+          "dateText": "8–9 Jan",
+          "note": "Sign-up opens 3 Jan"
+        },
+        {
+          "stage": "Qualifier 3",
+          "bo": 1,
+          "time": "2027-01-10T12:00:00+01:00",
+          "dateText": "10 Jan",
+          "note": "Sign-up opens 8 Jan"
+        },
+        {
+          "stage": "Qualifier 4",
+          "bo": 1,
+          "time": "2027-01-14T12:00:00+01:00",
+          "dateText": "14–15 Jan",
+          "note": "Sign-up opens 10 Jan"
+        }
+      ]
     }
   ]
 }
