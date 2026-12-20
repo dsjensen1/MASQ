@@ -1205,7 +1205,6 @@ body.is-live .tw-link { color: var(--white); }
 
 /* news archive link, second TBA card */
 .news__more { margin: 22px 0 0; }
-.card--tba-2 img { transform: scaleX(-1); }
 
 /* news graphics blend into the post card */
 .post--media { align-items: stretch; }
