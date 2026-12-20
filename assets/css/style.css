@@ -1245,3 +1245,17 @@ body.is-live .tw-link { color: var(--white); }
 .ev-list[hidden] { display: none; }
 .ev.is-past .ev__tag { color: var(--grey-2); }
 .ev__empty { margin: 0; color: var(--grey-1); }
+/* past tournaments: click a game to open its graphic */
+.ev.is-past .is-click { cursor: pointer; transition: background .2s, border-color .2s; }
+.ev.is-past .ev__path li.is-click { opacity: 1; }
+.ev.is-past .ev__path li.is-click:hover { border-color: var(--red); background: rgba(225,10,10,.06); }
+.ev.is-past .road__step.is-click:hover b { color: var(--red-2); }
+.ev.is-past .is-click:hover::after { color: #fff; }
+.ev.is-past .is-click:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.ev.is-past .is-click::after { content: "Show game ↗"; display: block; margin-top: 6px; font: 700 11px var(--f-sub); letter-spacing: .16em; text-transform: uppercase; color: var(--red-2); }
+.gm-open { overflow: hidden; }
+.gm { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 76px 24px 24px; background: rgba(0,0,0,.82); backdrop-filter: blur(4px); overflow-y: auto; }
+.gm__box { position: relative; width: min(1240px, 100%); }
+.gm__x { position: absolute; top: -54px; right: 0; z-index: 10; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(0,0,0,.7); color: #fff; font: 400 28px/1 var(--f-body); cursor: pointer; }
+.gm__x:hover { border-color: #fff; background: var(--red); }
+@media (max-width: 900px) { .gm { padding: 10px; place-items: start center; } }

@@ -967,17 +967,9 @@
   $("#nm-tabs") && $("#nm-tabs").addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const v = nmView === "next" ? "last" : "next"; setMatchView(v); $(v === "next" ? "#tab-next" : "#tab-last").focus(); }
   });
-  function renderLast(list, now, hasNext) {
-    const games = [];
-    list.forEach((t) => (t.matches || []).forEach((m) => { if (m.result) games.push({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null }); }));
-    ((STATS && STATS.matches) || []).forEach((p) => games.push({
-      t: { name: "POWER Ligaen", links: { x: "https://liga.dust2.dk" } },
-      m: { stage: p.stage === "Playoff" ? "POWER Ligaen · Playoffs" : "POWER Ligaen", opponent: p.opponent, bo: p.bo3 ? 3 : 1, opponentLogo: logoFor(p.opponent) },
-      at: new Date(p.date).getTime(), us: p.us, them: p.them, maps: [], map: p.map,
-    }));
-    const g = games.filter((x) => x.at <= now).sort((a, b) => b.at - a.at)[0];
-    const sec = $("#next"), box = $("#nl"), tabs = $("#nm-tabs");
-    if (!g) { box.innerHTML = ""; tabs.hidden = true; sec.hidden = !hasNext; if (hasNext) setMatchView("next"); return; }
+  // game graphic for one played match (Last game card, and the pop-up from Past tournaments)
+  const gameOf = (t, m) => ({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null });
+  function gameCard(g) {
     const { t, m, at } = g, d = new Date(at), win = +g.us > +g.them;
     if (!renderEvents.pick || !PLAYERS[renderEvents.pick]) {
       let last = null; try { last = localStorage.getItem("masq-nm-pick"); } catch (e) {}
@@ -987,7 +979,7 @@
     }
     const pk = renderEvents.pick, pl = PLAYERS[pk];
     const maps = g.maps.length ? g.maps.map((x) => `<li class="${+x.us > +x.them ? "w" : "l"}">${esc(x.us)}–${esc(x.them)}</li>`).join("") : g.map ? `<li>${esc(g.map)}</li>` : "";
-    box.innerHTML = `<article class="nm nl ${win ? "is-win" : "is-loss"}">
+    return `<article class="nm nl ${win ? "is-win" : "is-loss"}">
       <div class="nm__glow" aria-hidden="true"></div>
       <img class="nm__player" src="assets/img/players/${esc(pk)}.webp${IMG_V}" alt="" width="900" height="1213">
       <div class="nm__top">
@@ -1005,11 +997,24 @@
       <p class="nm__tag"><b>${esc(pl.name)}</b> · ${esc(pl.role)}</p>
       <div class="nm__bar">
         <div class="nm__when nl__when"><small>Played</small><strong>${esc(fmtDay(d))}</strong></div>
-        ${g.named ? `<div class="nl__maps"><small>Maps</small>${mapStrip(g.named, false)}</div>` : `<div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>`}
+        ${g.named || g.maps.length ? `<div class="nl__maps"><small>Maps</small>${mapStrip(g.named || g.maps.map((x, i) => ({ ...x, name: `Map ${i + 1}` })), false)}</div>` : `<div class="nl__maps"><small>${g.maps.length ? "Maps · MASQ first" : "Map"}</small><ol>${maps}</ol></div>`}
         <div class="nm__watch"><small>${t.out ? `Out in the ${esc(t.out)}` : "More"}</small>
           <div class="nm__btns">${t.links && t.links.x ? `<a class="btn btn--ghost" href="${esc(t.links.x)}" target="_blank" rel="noopener">${t.id ? "Tournament" : "League"} ↗</a>` : ""}</div></div>
       </div>
     </article>`;
+  }
+  function renderLast(list, now, hasNext) {
+    const games = [];
+    list.forEach((t) => (t.matches || []).forEach((m) => { if (m.result) games.push({ t, m, at: new Date(m.time).getTime(), us: m.result.us, them: m.result.them, maps: m.result.maps || [], named: (m.maps || m.result.maps || []).some((x) => x.name) ? (m.maps || m.result.maps) : null }); }));
+    ((STATS && STATS.matches) || []).forEach((p) => games.push({
+      t: { name: "POWER Ligaen", links: { x: "https://liga.dust2.dk" } },
+      m: { stage: p.stage === "Playoff" ? "POWER Ligaen · Playoffs" : "POWER Ligaen", opponent: p.opponent, bo: p.bo3 ? 3 : 1, opponentLogo: logoFor(p.opponent) },
+      at: new Date(p.date).getTime(), us: p.us, them: p.them, maps: [], map: p.map,
+    }));
+    const g = games.filter((x) => x.at <= now).sort((a, b) => b.at - a.at)[0];
+    const sec = $("#next"), box = $("#nl"), tabs = $("#nm-tabs");
+    if (!g) { box.innerHTML = ""; tabs.hidden = true; sec.hidden = !hasNext; if (hasNext) setMatchView("next"); return; }
+    box.innerHTML = gameCard(g);
     tabs.hidden = !hasNext;
     sec.hidden = false;
     if (!hasNext) setMatchView("last");
@@ -1018,7 +1023,7 @@
   }
 
   // full road through a tournament: played games, the next one, and every round still possible
-  const roadBlock = (t, ms, now) => {
+  const roadBlock = (t, ms, now, clickAttr) => {
     let up = false;
     const steps = ms.map((m) => {
       const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
@@ -1027,11 +1032,35 @@
       const opp = m.opponent ? `vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}` : m.vs ? `vs ${esc(m.vs)}` : "";
       const badge = m.result ? `<i class="road__res road__res--${+m.result.us > +m.result.them ? "w" : "l"}">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</i>`
         : cls === "up" ? `<i class="road__res road__res--next">Next game</i>` : `<i class="road__res">${esc(m.note || "if we advance")}</i>`;
-      return `<li class="road__step ${cls}${m.final ? " road__step--final" : ""}"><span class="road__dot"></span><small>${esc(m.stage)}</small><b>${when}</b><em>${opp}</em>${badge}</li>`;
+      const ca = clickAttr && m.result ? clickAttr(t, m) : "";
+      return `<li class="road__step ${cls}${m.final ? " road__step--final" : ""}${ca ? " is-click" : ""}"${ca}><span class="road__dot"></span><small>${esc(m.stage)}</small><b>${when}</b><em>${opp}</em>${badge}</li>`;
     }).join("");
     return `<div class="road"><p class="road__title">${up ? "Road to the grand final" : "Our results"}</p><ol class="road__list" style="--n:${ms.length}">${steps}</ol></div>`;
   };
 
+  // pop-up game graphic for a played match in Past tournaments
+  let gmLastFocus = null;
+  function closeGame() {
+    const gm = $("#gm"); if (!gm) return;
+    gm.remove(); document.documentElement.classList.remove("gm-open");
+    if (gmLastFocus) gmLastFocus.focus();
+  }
+  function openGame(g, from) {
+    closeGame(); gmLastFocus = from || null;
+    const gm = document.createElement("div");
+    gm.id = "gm"; gm.className = "gm"; gm.setAttribute("role", "dialog"); gm.setAttribute("aria-modal", "true"); gm.setAttribute("aria-label", `MASQ vs ${g.m.opponent || ""}`);
+    gm.innerHTML = `<div class="gm__box"><button type="button" class="gm__x" aria-label="Close">×</button>${gameCard(g)}</div>`;
+    document.body.appendChild(gm); document.documentElement.classList.add("gm-open");
+    gm.addEventListener("click", (e) => { if (e.target === gm || e.target.closest(".gm__x")) closeGame(); });
+    gm.querySelector(".gm__x").focus();
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#gm")) closeGame(); });
+  const pastBox = $("#ev-past");
+  if (pastBox) {
+    const pick = (e) => { const el = e.target.closest("[data-game]"); const g = el && renderEvents.games && renderEvents.games[+el.dataset.game]; if (g) { e.preventDefault(); openGame(g, el); } };
+    pastBox.addEventListener("click", pick);
+    pastBox.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") pick(e); });
+  }
   function setEvTab(v) {
     renderEvents.evTab = v;
     const upOn = v === "up";
@@ -1153,7 +1182,10 @@
     const past = list.filter(isPast).sort((a, b) => b.end.localeCompare(a.end));
     const evSec = $("#tournaments"), box = $("#ev-list"), pbox = $("#ev-past"), etabs = $("#ev-tabs");
     if ((!up.length && !past.length) || !box) { if (evSec) evSec.hidden = true; return; }
+    const GAMES = [];
+    const gameAttr = (t, m) => { GAMES.push(gameOf(t, m)); return ` data-game="${GAMES.length - 1}" role="button" tabindex="0" aria-label="Show game vs ${esc(m.opponent || "")}"`; };
     const card = (t, done) => {
+      const done0 = done;
       const on = !done && new Date(t.start + "T00:00:00+01:00").getTime() <= now;
       const ms = (t.matches || []).concat(done ? [] : t.next || []).filter((m) => m.time).sort((a, b) => a.time.localeCompare(b.time));
       const tag = done ? (t.out ? `Out in the ${esc(t.out)}` : "Finished") : on ? "<i></i>Ongoing" : "Upcoming";
@@ -1167,7 +1199,8 @@
           ${ms.length && !t.road ? `<ol class="ev__path">${(() => { let up = false; return ms.map((m) => {
             const d = new Date(m.time), done = !!m.result || d.getTime() + matchLen(m) < now;
             const cls = done ? "done" : (!up && (up = true)) ? "up" : "";
-            return `<li class="${cls}"><span>${esc(m.stage)}</span><b>${m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>${esc(m.note || "if we advance")}</em>`}${m.result ? `<em class="ev__res">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</em>` : ""}</li>`;
+            const ca = done0 && m.result ? gameAttr(t, m) : "";
+            return `<li class="${cls}${ca ? " is-click" : ""}"${ca}><span>${esc(m.stage)}</span><b>${m.dateText ? esc(m.dateText) : `${esc(fmtDay(d))} · ${esc(fmtTime(d))}`}</b>${m.opponent ? `<em>vs ${esc(m.opponent)}${m.opponentFlag ? ` <i class="flag flag--${esc(m.opponentFlag)}"></i>` : ""}</em>` : `<em>${esc(m.note || "if we advance")}</em>`}${m.result ? `<em class="ev__res">${+m.result.us > +m.result.them ? "Won" : "Lost"} ${esc(m.result.us)}–${esc(m.result.them)}</em>` : ""}</li>`;
           }).join(""); })()}</ol>` : ""}
           <div class="ev__links">
             ${t.links && t.links.stream ? `<a href="${esc(t.links.stream)}" target="_blank" rel="noopener">${streamName(t.links.stream)} ↗</a>` : ""}
@@ -1175,11 +1208,12 @@
           </div>
         </div>
         ${prizeBlock(t, true)}
-        ${t.road && ms.length ? roadBlock(t, ms, now) : ""}
+        ${t.road && ms.length ? roadBlock(t, ms, now, done0 ? gameAttr : null) : ""}
       </article>`;
     };
     box.innerHTML = up.length ? up.map((t) => card(t, false)).join("") : `<p class="ev__empty">No tournaments scheduled right now.</p>`;
     if (pbox) pbox.innerHTML = past.map((t) => card(t, true)).join("");
+    renderEvents.games = GAMES;
     if (etabs) {
       etabs.hidden = !past.length;
       if (!renderEvents.evTab) setEvTab(up.length ? "up" : "past");
