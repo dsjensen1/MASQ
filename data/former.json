@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T18:18:56.561Z",
+  "updated": "2026-12-21T20:21:13.920Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -165,7 +165,7 @@
           "team": "WAZABI",
           "maps": 7,
           "playoffMaps": 0,
-          "rating": 0.93,
+          "rating": 0.98,
           "kd": 0.88,
           "kills": 101
         }
