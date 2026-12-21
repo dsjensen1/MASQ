@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T21:04:16.326Z",
+  "updated": "2026-12-21T21:21:46.912Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -159,7 +159,7 @@
         "team": "SERA Esport",
         "maps": 2,
         "playoffMaps": 0,
-        "rating": 1.01,
+        "rating": 0.89,
         "kd": 0.96,
         "kills": 25
       }
