@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T17:14:44.889Z",
+  "updated": "2026-12-27T22:55:07.209Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -201,7 +201,7 @@
           "team": "HyperioN",
           "maps": 17,
           "playoffMaps": 3,
-          "rating": 0.97,
+          "rating": 0.98,
           "kd": 0.83,
           "kills": 214
         },
