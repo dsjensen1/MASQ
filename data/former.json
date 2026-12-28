@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T21:52:22.449Z",
+  "updated": "2026-12-28T22:54:40.803Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -210,7 +210,7 @@
           "team": "XI Esport",
           "maps": 14,
           "playoffMaps": 0,
-          "rating": 0.38,
+          "rating": 0.5,
           "kd": 0.85,
           "kills": 178
         },
