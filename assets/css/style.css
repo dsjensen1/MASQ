@@ -602,6 +602,8 @@ body.is-live .tw-link { color: var(--white); }
 .xlink { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; font-weight: 600; font-size: 14px; color: var(--grey-1); transition: color .2s; }
 .xlink svg { width: 16px; height: 16px; fill: currentColor; }
 .xlink:hover { color: var(--white); }
+.person__links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; }
+.person__links .xlink { margin-top: 0; overflow-wrap: anywhere; }
 
 /* ---------- social ---------- */
 .social { background: var(--bg-2); border-block: 1px solid var(--line); }
@@ -669,6 +671,10 @@ body.is-live .tw-link { color: var(--white); }
 .perks { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 0; }
 .perks li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--grey-1); }
 .perks span { font-family: var(--f-h2); color: var(--white); font-size: 15px; }
+.mails { display: grid; gap: 14px; margin: 0 0 26px; }
+.mails a { font-size: 18px; font-weight: 600; color: var(--white); width: fit-content; overflow-wrap: anywhere; transition: color .2s; }
+.mails a:hover { color: var(--red-2); }
+.mails span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
 .cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- footer ---------- */
@@ -676,6 +682,8 @@ body.is-live .tw-link { color: var(--white); }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
 .footer__brand img { width: 170px; height: auto; margin-bottom: 18px; }
 .footer__brand p { font-size: 14px; color: var(--grey-2); margin: 0 0 10px; }
+.footer__mail { color: var(--white); font-weight: 600; transition: color .2s; }
+.footer__mail:hover { color: var(--red-2); }
 .footer__tag { font-family: var(--f-num); font-size: 26px !important; color: var(--grey-1) !important; letter-spacing: .06em; }
 .footer__col { display: flex; flex-direction: column; gap: 10px; }
 .footer__col h4 { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-3); }
