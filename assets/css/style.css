@@ -671,7 +671,7 @@ body.is-live .tw-link { color: var(--white); }
 .perks { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 0; }
 .perks li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--grey-1); }
 .perks span { font-family: var(--f-h2); color: var(--white); font-size: 15px; }
-.mails { display: grid; gap: 14px; margin: 0 0 26px; }
+.mails { display: grid; gap: 14px; margin: 0; }
 .mails a { font-size: 18px; font-weight: 600; color: var(--white); width: fit-content; overflow-wrap: anywhere; transition: color .2s; }
 .mails a:hover { color: var(--red-2); }
 .mails span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-2); }
