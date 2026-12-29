@@ -387,6 +387,8 @@
                  bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
     deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark", born: "2003-07-17",     links: [X("deequecs"), { label: "HLTV", href: "https://www.hltv.org/player/26397/deeque" }],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
+    m4nse:     { num: "05", name: "m4nse",     role: "Rifler", flag: "dk", country: "Denmark",     links: [{ label: "HLTV", href: "https://www.hltv.org/player/26206/m4nse" }],
+                 bio: "Markus \u201cm4nse\u201d Hansen joined the MASQ starting five as a rifler in December 2026, coming from Linx Legacy." },
     nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", flag: "dk", country: "Denmark", born: "1991-06-14", links: [X("nikiodoz_")],
                  bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }
   };

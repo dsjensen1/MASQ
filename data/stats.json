@@ -163,6 +163,17 @@
         "kd": 0.96,
         "kills": 25
       }
+    ],
+    "m4nse": [
+      {
+        "season": "S32",
+        "team": "Linx Legacy",
+        "maps": 12,
+        "playoffMaps": 0,
+        "rating": 1.22,
+        "kd": 1.0,
+        "kills": 203
+      }
     ]
   },
   "seasons": [

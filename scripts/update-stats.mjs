@@ -27,6 +27,7 @@ const ROSTER = {
   bl4ze:     { steam: ["76561199223906381"],  names: ["bl4ze", "blaze"] },
   crax:      { steam: ["76561198838416894"],  names: ["crax"] },
   deeque:    { steam: ["76561198094184035"],  names: ["deeque"] },
+  m4nse:     { steam: ["76561198873438411"],  names: ["m4nse"] },
 };
 
 const MAPS = { de_dust2: "Dust 2", de_inferno: "Inferno", de_nuke: "Nuke", de_ancient: "Ancient", de_anubis: "Anubis", de_mirage: "Mirage", de_overpass: "Overpass", de_vertigo: "Vertigo", de_train: "Train", de_cache: "Cache" };
@@ -128,7 +129,7 @@ try {
       const seasonsPlayed = await get(`PlayerStat/getSeasonsPlayed/${steam}`).catch(() => []);
       for (const n of (Array.isArray(seasonsPlayed) ? seasonsPlayed : []).map(Number).filter((n) => n && n < season)) {
         const maps = await get(`Match/player/withStats?steamId=${steam}&season=${n}&limit=200`).catch(() => []);
-        const L = (Array.isArray(maps) ? maps : []).filter((m) => /(^|:)ligaen$/.test(m.scopeDivision || m.division || "") && !/kval/i.test(m.division || ""));
+        const L = (Array.isArray(maps) ? maps : []).filter((m) => /(^|:)ligaen$|^liga-kval/.test(m.scopeDivision || m.division || ""));  // Ligaen + Ligaen qualifier, no divisions
         if (!L.length) continue;
         let k = 0, d = 0, rounds = 0, rw = 0;
         const teams = {};
