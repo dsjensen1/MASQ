@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T12:24:33.116Z",
+  "updated": "2026-12-30T13:43:16.126Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -64,7 +64,7 @@
           "season": "S32",
           "maps": 24,
           "rating": 1,
-          "adr": 73.7,
+          "adr": 73.6,
           "kd": 0.92,
           "hs": 47.8,
           "kast": 71.6,
@@ -152,7 +152,7 @@
           "season": "S32",
           "maps": 24,
           "rating": 1.13,
-          "adr": 79.2,
+          "adr": 79.1,
           "kd": 1.01,
           "hs": 53.2,
           "kast": 70.4,
@@ -314,7 +314,7 @@
           "season": "S32",
           "maps": 9,
           "rating": 1.09,
-          "adr": 82.2,
+          "adr": 82.1,
           "kd": 1.04,
           "hs": 65.4,
           "kast": 66.2,
