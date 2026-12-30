@@ -1075,7 +1075,7 @@ body.is-live .tw-link { color: var(--white); }
 .nl__num i { display: block; flex: none; width: .26em; height: .075em; font-size: inherit; background: currentColor; overflow: hidden; text-indent: -9999px; transform: translateY(-.012em); }
 
 /* news post with a graphic */
-.post__quote { margin: 18px 0; padding: 16px 20px; max-width: 70ch; border-left: 3px solid var(--red); background: rgba(255,255,255,.03); }
+.post__quote { margin: 18px 0; padding: 16px 20px; max-width: 70ch; background: rgba(255,255,255,.03); }
 .post__quote p { margin: 0 0 10px; color: var(--white); font-size: 17px; line-height: 1.6; font-style: italic; }
 .post__quote cite { font: 700 11px var(--f-sub); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--grey-2); }
 .post__body + .post__body { margin-top: 12px; }

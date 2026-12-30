@@ -379,9 +379,9 @@
   const X = (h) => ({ label: "@" + h, href: "https://x.com/" + h, x: true });
   // current roster only (same as the roster section); gameday graphics pick their player from here
   const PLAYERS = {
-    bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP · Stand-in", flag: "dk", country: "Denmark", born: "2013-06-18",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
+    bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP", flag: "dk", country: "Denmark", born: "2013-06-18",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
                  clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
-                 bio: "Starting five AWP." },
+                 bio: "Starting five AWP. Officially joined the MASQ roster in December 2026 after starting as a stand-in." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark", born: "2007-08-12",     links: [X("craxcs2"), { label: "HLTV", href: "https://www.hltv.org/player/25951/crax" }],
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
                  bio: "Holds sites as an anchor and works the map as a lurker for the MASQ starting five." },
