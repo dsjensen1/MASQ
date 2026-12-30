@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T23:48:48.536Z",
+  "updated": "2026-12-30T01:17:17.629Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -219,7 +219,7 @@
           "team": "Atlantic",
           "maps": 14,
           "playoffMaps": 0,
-          "rating": 0.57,
+          "rating": 1.15,
           "kd": 1.05,
           "kills": 209
         },
@@ -228,7 +228,7 @@
           "team": "Atlantic",
           "maps": 14,
           "playoffMaps": 0,
-          "rating": 0.57,
+          "rating": 1.15,
           "kd": 1.05,
           "kills": 209
         },
