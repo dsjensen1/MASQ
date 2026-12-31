@@ -290,7 +290,7 @@ body.is-live .tw-link { color: var(--white); }
 .lu--2 { width: 27%; z-index: 2; animation-delay: .2s; filter: grayscale(.4) brightness(.75); }
 .lu--3 { width: 31%; z-index: 4; animation-delay: .05s; }
 .lu--4 { width: 27%; z-index: 3; animation-delay: .2s; filter: grayscale(.4) brightness(.75); }
-.lu--5 { width: 25%; z-index: 2; animation-delay: .35s; filter: grayscale(.5) brightness(.6); }
+.lu--5 { width: 27%; z-index: 2; animation-delay: .35s; filter: grayscale(.4) brightness(.75); }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 .hero::after {
