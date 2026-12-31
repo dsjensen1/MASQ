@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T02:30:48.643Z",
+  "updated": "2026-12-31T04:39:00.043Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -37,7 +37,7 @@
           "season": "S33",
           "maps": 33,
           "rating": 0.97,
-          "adr": 63.2,
+          "adr": 63,
           "kd": 0.9,
           "hs": 36.8,
           "kast": 71.4,
@@ -54,7 +54,7 @@
           "season": "S33",
           "maps": 32,
           "rating": 0.97,
-          "adr": 74.8,
+          "adr": 74.7,
           "kd": 0.87,
           "hs": 51,
           "kast": 68.8,
@@ -108,7 +108,7 @@
           "season": "S33",
           "maps": 7,
           "rating": 0.71,
-          "adr": 55.7,
+          "adr": 54.9,
           "kd": 0.52,
           "hs": 71.6,
           "kast": 63.9,
