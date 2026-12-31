@@ -381,6 +381,7 @@
   const PLAYERS = {
     bl4ze:     { num: "01", name: "Bl4ze",     role: "AWP", flag: "dk", country: "Denmark", born: "2013-06-18",     links: [X("Bl4zE_10cs"), { label: "HLTV", href: "https://www.hltv.org/player/25484/bl4ze" }],
                  clip: "TiredDeafChinchillaFunRun-fEpZ84X9JHAOHlZp",
+                 video: { src: "assets/video/bl4ze-introduction.mp4", poster: "assets/video/bl4ze-introduction.jpg", title: "Bl4ze introduction" },
                  bio: "Starting five AWP. Officially joined the MASQ roster in December 2026 after starting as a stand-in." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark", born: "2007-08-12",     links: [X("craxcs2"), { label: "HLTV", href: "https://www.hltv.org/player/25951/crax" }],
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
@@ -388,6 +389,7 @@
     deeque:    { num: "04", name: "DeeQue",    role: "Rifler", flag: "dk", country: "Denmark", born: "2003-07-17",     links: [X("deequecs"), { label: "HLTV", href: "https://www.hltv.org/player/26397/deeque" }],
                  bio: "Rifler in the MASQ starting five in POWER Ligaen." },
     m4nse:     { num: "05", name: "m4nse",     role: "Rifler", flag: "dk", country: "Denmark",     links: [{ label: "HLTV", href: "https://www.hltv.org/player/26206/m4nse" }],
+                 video: { src: "assets/video/m4nse-introduction.mp4", poster: "assets/video/m4nse-introduction.jpg", title: "m4nse introduction" },
                  bio: "Markus \u201cm4nse\u201d Hansen joined the MASQ starting five as a rifler in December 2026, coming from Linx Legacy." },
     nikiodoz:  { num: "HC", name: "nikiodoz",  role: "Head coach", flag: "dk", country: "Denmark", born: "1991-06-14", links: [X("nikiodoz_")],
                  bio: "Niki Tamjidi — head coach and Chief Sports Officer. A former professional basketball player and former CS2 in-game leader, he owns MASQ's competitive strategy and player development." }
@@ -672,7 +674,13 @@
     // Twitch clip highlight (the embed only plays on the site's own domain, so "parent" is filled in here)
     const clipBox = $("#pm-clip"), clipFrame = $("#pm-clipframe");
     clipFrame.innerHTML = "";
-    clipBox.hidden = !p.clip;
+    const vidBox = $("#pm-video");
+    vidBox.innerHTML = p.video ? `<video controls playsinline preload="none" poster="${esc(p.video.poster)}" title="${esc(p.video.title || p.name)}"><source src="${esc(p.video.src)}" type="video/mp4"></video>` : "";
+    vidBox.hidden = !p.video;
+    clipFrame.hidden = !p.clip;
+    $("#pm-cliplink").hidden = !p.clip;
+    $("#pm-cliphead").textContent = p.video && p.clip ? "Highlights" : "Highlight";
+    clipBox.hidden = !p.clip && !p.video;
     if (p.clip) {
       const clipUrl = "https://clips.twitch.tv/" + encodeURIComponent(p.clip);
       $("#pm-cliplink").href = clipUrl;
@@ -694,7 +702,7 @@
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
   }
   $$(".card[data-player]").forEach((c) => c.addEventListener("click", () => openPlayer(c.dataset.player)));
-  modal.addEventListener("close", () => { $("#pm-clipframe").innerHTML = ""; });
+  modal.addEventListener("close", () => { $("#pm-clipframe").innerHTML = ""; $("#pm-video").innerHTML = ""; });
   modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.closest("[data-close]")) modal.close ? modal.close() : modal.removeAttribute("open");
   });
