@@ -81,7 +81,11 @@
     @media (max-width: 900px) { .post--media { grid-template-columns: 1fr; gap: 22px; } .post--media .post__img { order: -1; } }
     @media (max-width: 560px) { .post { padding: 24px 22px 24px 26px; } }
     .post__heart { display: inline-block; font-size: .56em; line-height: 1; vertical-align: baseline; position: relative; top: -.43em; }
-  </style>
+  
+    /* designed graphics (text baked in): show whole, no bleed, crop or fades */
+    .post--graphic .post__img { margin: 0; min-height: 0; height: auto; border: 1px solid var(--line-2); align-self: center; -webkit-mask-image: none; mask-image: none; }
+    .post--graphic .post__img img { position: static; width: 100%; height: auto; max-width: 100%; transform: none; -webkit-mask-image: none; mask-image: none; }
+    </style>
 </head>
 <body>
   <header class="top">
@@ -104,7 +108,7 @@
 
     <section class="wrap">
       <div class="list">
-        <article class="post post--media" id="bl4ze">
+        <article class="post post--media post--graphic" id="bl4ze">
           <div class="post__text">
             <p class="post__meta"><time datetime="2026-12-31">31 December 2026</time><span>Roster</span></p>
             <h2 class="post__title">Bl4ze officially joins MASQ</h2>
