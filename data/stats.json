@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T18:24:40.940Z",
+  "updated": "2026-12-31T01:25:00.688Z",
   "source": "PowerStats.dk",
   "season": "S33",
   "division": "POWER Ligaen",
@@ -123,7 +123,7 @@
     "deeque": {
       "rating": 1.1,
       "maps": 33,
-      "adr": 74.3,
+      "adr": 74,
       "kd": 0.9,
       "hs": 55.6,
       "kast": 70.6,
@@ -133,7 +133,7 @@
     "crax": {
       "rating": 1.27,
       "maps": 33,
-      "adr": 83,
+      "adr": 82.7,
       "kd": 1.17,
       "hs": 64.1,
       "kast": 75.3,
