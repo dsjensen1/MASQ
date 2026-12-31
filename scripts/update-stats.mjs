@@ -28,6 +28,7 @@ const ROSTER = {
   crax:      { steam: ["76561198838416894"],  names: ["crax"] },
   deeque:    { steam: ["76561198094184035"],  names: ["deeque"] },
   m4nse:     { steam: ["76561198873438411"],  names: ["m4nse"] },
+  redeye:    { steam: ["76561197995185323"],  names: ["redeye"] },
 };
 
 const MAPS = { de_dust2: "Dust 2", de_inferno: "Inferno", de_nuke: "Nuke", de_ancient: "Ancient", de_anubis: "Anubis", de_mirage: "Mirage", de_overpass: "Overpass", de_vertigo: "Vertigo", de_train: "Train", de_cache: "Cache" };
