@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:43:02.011Z",
+  "updated": "2027-01-01T21:02:43.682Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -238,7 +238,7 @@
           "maps": 13,
           "playoffMaps": 0,
           "rating": 0,
-          "kd": 0.97,
+          "kd": 0.98,
           "kills": 255
         },
         {
@@ -247,7 +247,7 @@
           "maps": 24,
           "playoffMaps": 0,
           "rating": 0,
-          "kd": 1.11,
+          "kd": 1.12,
           "kills": 447
         },
         {
@@ -265,7 +265,7 @@
           "maps": 21,
           "playoffMaps": 0,
           "rating": 0,
-          "kd": 1,
+          "kd": 1.02,
           "kills": 382
         }
       ]
