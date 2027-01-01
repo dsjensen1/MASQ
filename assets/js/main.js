@@ -944,9 +944,13 @@
     barebells: { name: "Barebells", logo: "assets/img/sponsors/barebells.png", href: "https://barebells.com/" },
     nocco: { name: "NOCCO", logo: "assets/img/sponsors/nocco.png", href: "https://nocco.com/" },
   };
-  const sponsorFor = (m, at) => {
-    if (m && GAME_SPONSORS[m.sponsor]) return GAME_SPONSORS[m.sponsor];
-    const keys = Object.keys(GAME_SPONSORS), seed = String(at) + String((m && m.opponent) || "");
+  // players who may not be shown next to an energy-drink sponsor (under 18): never paired with NOCCO
+  const NO_NOCCO = new Set(["bl4ze"]);
+  const noccoOnly = (m) => !!(m && m.sponsor === "nocco");
+  const sponsorFor = (m, at, pk) => {
+    if (m && GAME_SPONSORS[m.sponsor] && !(m.sponsor === "nocco" && NO_NOCCO.has(pk))) return GAME_SPONSORS[m.sponsor];
+    const keys = Object.keys(GAME_SPONSORS).filter((k) => !(k === "nocco" && NO_NOCCO.has(pk)));
+    const seed = String(at) + String((m && m.opponent) || "");
     let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return GAME_SPONSORS[keys[h % keys.length]];
   };
@@ -1006,11 +1010,14 @@
     }
     // the featured player must have played this game: pick from the match lineup when we have it
     const lineup = ((g.m && g.m.lineup) || []).filter((id) => PLAYERS[id] || FORMER_PLAYERS[id]);
-    let pk = renderEvents.pick, pl = PLAYERS[pk], photo = `assets/img/players/${pk}.webp`;
+    let pk = renderEvents.pick;
+    if (noccoOnly(g.m) && NO_NOCCO.has(pk)) pk = Object.keys(PLAYERS).find((k) => !NO_NOCCO.has(k));
+    let pl = PLAYERS[pk], photo = `assets/img/players/${pk}.webp`;
     if (lineup.length) {
       if (renderEvents.seed == null) renderEvents.seed = Math.floor(Math.random() * 1000);
       let h = renderEvents.seed; for (const ch of String(at) + (g.m.opponent || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      pk = lineup[h % lineup.length];
+      const ok = noccoOnly(g.m) ? lineup.filter((id) => !NO_NOCCO.has(id)) : lineup;
+      pk = (ok.length ? ok : lineup)[h % (ok.length ? ok : lineup).length];
       const former = !PLAYERS[pk] || FORMER_PLAYERS[pk] && FORMER_PLAYERS[pk].prefer;
       pl = former ? FORMER_PLAYERS[pk] : PLAYERS[pk];
       photo = former ? `assets/img/former/${pk}.webp` : `assets/img/players/${pk}.webp`;
@@ -1020,7 +1027,7 @@
       <div class="nm__glow" aria-hidden="true"></div>
       <img class="nm__player" src="${esc(photo)}${IMG_V}" alt="" width="900" height="1213">
       <div class="nm__top">
-        <div><p class="nm__kick">Final · ${esc(m.stage)}</p>${sponsorTag(sponsorFor(m, at))}</div>
+        <div><p class="nm__kick">Final · ${esc(m.stage)}</p>${sponsorTag(sponsorFor(m, at, pk))}</div>
         <div class="nm__event">
           ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong class="nm__evname">${esc(t.name)}</strong>`}
           <p>${esc(m.stage)} · Best of ${esc(m.bo || 1)}${t.vrs ? ` · <span class="vrs" title="Valve Regional Standings ranked event">VRS</span>` : ""}</p>
@@ -1154,7 +1161,9 @@
         renderEvents.pick = pool[Math.floor(Math.random() * pool.length)];
         try { localStorage.setItem("masq-nm-pick", renderEvents.pick); } catch (e) {}
       }
-      const pk = renderEvents.pick, pl = PLAYERS[pk];
+      let pk = renderEvents.pick;
+      if (noccoOnly(m) && NO_NOCCO.has(pk)) pk = keys.find((k) => !NO_NOCCO.has(k) && k !== renderEvents.pick) || pk;
+      const pl = PLAYERS[pk];
       const dayKey = (x) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(x);
       const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
       const when = dayKey(d) === dayKey(new Date()) ? "Today" : dayKey(d) === dayKey(tmr) ? "Tomorrow" : "";
@@ -1166,7 +1175,7 @@
         <div class="nm__top">
           <div>${live && stream
             ? `<a class="nm__kick nm__kick--live" href="${esc(stream)}" target="_blank" rel="noopener">${streamIcon(stream)}${esc(kickText)}</a>`
-            : `<p class="nm__kick">${esc(kickText)}</p>`}${sponsorTag(sponsorFor(m, at))}</div>
+            : `<p class="nm__kick">${esc(kickText)}</p>`}${sponsorTag(sponsorFor(m, at, pk))}</div>
           <div class="nm__event">
             ${t.logo ? `<img class="nm__logo" src="${esc(t.logo)}" alt="${esc(t.name)} ${esc(t.edition || "")}" width="390" height="101">` : `<strong>${esc(t.name)}</strong>`}
             <p>${esc(m.stage)} · Best of ${esc(m.bo || 3)}${t.vrs ? ` · <span class="vrs" title="Valve Regional Standings ranked event">VRS</span>` : ""}</p>
