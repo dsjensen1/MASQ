@@ -384,6 +384,7 @@
                  video: { src: "assets/video/bl4ze-introduction.mp4", poster: "assets/video/bl4ze-introduction.jpg", title: "Bl4ze introduction" },
                  bio: "Starting five AWP. Officially joined the MASQ roster in December 2026 after starting as a stand-in." },
     redeye:    { num: "02", name: "redeye",    role: "In-game leader", flag: "dk", country: "Denmark",     links: [{ label: "HLTV", href: "https://www.hltv.org/player/25239/redeye" }],
+                 video: { src: "assets/video/redeye-introduction.mp4", poster: "assets/video/redeye-introduction.jpg", title: "redeye introduction" },
                  bio: "Simon \u201credeye\u201d Niebe is back as the MASQ in-game leader. He first led the team from April to July 2026, including the POWER Ligaen Season 32 playoffs." },
     crax:      { num: "03", name: "Crax",      role: "Anchor & lurk", flag: "dk", country: "Denmark", born: "2007-08-12",     links: [X("craxcs2"), { label: "HLTV", href: "https://www.hltv.org/player/25951/crax" }],
                  clip: "BlindingConsiderateGalagoImGlitch-vdNkUf5LLNtAjVx5",
