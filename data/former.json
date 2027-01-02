@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T21:02:43.682Z",
+  "updated": "2027-01-02T02:00:29.812Z",
   "source": "PowerStats.dk",
   "players": {
     "bloch": {
@@ -228,7 +228,7 @@
           "team": "Atlantic",
           "maps": 9,
           "playoffMaps": 0,
-          "rating": 0,
+          "rating": 0.89,
           "kd": 0.92,
           "kills": 151
         },
@@ -327,7 +327,7 @@
           "team": "MASONIC Academy",
           "maps": 14,
           "playoffMaps": 0,
-          "rating": 0,
+          "rating": 0.44,
           "kd": 0.77,
           "kills": 227
         }
